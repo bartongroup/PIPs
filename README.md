@@ -90,6 +90,59 @@ Key tables referenced:
 3. **Refactor JSPs** to use environment variables for DB connection
 4. **Create JNDI datasource** in Tomcat (proper way to handle DB connections)
 
+## External Process Dependencies
+
+**NOTE**: No SGE/DRMAA integration found. Job execution uses direct `Runtime.exec()` calls.
+
+### BLAST Search (`blast_search.jsp`)
+
+Executes external Perl script for BLAST searches:
+
+```bash
+/homes/www-pip/perlscripts/Blast_OO.pl \
+  /cluster/gjb_lab/fc/www-pip/query/<TAG>.fasta \
+  /cluster/gjb_lab/fc/www-pip/query/ \
+  <TAG> \
+  /local/gjb_lab/www-pip/ \
+  /homes/www-pip/database/prot_human \
+  /local/gjb_lab/www-pip/
+```
+
+**Dependencies:**
+- Perl script: `/homes/www-pip/perlscripts/Blast_OO.pl` (NOT in webapp)
+- BLAST database: `/homes/www-pip/database/prot_human`
+- Query directory: `/cluster/gjb_lab/fc/www-pip/query/` (shared filesystem)
+- Working directories: `/local/gjb_lab/www-pip/` (local to compute nodes)
+
+### MD5 Sequence Matching (`action_Search.jsp`)
+
+Executes MagicMatch binary for sequence lookup:
+
+```bash
+/homes/www-pip/database/magicmatch.linux \
+  -fe /homes/www-pip/database/MD5sequences.fasta \
+  /homes/www-pip/tmp/MD5<TAG>.fasta -c
+```
+
+**Dependencies:**
+- Binary: `/homes/www-pip/database/magicmatch.linux` (NOT in webapp)
+- Database: `/homes/www-pip/database/MD5sequences.fasta`
+- Temp directory: `/homes/www-pip/tmp/`
+
+### Impact on Containerization
+
+- **No cluster integration**: Jobs run synchronously via `Runtime.exec()`, not submitted to SGE
+- **Missing executables**: Perl script and MagicMatch binary not included in webapp
+- **Filesystem dependencies**: Assumes shared cluster filesystem (`/cluster/gjb_lab/`, `/local/gjb_lab/`)
+- **BLAST functionality broken** without external dependencies
+- **Sequence search broken** without MagicMatch binary and database
+
+### Files Affected
+
+- `blast_search.jsp` - BLAST job submission
+- `blast_retrieve.jsp` - BLAST result retrieval
+- `action_Search.jsp` - MD5 sequence matching
+
 ## Base Image
 
 Uses `tomcat:8.5-jre8-alpine` (stock Tomcat, no custom modifications needed).
