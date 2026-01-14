@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>PIPs: Human Protein-Protein Interaction Prediction</title>
+        <LINK REL=stylesheet HREF="style.css" TYPE="text/css">
+        <script type="text/javascript" src="lib/MochiKit/MochiKit.js"></script>
+        <script type="text/javascript" src="sortable_tables.js"></script>
+    </head>
+    <body>
+    <div class="headerImage">
+        <a href="http://www.dundee.ac.uk"><img src="images/logo_clear_small.png" border="0"></a>
+    </div>
+
+    <div class="headerTitle">
+        <a href="index.jsp"><img src="images/pips-title.png" border="0"></a>
+    </div>
+    
+    <div class="menuCol">
+        <TABLE width="100%">
+            <TR>
+                <TD><A href="index.jsp">Home</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="search.jsp">Advanced Search</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="HelpDoc.jsp">Help</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="updates.jsp">Update History</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="dbStats.jsp">Statistics</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="dbStats.jsp">Downloads</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="http://www.compbio.dundee.ac.uk">The Barton Group</A></TD>
+            </TR>
+        </TABLE>
+    </div>

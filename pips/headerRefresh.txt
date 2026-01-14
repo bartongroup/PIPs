@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>PIPs: Human Protein-Protein Interaction Prediction</title>
+        <META HTTP-EQUIV="Refresh" CONTENT="10";>
+
+    </head>
+    <LINK REL=stylesheet HREF="style.css" TYPE="text/css">
+    <body>
+    
+    <div class="headerMain">
+        <table>
+            <tr><td align="center"><a href="http://www.dundee.ac.uk"><img src="images/logo_white_small.gif" border="0"></a></td>
+            <td align="right"><a href="index.jsp"><img src="images/pips-title.png" border="0"></a></td>
+        </table>
+    </div>
+    
+    <div class="menuCol">
+        <TABLE width="100%">
+            <TR>
+                <TD><A href="index.html">Home</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="search.html">Advanced Search</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="HelpDoc.html">Help</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="updates.jsp">Update History</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="dbStats.jsp">Statistics</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="dbStats.jsp">Downloads</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="http://compbio.dundee.ac.uk">The Barton Group</A></TD>
+            </TR>
+        </TABLE>
+    </div>

@@ -1,0 +1,34 @@
+    <body>
+    <div class="headerImage">
+        <a href="http://www.dundee.ac.uk"><img src="images/logo_clear_small.png" border="0"></a>
+    </div>
+
+    <div class="headerTitle">
+        <a href="index.jsp"><img src="images/pips-title.png" border="0"></a>
+    </div>
+    
+    <div class="menuCol">
+        <TABLE width="100%">
+            <TR>
+                <TD><A href="index.jsp">Home</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="search.jsp">Advanced Search</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="HelpDoc.jsp">Help</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="updates.jsp">Update History</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="dbStats.jsp">Statistics</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="dbStats.jsp">Downloads</A></TD>
+            </TR>
+            <TR>
+                <TD><A href="http://www.compbio.dundee.ac.uk">The Barton Group</A></TD>
+            </TR>
+        </TABLE>
+    </div>

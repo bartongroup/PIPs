@@ -1,0 +1,12 @@
+User-Agent: *
+Disallow: /html_form_action.jsp
+Disallow: /html_form_action.jsp*
+Disallow: /Identifier.jsp
+Disallow: /Identifier.jsp*
+Disallow: /evidence.jsp
+Disallow: /evidence.jsp*
+Disallow: /HelpDoc.jsp
+Disallow: /updates.jsp
+Disallow: /OtherDBpredictions.jsp
+Disallow: /OtherDBpredictions.jsp*
+Disallow: /dbStats.jsp

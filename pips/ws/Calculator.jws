@@ -1,0 +1,23 @@
+/*
+ * Calculator.java
+ *
+ * Created on 17 December 2007, 14:18
+ *
+ * To change this template, choose Tools | Template Manager
+ * and open the template in the editor.
+ */
+
+/**
+ *
+ * @author mmcdowall
+ */
+
+public class Calculator {
+    public int add(int i1, int i2) {
+        return i1 + i2;
+    }
+    
+    public int subtract(int i1, int i2) {
+        return i1 - i2;
+    }
+}

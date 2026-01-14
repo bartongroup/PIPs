@@ -1,0 +1,68 @@
+/*
+ * dbLinker.java
+ *
+ * Created on 17 December 2007, 15:19
+ *
+ * To change this template, choose Tools | Template Manager
+ * and open the template in the editor.
+ */
+
+/**
+ *
+ * @author mmcdowall
+ */
+
+import org.apache.axis.AxisFault;
+import org.apache.axis.MessageContext;
+import org.apache.axis.transport.http.HTTPConstants;
+
+import javax.servlet.http.HttpServletRequest;
+
+import java.util.*;
+import java.text.*;
+
+public class dbLinker {
+    
+    /** Creates a new instance of dbLinker */
+    public dbLinker() {
+    }
+    
+    
+    public String doQuery(Integer p, Integer lr) {
+        WebServiceCore ws = new WebServiceCore();
+        String results = ws.children(p, lr);
+	//String results = p + "\t" + lr + "\n" + results;
+        //String results = "Tester works ...";
+        return results;
+    }
+    
+    
+    /**
+     * throw an axis fault with the text included
+     */
+    public void throwAxisFault(String param) throws AxisFault {
+        throw new AxisFault(param);
+    }
+
+    public void throwException(String param) throws Exception {
+        throw new Exception(param);
+    }
+
+    /**
+     * thow a runtime exception
+     */
+    public void throwRuntimeException(String param) {
+        throw new RuntimeException(param);
+    }
+
+    /**
+     * helper
+     * @return
+     */
+    private HttpServletRequest getRequest() {
+        MessageContext context = MessageContext.getCurrentContext();
+        HttpServletRequest req = (HttpServletRequest) context.getProperty(HTTPConstants.MC_HTTP_SERVLETREQUEST);
+        return req;
+    }
+    
+}

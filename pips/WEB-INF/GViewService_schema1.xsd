@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" targetNamespace="http://wwwpipsWS/" xmlns:tns="http://wwwpipsWS/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="growGraph" type="tns:growGraph"/>
+
+  <xs:element name="growGraphResponse" type="tns:growGraphResponse"/>
+
+  <xs:complexType name="growGraph">
+    <xs:sequence>
+      <xs:element name="p" type="xs:int"/>
+      <xs:element name="lr" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="growGraphResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:anyType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
