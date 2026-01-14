@@ -1,0 +1,6 @@
+# Webapp directory (large, can be rsynced)
+pips/
+
+# Build artifacts
+*.tar
+*.tar.gz
