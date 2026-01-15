@@ -40,7 +40,7 @@
     Connection connection = null;
     Statement statement = null;
     try {
-        connection = DriverManager.getConnection("jdbc:mysql://mysql-ro.compbio.dundee.ac.uk:3306/nucleolar", "mmcdowall", "abc123");
+        connection = DriverManager.getConnection("jdbc:mysql://" + System.getenv("DB_HOST") + ":" + System.getenv("DB_PORT") + "/" + System.getenv("DB_NAME") + "?allowPublicKeyRetrieval=true&useSSL=false", System.getenv("DB_USER"), System.getenv("DB_PASSWORD");
         statement = connection.createStatement();
         
         String prot_ID = sanitize.cleanProtID(request.getParameter("Prot"));
