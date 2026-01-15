@@ -1,5 +1,10 @@
 .git
 .gitignore
 *.md
+README.md
+REQUIRED_TABLES.md
+DOCKER.md
 Dockerfile
+docker-compose.yml
 .dockerignore
+mariadb/nucleolar/*.sql.gz

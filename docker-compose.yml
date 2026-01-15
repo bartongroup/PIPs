@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: pips-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: nucleolar
+      MARIADB_USER: pips
+      MARIADB_PASSWORD: pipspassword
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./mariadb/nucleolar:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pips:
+    build: .
+    container_name: pips-webapp
+    ports:
+      - "8080:8080"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_NAME=nucleolar
+      - DB_USER=pips
+      - DB_PASSWORD=pipspassword
+
+volumes:
+  mariadb-data:
+    name: pips-mariadb-data

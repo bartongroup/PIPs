@@ -1,0 +1,153 @@
+# PIPs Docker Compose Setup
+
+Multi-container deployment with MariaDB and Tomcat.
+
+## Services
+
+### mariadb
+- **Image**: `mariadb:10.11` (LTS, compatible with production's MariaDB 5.5.68)
+- **Database**: nucleolar
+- **User**: pips / pipspassword
+- **Port**: 3306 (exposed for debugging)
+- **Data**: Persistent volume `pips-mariadb-data`
+- **Auto-import**: SQL files from `mariadb/nucleolar/*.sql.gz` loaded on first startup
+
+### pips
+- **Build**: Tomcat 8.5-jre8 with PIPs webapp
+- **Port**: 8080
+- **Dependencies**: Waits for MariaDB health check
+- **Environment**: DB connection details passed via env vars
+
+## Quick Start
+
+### 1. Prepare Database Files
+
+Ensure database dumps are in place:
+```bash
+ls mariadb/nucleolar/*.sql.gz
+```
+
+Should show 13 SQL files (or 4 for minimal deployment).
+
+### 2. Start Stack
+
+```bash
+docker-compose up -d
+```
+
+**First startup**: MariaDB will import all `*.sql.gz` files from `mariadb/nucleolar/`. This takes 5-10 minutes depending on:
+- 4 core tables: ~2-3 minutes
+- 13 tables (full): ~8-10 minutes
+- 13 tables minus ArrayCorrelation2: ~3-4 minutes
+
+**Subsequent startups**: ~10 seconds (data persists in volume)
+
+### 3. Monitor Progress
+
+Watch logs during first import:
+```bash
+docker-compose logs -f mariadb
+```
+
+Look for: `[Note] mysqld: ready for connections` (may appear multiple times during import)
+
+### 4. Verify
+
+```bash
+# Check services
+docker-compose ps
+
+# Test PIPs
+curl http://localhost:8080/pips/
+
+# Test database connection
+docker-compose exec mariadb mysql -u pips -ppipspassword nucleolar -e "SELECT COUNT(*) FROM Protein;"
+```
+
+## Database Import Strategy
+
+### Option 1: Full Import (All 13 Tables)
+Place all `.sql.gz` files in `mariadb/nucleolar/`
+- Size: 965MB compressed
+- Import time: ~8-10 minutes
+- Features: Complete functionality
+
+### Option 2: Recommended (12 Tables)
+Exclude `ArrayCorrelation2.2.sql.gz`:
+```bash
+mkdir mariadb/nucleolar/excluded
+mv mariadb/nucleolar/ArrayCorrelation2.2.sql.gz mariadb/nucleolar/excluded/
+```
+- Size: 190MB compressed
+- Import time: ~3-4 minutes
+- Features: Everything except expression correlation charts
+
+### Option 3: Minimal (4 Core Tables)
+Keep only core tables:
+```bash
+mkdir mariadb/nucleolar/excluded
+mv mariadb/nucleolar/{Interaction,DB_Object_Name,Protein_InteractionCount,PTMs,Localization,Has_motif,MotifPairScore,Orthologues,ArrayCorrelation2}.2.sql.gz mariadb/nucleolar/excluded/
+```
+- Size: 185MB compressed
+- Import time: ~2-3 minutes
+- Features: Basic protein lookup and interaction browsing
+
+## Management
+
+### Stop Services
+```bash
+docker-compose down
+```
+
+### Stop and Remove Data
+```bash
+docker-compose down -v
+```
+⚠️ This deletes the database! You'll need to re-import on next startup.
+
+### Rebuild PIPs Container
+```bash
+docker-compose up -d --build pips
+```
+
+### Database Shell
+```bash
+docker-compose exec mariadb mysql -u pips -ppipspassword nucleolar
+```
+
+### View Logs
+```bash
+docker-compose logs -f pips
+docker-compose logs -f mariadb
+```
+
+## Troubleshooting
+
+### MariaDB won't start after first import
+Check disk space - database expands 5-10x when uncompressed:
+```bash
+docker system df -v
+```
+
+### PIPs can't connect to database
+1. Check MariaDB is healthy: `docker-compose ps`
+2. Check network: `docker-compose exec pips ping mariadb`
+3. Check credentials in logs: `docker-compose logs pips`
+
+### Import taking too long
+- Normal for full import (13 tables)
+- Consider using minimal or recommended import strategy
+- You can monitor: `docker stats pips-mariadb`
+
+### Need to re-import database
+```bash
+docker-compose down -v
+docker-compose up -d
+```
+
+## Notes
+
+- **First startup is slow** - MariaDB imports all SQL files
+- **Data persists** - Database survives container restarts
+- **Connection details** hardcoded in JSPs will be refactored in future
+- **Port 3306 exposed** for debugging (can remove in production)
