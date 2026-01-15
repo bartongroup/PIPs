@@ -46,18 +46,22 @@
 
 ### Minimal Deployment Option
 If you want the smallest working deployment:
-- **4 core tables**: 185MB
-- Provides: protein lookup, interaction browsing, basic search
-- Missing: detailed evidence breakdowns
+- **4 core tables**: 185MB compressed
+- **Import time**: ~2 minutes
+- **Provides**: protein lookup, interaction browsing, basic search
+- **Missing**: detailed evidence breakdowns
 
 ### Recommended Deployment
-- **4 core + 8 evidence tables** (excluding ArrayCorrelation2): ~190MB
-- Provides: everything except expression correlation charts
-- 5x smaller than full deployment
+- **4 core + 8 evidence tables** (excluding ArrayCorrelation2): ~190MB compressed
+- **Import time**: ~4 minutes
+- **Provides**: everything except expression correlation charts
+- **Advantage**: 6x faster import, 5x smaller than full deployment
 
 ### Full Deployment
-- **All 13 tables**: 965MB
-- Complete functionality including expression evidence
+- **All 13 tables**: 965MB compressed
+- **Import time**: ~25 minutes (ArrayCorrelation2 takes 23 of those minutes)
+- **Provides**: complete functionality including expression evidence
+- **Note**: Only worthwhile if expression correlation features are critical
 
 ## File Integrity
 All files verified with `gunzip -t` - OK ✓

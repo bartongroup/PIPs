@@ -35,10 +35,14 @@ Should show 13 SQL files (or 4 for minimal deployment).
 docker-compose up -d
 ```
 
-**First startup**: MariaDB will import all `*.sql.gz` files from `mariadb/nucleolar/`. This takes 5-10 minutes depending on:
-- 4 core tables: ~2-3 minutes
-- 13 tables (full): ~8-10 minutes
-- 13 tables minus ArrayCorrelation2: ~3-4 minutes
+**First startup**: MariaDB will import all `*.sql.gz` files from `mariadb/nucleolar/`.
+
+**Actual import times (M1 Mac):**
+- **4 core tables**: ~2 minutes
+- **12 tables (no ArrayCorrelation2)**: ~4 minutes  
+- **13 tables (full)**: ~25 minutes
+  - ArrayCorrelation2 alone: ~23 minutes (92% of total time)
+  - All other 12 tables: ~2 minutes combined
 
 **Subsequent startups**: ~10 seconds (data persists in volume)
 
