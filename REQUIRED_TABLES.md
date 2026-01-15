@@ -157,12 +157,12 @@ Add these for complete functionality:
 7. **Interaction** - Experimental interactions
 8. **DB_Object_Name** - Gene names
 9. **Protein_InteractionCount** - Statistics
-10. Evidence tables: **PTMs**, **Localization**, **Has_motif**, **MotifPairScore**, **Orthologues**, **ArrayCorrelation2**
+10. Evidence tables: **PTMs**, **Localization**, **Has_motif**, **Motif**, **MotifPairScore**, **Orthologues**, **ArrayCorrelation2**
 
 ## Database Size Estimates
 
 - **Minimal**: ~450K rows, likely <60MB
-- **Full (15 tables)**: ~550-650K rows, likely <210MB
+- **Full (16 tables)**: ~560K rows, likely <215MB
 - **Complete nucleolar DB**: 100+ tables, potentially multi-GB
 
 ## SQL Files to Import
@@ -185,9 +185,10 @@ Protein_InteractionCount.2.sql.gz
 PTMs.2.sql.gz
 Localization.2.sql.gz
 Has_motif.2.sql.gz
+Motif.2.sql.gz
 MotifPairScore.2.sql.gz
 Orthologues.2.sql.gz
 ArrayCorrelation2.2.sql.gz
 ```
 
-**Total: 6 core tables + 9 evidence tables = 15 tables**
+**Total: 6 core tables + 10 evidence tables = 16 tables**
