@@ -143,6 +143,16 @@ Executes MagicMatch binary for sequence lookup:
 - `blast_retrieve.jsp` - BLAST result retrieval
 - `action_Search.jsp` - MD5 sequence matching
 
+## Database Version
+
+Production: **MariaDB 5.5.68** (x86_64 Linux)
+
+For containerization:
+- MariaDB 5.5 is from 2010, EOL since 2020
+- **Recommended**: Use `mariadb:10.5` or `mariadb:10.11` (LTS)
+- MariaDB 10.x maintains MySQL 5.5 compatibility
+- Database dumps location: `login:/cluster/gjb_lab/mysql-backup/databases/nucleolar/`
+
 ## Base Image
 
 Uses `tomcat:8.5-jre8-alpine` (stock Tomcat, no custom modifications needed).

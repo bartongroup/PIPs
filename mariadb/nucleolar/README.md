@@ -1,8 +1,9 @@
 # PIPs Database Tables
 
-Downloaded from: `login:/cluster/gjb_lab/mysql-backup/databases/nucleolar/`  
-Date: October 6, 2020  
-Total size: 985MB compressed
+**Database**: MariaDB 5.5.68  
+**Downloaded from**: `login:/cluster/gjb_lab/mysql-backup/databases/nucleolar/`  
+**Backup date**: October 6, 2020  
+**Total size**: 985MB compressed
 
 ## Files Inventory
 
