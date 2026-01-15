@@ -37,15 +37,10 @@ ArrayCorrelation2 table alone is ~6GB uncompressed and takes 23 minutes to impor
 
 After building, use the prebuilt image with:
 ```bash
-# Clean any old volumes first (important!)
-docker-compose down -v
-docker-compose -f docker-compose.prebuilt.yml down -v
-
-# Start with prebuilt image
 docker-compose -f docker-compose.prebuilt.yml up -d
 ```
 
-**Critical**: Old volumes will mask the prebuilt image data. Always clean volumes when switching between standard and prebuilt deployments.
+**Note**: The prebuilt docker-compose.yml doesn't mount a volume to `/var/lib/mysql`. All data is baked into the image, so there's no volume persistence to worry about.
 
 ## Customizing Tables
 

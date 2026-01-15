@@ -7,8 +7,8 @@ services:
       MARIADB_DATABASE: nucleolar
       MARIADB_USER: pips
       MARIADB_PASSWORD: pipspassword
-    volumes:
-      - mariadb-data:/var/lib/mysql
+    # No volume needed - data is baked into the prebuilt image
+    # Database is read-only, so no persistence required
     ports:
       - "3306:3306"
     healthcheck:
@@ -31,7 +31,3 @@ services:
       - DB_NAME=nucleolar
       - DB_USER=pips
       - DB_PASSWORD=pipspassword
-
-volumes:
-  mariadb-data:
-    name: pips-mariadb-data

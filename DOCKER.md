@@ -50,20 +50,13 @@ This will:
 
 #### 2. Start Stack with Prebuilt Image
 
-**IMPORTANT**: Clean old volumes first if you've run the standard setup:
-```bash
-docker-compose down -v
-docker-compose -f docker-compose.prebuilt.yml down -v
-```
-
-Then start:
 ```bash
 docker-compose -f docker-compose.prebuilt.yml up -d
 ```
 
 **Startup time**: ~10 seconds (data already in image)
 
-**Note**: Volumes can mask prebuilt image data. If tables are missing, run `docker-compose -f docker-compose.prebuilt.yml down -v` and restart.
+**Note**: The prebuilt compose doesn't mount a volume - all data is in the image. This eliminates volume persistence issues.
 
 ### Option 2: Import on First Startup
 

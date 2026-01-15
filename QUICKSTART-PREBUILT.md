@@ -33,13 +33,6 @@ ls mariadb/nucleolar/*.sql.gz
 
 ## Deploy with Prebuilt Image
 
-**IMPORTANT**: If you've previously run the standard setup, remove old volumes first:
-```bash
-# Clean any existing volumes
-docker-compose -f docker-compose.yml down -v
-docker-compose -f docker-compose.prebuilt.yml down -v
-```
-
 ```bash
 # Start stack
 docker-compose -f docker-compose.prebuilt.yml up -d
@@ -48,7 +41,7 @@ docker-compose -f docker-compose.prebuilt.yml up -d
 curl http://localhost:8080/pips/
 ```
 
-**Why clean volumes?** The prebuilt image has data baked in, but if an old volume exists at `/var/lib/mysql`, Docker will use the volume data instead of the image data. This can result in missing tables.
+**Note**: The prebuilt compose doesn't use volumes - data is baked into the image. This eliminates volume persistence issues.
 
 ## Standard Deployment (For Comparison)
 
