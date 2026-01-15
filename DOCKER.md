@@ -2,6 +2,14 @@
 
 Multi-container deployment with MariaDB and Tomcat.
 
+## Deployment Options
+
+### Option 1: Prebuilt Database Image (Recommended)
+Use a prebuilt MariaDB image with data already imported. Fast startup (~10 seconds).
+
+### Option 2: Import on First Startup
+Import SQL dumps on first startup. Slower initial startup (4-25 minutes depending on data).
+
 ## Services
 
 ### mariadb
@@ -20,16 +28,55 @@ Multi-container deployment with MariaDB and Tomcat.
 
 ## Quick Start
 
-### 1. Prepare Database Files
+### Option 1: Using Prebuilt Database Image
+
+#### 1. Build the Database Image (One-Time)
+
+```bash
+# Ensure SQL dumps are in place
+ls mariadb/nucleolar/*.sql.gz
+
+# Build the prebuilt database image
+./mariadb/build-db-image.sh
+```
+
+This will:
+- Build a temporary image with SQL files
+- Start a container and import all data (~4-25 minutes)
+- Commit the container to `pips-mariadb:prebuilt` image
+- Clean up temporary containers
+
+**Image size**: ~2.5GB (without ArrayCorrelation2) or ~8GB (full)
+
+#### 2. Start Stack with Prebuilt Image
+
+**IMPORTANT**: Clean old volumes first if you've run the standard setup:
+```bash
+docker-compose down -v
+docker-compose -f docker-compose.prebuilt.yml down -v
+```
+
+Then start:
+```bash
+docker-compose -f docker-compose.prebuilt.yml up -d
+```
+
+**Startup time**: ~10 seconds (data already in image)
+
+**Note**: Volumes can mask prebuilt image data. If tables are missing, run `docker-compose -f docker-compose.prebuilt.yml down -v` and restart.
+
+### Option 2: Import on First Startup
+
+#### 1. Prepare Database Files
 
 Ensure database dumps are in place:
 ```bash
 ls mariadb/nucleolar/*.sql.gz
 ```
 
-Should show 13 SQL files (or 4 for minimal deployment).
+Should show 17 SQL files (or 4 for minimal deployment).
 
-### 2. Start Stack
+#### 2. Start Stack
 
 ```bash
 docker-compose up -d
@@ -46,7 +93,7 @@ docker-compose up -d
 
 **Subsequent startups**: ~10 seconds (data persists in volume)
 
-### 3. Monitor Progress
+#### 3. Monitor Progress
 
 Watch logs during first import:
 ```bash
@@ -55,7 +102,7 @@ docker-compose logs -f mariadb
 
 Look for: `[Note] mysqld: ready for connections` (may appear multiple times during import)
 
-### 4. Verify
+#### 4. Verify
 
 ```bash
 # Check services
@@ -97,6 +144,34 @@ mv mariadb/nucleolar/{Interaction,DB_Object_Name,Protein_InteractionCount,PTMs,L
 - Features: Basic protein lookup and interaction browsing
 
 ## Management
+
+### Prebuilt Image Management
+
+#### Rebuild Database Image
+If you update SQL files or want to change the included tables:
+```bash
+# Remove old image
+docker rmi pips-mariadb:prebuilt
+
+# Rebuild
+./mariadb/build-db-image.sh
+```
+
+#### Export/Import Image
+Share the prebuilt image without rebuilding:
+```bash
+# Export
+docker save pips-mariadb:prebuilt | gzip > pips-mariadb-prebuilt.tar.gz
+
+# Import (on another machine)
+gunzip -c pips-mariadb-prebuilt.tar.gz | docker load
+```
+
+#### Tag for Registry
+```bash
+docker tag pips-mariadb:prebuilt your-registry.com/pips-mariadb:prebuilt
+docker push your-registry.com/pips-mariadb:prebuilt
+```
 
 ### Stop Services
 ```bash
