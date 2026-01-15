@@ -63,57 +63,57 @@ Links proteins to Entrez Gene IDs
 
 ## Secondary Tables (for evidence/details)
 
-### 6. **Interaction** (61 references)
+### 7. **Interaction** (61 references)
 Experimental interactions from other databases (HPRD, DIP, BIND, OPHID)
 
 **Used in:**
 - `commonInteractions.jsp` - Compare predictions with known interactions
 - `evidence.jsp` - Show experimental support
 
-### 7. **DB_Object_Name** (12 references)
+### 8. **DB_Object_Name** (12 references)
 Database object metadata
 
 **Used in:**
 - `evidence.jsp` - Gene names and descriptions
 - Detail pages
 
-### 8. **Protein_InteractionCount** (8 references)
+### 9. **Protein_InteractionCount** (8 references)
 Pre-computed interaction counts per protein
 
 **Used in:**
 - Statistics and summary pages
 
-### 9. **PTMs** (2 references)
+### 10. **PTMs** (2 references)
 Post-translational modifications
 
 **Used in:**
 - `evidence.jsp` - PTM evidence module
 
-### 10. **Localization** (2 references)
+### 11. **Localization** (2 references)
 Subcellular localization data
 
 **Used in:**
 - `evidence.jsp` - Co-localization evidence
 
-### 11. **Has_motif** (2 references)
+### 12. **Has_motif** (2 references)
 Protein domain/motif annotations
 
 **Used in:**
 - `evidence.jsp` - Domain evidence
 
-### 12. **MotifPairScore** (2 references)
+### 13. **MotifPairScore** (2 references)
 Domain-domain interaction scores
 
 **Used in:**
 - `evidence.jsp` - Domain co-occurrence evidence
 
-### 13. **Orthologues** (1 reference)
+### 14. **Orthologues** (1 reference)
 Orthology relationships
 
 **Used in:**
 - `evidence.jsp` - Orthology evidence module
 
-### 14. **ArrayCorrelation2** (1 reference)
+### 15. **ArrayCorrelation2** (1 reference)
 Gene expression correlation data
 
 **Used in:**
@@ -141,6 +141,7 @@ For a **minimal working deployment**, you need only:
 3. **Other_Accession** (~60K rows)
 4. **GeneProteinUpdated** (~20K rows)
 5. **GOgene_association** (~328K rows)
+6. **Taxon** (14 rows)
 
 This gives you:
 - ✅ Protein lookup (by IPI, RefSeq, UniProt)
@@ -153,15 +154,15 @@ This gives you:
 
 Add these for complete functionality:
 
-6. **Interaction** - Experimental interactions
-7. **DB_Object_Name** - Gene names
-8. **Protein_InteractionCount** - Statistics
-9. Evidence tables: **PTMs**, **Localization**, **Has_motif**, **MotifPairScore**, **Orthologues**, **ArrayCorrelation2**
+7. **Interaction** - Experimental interactions
+8. **DB_Object_Name** - Gene names
+9. **Protein_InteractionCount** - Statistics
+10. Evidence tables: **PTMs**, **Localization**, **Has_motif**, **MotifPairScore**, **Orthologues**, **ArrayCorrelation2**
 
 ## Database Size Estimates
 
 - **Minimal**: ~450K rows, likely <60MB
-- **Full (14 tables)**: ~550-650K rows, likely <210MB
+- **Full (15 tables)**: ~550-650K rows, likely <210MB
 - **Complete nucleolar DB**: 100+ tables, potentially multi-GB
 
 ## SQL Files to Import
@@ -175,6 +176,7 @@ WWWInteractionPredictions.2.sql.gz
 Other_Accession.2.sql.gz
 GeneProteinUpdated.2.sql.gz
 GOgene_association.2.sql.gz
+Taxon.sql.gz  # Dumped from live DB - not in 2020 backup
 
 # Evidence (optional)
 Interaction.2.sql.gz
@@ -188,4 +190,4 @@ Orthologues.2.sql.gz
 ArrayCorrelation2.2.sql.gz
 ```
 
-**Total: 5 core tables + 9 evidence tables = 14 tables**
+**Total: 6 core tables + 9 evidence tables = 15 tables**
