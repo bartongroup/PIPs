@@ -44,10 +44,20 @@
         log.println(date + "\t" + ipAddressString + "\tblast_search.jsp\t" + tag);
         log.close();
         
+        // Get paths from environment variables
+        String queryDir = System.getenv("BLAST_QUERY_DIR");
+        if (queryDir == null) queryDir = "/opt/pips/query";
+        String blastScript = System.getenv("BLAST_SCRIPT_PATH");
+        if (blastScript == null) blastScript = "/opt/pips/bin/Blast_OO.pl";
+        String blastDB = System.getenv("BLAST_DB_PATH");
+        if (blastDB == null) blastDB = "/opt/pips/database/prot_human";
+        String workDir = System.getenv("BLAST_WORK_DIR");
+        if (workDir == null) workDir = "/opt/pips/tmp";
+        
         // Create Fasta file from sequence.
         FileOutputStream fout;
         try {
-            fout = new FileOutputStream("/cluster/gjb_lab/fc/www-pip/query/"+tag+".fasta");
+            fout = new FileOutputStream(queryDir + "/" + tag + ".fasta");
             // Print out the title line and sequence
             new PrintStream(fout).println(">" + tag + "|" + title + "\n" + seq);
             fout.close();
@@ -62,7 +72,7 @@
         try {
             Runtime r = Runtime.getRuntime();
             String job_sub_string;
-            job_sub_string = "/homes/www-pip/perlscripts/Blast_OO.pl /cluster/gjb_lab/fc/www-pip/query/"+tag+".fasta /cluster/gjb_lab/fc/www-pip/query/ "+tag+" /local/gjb_lab/www-pip/ /homes/www-pip/database/prot_human /local/gjb_lab/www-pip/";
+            job_sub_string = blastScript + " " + queryDir + "/" + tag + ".fasta " + queryDir + "/ " + tag + " " + workDir + "/ " + blastDB + " " + workDir + "/";
             //out.println("<br>Job String: "+job_sub_string);
             Process p = r.exec(job_sub_string);
             BufferedReader input = new BufferedReader(new InputStreamReader(p.getInputStream()));

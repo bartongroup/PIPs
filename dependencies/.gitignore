@@ -1,0 +1,10 @@
+# Ignore all downloaded binaries and databases
+# These are rsynced from production and too large for git
+
+bin/
+database/
+tmp/
+
+# Keep this gitignore and README
+!.gitignore
+!README.md

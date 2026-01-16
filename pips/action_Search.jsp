@@ -88,6 +88,14 @@
                 //out.println("<br>"+pip.getProtSeq());
                 //out.println("<br>"+pip.getTitle());
 
+                // Get paths from environment variables
+                String magicmatchBin = System.getenv("MAGICMATCH_BIN");
+                if (magicmatchBin == null) magicmatchBin = "/opt/pips/bin/magicmatch";
+                String magicmatchDB = System.getenv("MAGICMATCH_DB");
+                if (magicmatchDB == null) magicmatchDB = "/opt/pips/database/MD5sequences.fasta";
+                String tmpDir = System.getenv("MAGICMATCH_TMP");
+                if (tmpDir == null) tmpDir = "/opt/pips/tmp";
+
                 //Using the MagicMatch method
                 //String protID = pip.md5Search(pip.getProtSeq(), pip.getTitle());
                 String protID = null;
@@ -111,7 +119,7 @@
 
                 try {
                     // Open an output stream
-                    fout = new FileOutputStream("/homes/www-pip/tmp/MD5"+tag+".fasta");
+                    fout = new FileOutputStream(tmpDir + "/MD5" + tag + ".fasta");
 
                     // Print a line of text
                     new PrintStream(fout).println(md5String + "\t" + pip.getTitle());
@@ -129,7 +137,7 @@
                 try {
                     Runtime r = Runtime.getRuntime();
                     String job_sub_string;
-                    job_sub_string = "/homes/www-pip/database/magicmatch.linux -fe /homes/www-pip/database/MD5sequences.fasta /homes/www-pip/tmp/MD5"+tag+".fasta"+" -c";
+                    job_sub_string = magicmatchBin + " -fe " + magicmatchDB + " " + tmpDir + "/MD5" + tag + ".fasta -c";
                     //out.println("<br>"+job_sub_string);
                     Process p = r.exec(job_sub_string);
                     BufferedReader input = new BufferedReader(new InputStreamReader(p.getInputStream()));

@@ -27,11 +27,21 @@ services:
       mariadb:
         condition: service_healthy
     environment:
+      # Database connection
       - DB_HOST=mariadb
       - DB_PORT=3306
       - DB_NAME=nucleolar
       - DB_USER=pips
       - DB_PASSWORD=pipspassword
+      # BLAST search paths
+      - BLAST_SCRIPT_PATH=/opt/pips/bin/Blast_OO.pl
+      - BLAST_DB_PATH=/opt/pips/database/prot_human
+      - BLAST_QUERY_DIR=/opt/pips/query
+      - BLAST_WORK_DIR=/opt/pips/tmp
+      # MagicMatch paths
+      - MAGICMATCH_BIN=/opt/pips/bin/magicmatch
+      - MAGICMATCH_DB=/opt/pips/database/MD5sequences.fasta
+      - MAGICMATCH_TMP=/opt/pips/tmp
 
 volumes:
   mariadb-data:
