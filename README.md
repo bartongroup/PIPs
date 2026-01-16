@@ -11,14 +11,26 @@ rsync -av gjb-www-4:/cluster/gjb_lab/webservices/www-pip/tomcat/webapps/pips/ ./
 # Build image
 docker build -t pips:latest .
 ```
+## Quick Start
 
-## Run
+See [DOCKER.md](DOCKER.md) for detailed setup instructions.
 
 ```bash
-docker run -d -p 8080:8080 --name pips pips:latest
+# Start with docker-compose (first run imports database)
+docker-compose up -d
+
+# Or use prebuilt database volume (faster)
+./export-db-volume.sh  # Export volume
+# Then import on target server - see DEPLOY-RHEL9.md
 ```
 
 Access at: http://localhost:8080/pips/
+
+## Deployment
+
+- **Docker/Docker Compose**: See [DOCKER.md](DOCKER.md)
+- **RHEL9/Podman**: See [DEPLOY-RHEL9.md](DEPLOY-RHEL9.md)
+- **Volume Export**: Use `./export-db-volume.sh` to create portable database backup
 
 ## Path Fixes Applied
 

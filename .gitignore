@@ -4,3 +4,4 @@
 
 # Database dumps
 *.sql.gz
+pips-mariadb-data.tar.gz
