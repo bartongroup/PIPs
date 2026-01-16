@@ -88,71 +88,19 @@
                 //out.println("<br>"+pip.getProtSeq());
                 //out.println("<br>"+pip.getTitle());
 
-                // Get paths from environment variables
-                String magicmatchBin = System.getenv("MAGICMATCH_BIN");
-                if (magicmatchBin == null) magicmatchBin = "/opt/pips/bin/magicmatch";
-                String magicmatchDB = System.getenv("MAGICMATCH_DB");
-                if (magicmatchDB == null) magicmatchDB = "/opt/pips/database/MD5sequences.fasta";
-                String tmpDir = System.getenv("MAGICMATCH_TMP");
-                if (tmpDir == null) tmpDir = "/opt/pips/tmp";
-
-                //Using the MagicMatch method
-                //String protID = pip.md5Search(pip.getProtSeq(), pip.getTitle());
+                // Use SQL-based MD5 lookup (simpler and more reliable than MagicMatch binary)
                 String protID = null;
-                String md5String = "";
-
                 try {
-                    MessageDigest md = MessageDigest.getInstance("MD5");
-                    md.reset();
-                    md.update(pip.getProtSeq().getBytes());
-                    byte[] md5 = md.digest();
-                    md5String = pip.dumpBytes(md5);
-                    //out.println("<br>MD5 Digest: " + md5String);
-
-                } catch (NoSuchAlgorithmException nsae) {
-                    //out.println("system error" + nsae);
-                }
-
-
-                // Stream to write file
-                FileOutputStream fout;
-
-                try {
-                    // Open an output stream
-                    fout = new FileOutputStream(tmpDir + "/MD5" + tag + ".fasta");
-
-                    // Print a line of text
-                    new PrintStream(fout).println(md5String + "\t" + pip.getTitle());
-
-                    // Close our output stream
-                    fout.close();
-                }
-                // Catches any error conditions
-                catch (IOException e) {
-                    //System.err.println("Unable to write to file");
-                    //System.exit(-1);
-                }
-
-                String line = null;
-                try {
-                    Runtime r = Runtime.getRuntime();
-                    String job_sub_string;
-                    job_sub_string = magicmatchBin + " -fe " + magicmatchDB + " " + tmpDir + "/MD5" + tag + ".fasta -c";
-                    //out.println("<br>"+job_sub_string);
-                    Process p = r.exec(job_sub_string);
-                    BufferedReader input = new BufferedReader(new InputStreamReader(p.getInputStream()));
-                    String [] temp = null;
-                    while ((line = input.readLine()) != null) {
-                        temp = line.split("\\s");
-                        //out.println("Predicted protID: "+temp[1]);
-                        protID = temp[1];
+                    String sqlQuery = "select ID from Protein where MD5(AA_sequence)=MD5(\"" + pip.getProtSeq() + "\")";
+                    //out.println("<br>SQL Query: " + sqlQuery);
+                    
+                    ResultSet rs = statement.executeQuery(sqlQuery);
+                    if (rs.next()) {
+                        protID = rs.getString("ID");
                     }
-                    input.close();
-                    int exitVal = p.waitFor();
-                    //out.println("Exited with error code: " + exitVal);
-
-                } catch (Exception e) {
-                    out.println("<BR>MagicMatch Error: "+e.toString());
+                    rs.close();
+                } catch (SQLException e) {
+                    out.println("<BR>MD5 Lookup Error: " + e.toString());
                 }
 
 

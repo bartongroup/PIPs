@@ -37,7 +37,3 @@ services:
       - BLAST_DB_PATH=/opt/pips/database/prot_human
       - BLAST_QUERY_DIR=/opt/pips/query
       - BLAST_WORK_DIR=/opt/pips/tmp
-      # MagicMatch paths
-      - MAGICMATCH_BIN=/opt/pips/bin/magicmatch
-      - MAGICMATCH_DB=/opt/pips/database/MD5sequences.fasta
-      - MAGICMATCH_TMP=/opt/pips/tmp
