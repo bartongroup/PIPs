@@ -20,6 +20,7 @@ services:
 
   pips:
     build: .
+    platform: linux/amd64
     container_name: pips-webapp
     ports:
       - "8080:8080"

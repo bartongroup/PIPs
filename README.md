@@ -155,4 +155,6 @@ For containerization:
 
 ## Base Image
 
-Uses `tomcat:8.5-jre8-alpine` (stock Tomcat, no custom modifications needed).
+Uses `tomcat:8.5-jre8` (Debian-based) with legacy BLAST 2.2.26 binaries installed.
+
+**Platform**: linux/amd64 required - NCBI legacy BLAST binaries are x86-64 only (no ARM builds available).

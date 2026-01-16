@@ -1,8 +1,21 @@
-FROM tomcat:8.5-jre8-alpine
+FROM tomcat:8.5-jre8
 
 # Install runtime dependencies
-# perl for Blast_OO.pl script (BLAST functionality requires cluster environment)
-RUN apk add --no-cache perl
+# perl for BLAST wrapper script
+# wget and tar for downloading BLAST binaries
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        perl \
+        wget \
+        ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+# Download and install legacy BLAST 2.2.26
+RUN wget -q -O /tmp/blast-legacy.tar.gz \
+        ftp://ftp.ncbi.nlm.nih.gov/blast/executables/legacy.NOTSUPPORTED/2.2.26/blast-2.2.26-x64-linux.tar.gz && \
+    tar -xzf /tmp/blast-legacy.tar.gz -C /opt && \
+    rm /tmp/blast-legacy.tar.gz && \
+    ln -s /opt/blast-2.2.26/bin/* /usr/local/bin/
 
 # Remove default webapps
 RUN rm -rf /usr/local/tomcat/webapps/*

@@ -41,7 +41,9 @@ docker-compose -f docker-compose.prebuilt.yml up -d
 curl http://localhost:8080/pips/
 ```
 
-**Note**: The prebuilt compose doesn't use volumes - data is baked into the image. This eliminates volume persistence issues.
+**Notes**: 
+- The prebuilt compose doesn't use volumes - data is baked into the image. This eliminates volume persistence issues.
+- On Apple Silicon Macs: The compose file specifies `platform: linux/amd64` for the PIPs webapp because legacy BLAST binaries are x86-64 only.
 
 ## Standard Deployment (For Comparison)
 

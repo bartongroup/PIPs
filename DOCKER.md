@@ -21,10 +21,11 @@ Import SQL dumps on first startup. Slower initial startup (4-25 minutes dependin
 - **Auto-import**: SQL files from `mariadb/nucleolar/*.sql.gz` loaded on first startup
 
 ### pips
-- **Build**: Tomcat 8.5-jre8 with PIPs webapp
+- **Build**: Tomcat 8.5-jre8 (Debian) with PIPs webapp and legacy BLAST 2.2.26
+- **Platform**: linux/amd64 (required for x86-64 BLAST binaries)
 - **Port**: 8080
 - **Dependencies**: Waits for MariaDB health check
-- **Environment**: DB connection details passed via env vars
+- **Environment**: DB connection details and BLAST paths passed via env vars
 
 ## Quick Start
 
@@ -181,6 +182,8 @@ docker-compose down -v
 ```bash
 docker-compose up -d --build pips
 ```
+
+**Note**: On Apple Silicon Macs, the PIPs image requires `platform: linux/amd64` due to BLAST binaries (see compose files).
 
 ### Database Shell
 ```bash
