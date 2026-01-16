@@ -1,6 +1,7 @@
 services:
   mariadb:
     image: mariadb:10.11
+    platform: linux/amd64
     container_name: pips-mariadb
     environment:
       MARIADB_ROOT_PASSWORD: rootpassword

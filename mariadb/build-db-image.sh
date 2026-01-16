@@ -6,10 +6,10 @@ IMAGE_TAG="prebuilt"
 CONTAINER_NAME="pips-mariadb-builder"
 
 echo "Building base image with SQL files..."
-docker build -t ${IMAGE_NAME}:import mariadb/
+docker build --platform linux/amd64 -t ${IMAGE_NAME}:import mariadb/
 
 echo "Starting temporary container to import data..."
-docker run -d --name ${CONTAINER_NAME} ${IMAGE_NAME}:import
+docker run -d --platform linux/amd64 --name ${CONTAINER_NAME} ${IMAGE_NAME}:import
 
 echo "Waiting for MariaDB to complete import and become ready..."
 echo "This will take ~4 minutes (without ArrayCorrelation2) or ~25 minutes (with ArrayCorrelation2)"
