@@ -1,10 +1,14 @@
 # Ignore all downloaded binaries and databases
 # These are rsynced from production and too large for git
 
-bin/
+bin/Blast_OO.pl
+bin/magicmatch
 database/
 tmp/
+perl_modules/
 
 # Keep this gitignore and README
 !.gitignore
 !README.md
+# Keep our simplified script
+!bin/run_blast_simple.pl

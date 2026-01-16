@@ -15,14 +15,18 @@
     int fStatus = 0;
     String line = null;
 
+    // Get query directory from environment variable
+    String queryDir = System.getenv("BLAST_QUERY_DIR");
+    if (queryDir == null) queryDir = "/opt/pips/query";
+
     // Determines if the required files have been returned from BLAST.
     if (tag.length()<10) {
         //out.println("1st if <br>");
         try {
             // This file would not have been viewed or extracted
-            File f1 = new File("/cluster/gjb_lab/fc/www-pip/query/"+tag+".tmp.1.blastpout.gz");
+            File f1 = new File(queryDir + "/" + tag + ".tmp.1.blastpout.gz");
             // This file has been extracted and viewed already.
-            File f2 = new File("/cluster/gjb_lab/fc/www-pip/query/"+tag+".tmp.1.blastpout");
+            File f2 = new File(queryDir + "/" + tag + ".tmp.1.blastpout");
             //out.println(f1+"<br>");
             //out.println(f2+"<br>");
 
@@ -48,7 +52,7 @@
         try {
             Runtime r = Runtime.getRuntime();
             String job_sub_string;
-            job_sub_string = "gunzip /cluster/gjb_lab/fc/www-pip/query/"+tag+".tmp.1.blastpout.gz";
+            job_sub_string = "gunzip " + queryDir + "/" + tag + ".tmp.1.blastpout.gz";
             //out.println(job_sub_string);
             Process p = r.exec(job_sub_string);
             BufferedReader input = new BufferedReader(new InputStreamReader(p.getInputStream()));
@@ -98,7 +102,7 @@
                 <jsp:include page="header.txt" />
                 <%
                 out.println("<div class=\"mainPage\">");
-                FileReader g = new FileReader("/cluster/gjb_lab/fc/www-pip/query/"+tag+".tmp.1.blastpout");
+                FileReader g = new FileReader(queryDir + "/" + tag + ".tmp.1.blastpout");
                 BufferedReader gStream = new BufferedReader(g);
                 line = gStream.readLine();
                 int i = 0;

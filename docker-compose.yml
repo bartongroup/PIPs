@@ -34,10 +34,9 @@ services:
       - DB_USER=pips
       - DB_PASSWORD=pipspassword
       # BLAST search paths
-      - BLAST_SCRIPT_PATH=/opt/pips/bin/Blast_OO.pl
+      - BLAST_SCRIPT_PATH=/opt/pips/bin/run_blast_simple.pl
       - BLAST_DB_PATH=/opt/pips/database/prot_human
       - BLAST_QUERY_DIR=/opt/pips/query
-      - BLAST_WORK_DIR=/opt/pips/tmp
 
 volumes:
   mariadb-data:
