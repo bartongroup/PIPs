@@ -18,7 +18,7 @@ services:
       timeout: 5s
       retries: 5
 
-  pips:
+  webapp:
     build: .
     platform: linux/amd64
     container_name: pips-webapp
