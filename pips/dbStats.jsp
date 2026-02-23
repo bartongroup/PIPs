@@ -8,182 +8,67 @@
 <%@ page import="java.io.*" %>
 <%@ page import="org.apache.tomcat.*" %>
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
-
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>PIPs: Human Protein-Protein Interaction Prediction</title>
-        <LINK REL=stylesheet HREF="style.css" TYPE="text/css">
-        <SCRIPT type="text/javascript" >
-            var newwindow;
-            function poptastic(url, h, w) {
-                newwindow=window.open(url,'name', 'height='+h+',width='+w+',left=100, top=100, status=no');
-                if (window.focus) {newwindow.focus()}
-            }
-        </SCRIPT>
-    </head>
-
-
-    
-    <a name="top"></a>
-    
 <jsp:include page="headerHelpDoc.txt" />
 <jsp:useBean id="protS" scope="session" class="PIPs.ProtSeqbean" />
 <jsp:setProperty name="protS" property="*" />
 <jsp:useBean id="pip" scope="session" class="PIPs.PIPbean" />
 
- <div class="mainPage">
-     <b>PIPs Database Statistics and Datasets For Download</b>
-     <p>
-         Details of the interactions that are within the database.
-     </p>
-     
-     <b>Number of Predicted Interactions</b>
-     <p>
-         The number of interactions with <A HREF="help-score.jsp" TITLE="Description of Score.">Score</A> above various cut off points.
-     </p>
-     <center>
-     <table border="1">
-         <TR>
-             <TH><A HREF="help-score.jsp" TITLE="Description of Score.">Score</A> Cut Off</TH>
-             <TH>Number of interactions with a Score >= cut off Score</TH>
-             <TH></TH>
-             <TH></TH>
-         </TR>
-         <TR>
-             <TD>0.25</TD>
-             <TD>79441</TD>
-             <TD><A HREF="predictedInteractions.jsp?lr=0.25&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/PredictedInteractions100.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD>1.0</TD>
-             <TD>37606</TD>
-             <TD><A HREF="predictedInteractions.jsp?lr=1&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/PredictedInteractions400.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD>2.5</TD>
-             <TD>25598</TD>
-             <TD><A HREF="predictedInteractions.jsp?lr=2.5&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/PredictedInteractions1000.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD>25</TD>
-             <TD>5394</TD>
-             <TD><A HREF="predictedInteractions.jsp?lr=25&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/PredictedInteractions10000.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD>250</TD>
-             <TD>1232</TD>
-             <TD><A HREF="predictedInteractions.jsp?lr=250&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/PredictedInteractions100000.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD>2500</TD>
-             <TD>498</TD>
-             <TD><A HREF="predictedInteractions.jsp?lr=2500&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/PredictedInteractions1000000.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-     </table>
-     </center>
-     <br>
-     
-     <b>Overlap with other databases</b>
-     <p>
-         Calculations are made based on fixed datasets from databases at the time when the predictions
-         were made.   Download dates of the databases used are also listed.
-     </p>
-     <center>
-     <table border=1>
-         <TR>
-             <TH>Database</TH>
-             <TH>Date</TH>
-             <TH>Common Interactions</TH>
-             <TH></TH>
-             <TH></TH>
-         </TR>
-         <TR>
-             <TD><A HREF="http://www.hprd.org" TITLE="Link to HPRD">HPRD</A> (06/2006)</TD>
-             <TD>12/07/2006</TD>
-             <TD>2814</TD>
-             <TD><A HREF="commonInteractions.jsp?db=hprd&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/CommonInteractionsHPRD.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD><A HREF="http://dip.doe-mbi.ucla.edu/dip" TITLE="Link to DIP">DIP</A></TD>
-             <TD>06/04/2006</TD>
-             <TD>110</TD>
-             <TD><A HREF="commonInteractions.jsp?db=dip&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/CommonInteractionsDIP.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD><A HREF="http://bond.unleashedinformatics.com" TITLE="Link to BIND">BIND</A> (v3.2)</TD>
-             <TD>12/04/2006</TD>
-             <TD>370</TD>
-             <TD><A HREF="commonInteractions.jsp?db=bind&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/CommonInteractionsBIND.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD><A HREF="http://ophid.utoronto.ca/ophid" TITLE="Link to OPHID">OPHID</A></TD>
-             <TD>06/04/2006</TD>
-             <TD>1379</TD>
-             <TD><A HREF="commonInteractions.jsp?db=ophid&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/CommonInteractionsOPHID.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD COLSPAN="2">Total Common</TD>
-             <TD>3391</TD>
-             <TD><A HREF="commonInteractions.jsp?db=all&page=1&division=25">Browse</A></TD>
-             <TD>
-                 <A HREF="downloads/CommonInteractionsALL.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-         <TR>
-             <TD COLSPAN="2">Total Unique to PIPs</TD>
-             <TD>34215</TD>
-             <TD></TD>
-             <TD>
-                 <A HREF="downloads/UniqueInteractionsPIPs.txt">Download</A>
-                 (<A HREF="help-download.jsp">?</A>)
-             </TD>
-         </TR>
-     </table>
-     </center>
- </div>
- <jsp:include page="googleAnalytics.txt" />
- </body>
+<div class="mainPage">
+    <h2 class="mb-3">PIPs Database Statistics and Downloads</h2>
+    <p class="text-muted">Browse interaction datasets and compare overlap with external resources.</p>
+
+    <h4 class="mt-4">Predicted Interactions</h4>
+    <p>
+        Number of interactions with <a href="help-score.jsp" title="Description of Score.">score</a> above selected cut-off points.
+    </p>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered table-striped pips-data-table">
+            <thead>
+                <tr>
+                    <th>Score cut off</th>
+                    <th>Interactions with score &ge; cut off</th>
+                    <th style="width: 110px;">Browse</th>
+                    <th style="width: 150px;">Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0.25</td><td>79441</td><td><a href="predictedInteractions.jsp?lr=0.25&page=1&division=25">Browse</a></td><td><a href="downloads/PredictedInteractions100.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td>1.0</td><td>37606</td><td><a href="predictedInteractions.jsp?lr=1&page=1&division=25">Browse</a></td><td><a href="downloads/PredictedInteractions400.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td>2.5</td><td>25598</td><td><a href="predictedInteractions.jsp?lr=2.5&page=1&division=25">Browse</a></td><td><a href="downloads/PredictedInteractions1000.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td>25</td><td>5394</td><td><a href="predictedInteractions.jsp?lr=25&page=1&division=25">Browse</a></td><td><a href="downloads/PredictedInteractions10000.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td>250</td><td>1232</td><td><a href="predictedInteractions.jsp?lr=250&page=1&division=25">Browse</a></td><td><a href="downloads/PredictedInteractions100000.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td>2500</td><td>498</td><td><a href="predictedInteractions.jsp?lr=2500&page=1&division=25">Browse</a></td><td><a href="downloads/PredictedInteractions1000000.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4 class="mt-4">Overlap With Other Databases</h4>
+    <p>
+        Calculations are based on fixed datasets from the time predictions were generated, with source download dates listed.
+    </p>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered table-striped pips-data-table">
+            <thead>
+                <tr>
+                    <th>Database</th>
+                    <th>Date</th>
+                    <th>Common interactions</th>
+                    <th style="width: 110px;">Browse</th>
+                    <th style="width: 150px;">Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><a href="http://www.hprd.org" title="Link to HPRD">HPRD</a> (06/2006)</td><td>12/07/2006</td><td>2814</td><td><a href="commonInteractions.jsp?db=hprd&page=1&division=25">Browse</a></td><td><a href="downloads/CommonInteractionsHPRD.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td><a href="http://dip.doe-mbi.ucla.edu/dip" title="Link to DIP">DIP</a></td><td>06/04/2006</td><td>110</td><td><a href="commonInteractions.jsp?db=dip&page=1&division=25">Browse</a></td><td><a href="downloads/CommonInteractionsDIP.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td><a href="http://bond.unleashedinformatics.com" title="Link to BIND">BIND</a> (v3.2)</td><td>12/04/2006</td><td>370</td><td><a href="commonInteractions.jsp?db=bind&page=1&division=25">Browse</a></td><td><a href="downloads/CommonInteractionsBIND.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td><a href="http://ophid.utoronto.ca/ophid" title="Link to OPHID">OPHID</a></td><td>06/04/2006</td><td>1379</td><td><a href="commonInteractions.jsp?db=ophid&page=1&division=25">Browse</a></td><td><a href="downloads/CommonInteractionsOPHID.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td colspan="2">Total common</td><td>3391</td><td><a href="commonInteractions.jsp?db=all&page=1&division=25">Browse</a></td><td><a href="downloads/CommonInteractionsALL.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+                <tr><td colspan="2">Total unique to PIPs</td><td>34215</td><td></td><td><a href="downloads/UniqueInteractionsPIPs.txt">Download</a> (<a href="help-download.jsp">?</a>)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<jsp:include page="googleAnalytics.txt" />
+</body>
 </html>
