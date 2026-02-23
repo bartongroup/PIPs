@@ -58,7 +58,7 @@
                 //Set up query
                 ResultSet rsTag;
 
-                String sqlQuery1, sqlQuery2, protID, name, protName;
+                String sqlQuery1, sqlQuery2, protID, name, protName, preferredAccession;
                 int rsSize = 0;
                 out.println("<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\">" +
                             "<html><head>" +
@@ -103,7 +103,7 @@
                 out.println("<p>" +
                 "Below is a list of the proteins that you have searched for. Entries in gray do " +
                 "not have a record within the database. If VOID is displayed, then the identifier was not " +
-                "a valid protein identifier, please use only IPI identifiers." +
+                "a valid protein identifier. Please use UniProt identifiers (legacy IPI is still accepted)." +
                 "</p>");
 
                 out.println("<TABLE border=\"1\" width=\"650\">");
@@ -129,39 +129,45 @@
                     protName = (String)protIDs.get(i);
                     protID = null;
                     name = null;
+                    preferredAccession = null;
                     rsSize = 0;
-                    sqlQuery1 = "select ID, Name from Protein where Accession = \""+protName+"\"";
+                    sqlQuery1 = "select ID, Name, COALESCE((select min(oa.Accession) from Other_Accession as oa where oa.Protein_ID = Protein.ID and oa.Source=\"SwissProt\"), Accession) as PreferredAccession from Protein where Accession = \""+protName+"\"";
                     rsTag = statement.executeQuery(sqlQuery1);
                     while (rsTag.next() && rsSize==0) {
                         protID = rsTag.getString("ID");
                         name = rsTag.getString("Name");
+                        preferredAccession = rsTag.getString("PreferredAccession");
                         rsSize = rsSize + 1;
                     }
 
-                    if (rsSize == 0 && protID!=null) {
-                        sqlQuery2 = "select Protein_ID, Name from Other_Accession as o, Protein where ID = Protein_ID and o.Accession = \""+protName+"\"";
+                    if (rsSize == 0) {
+                        sqlQuery2 = "select Protein_ID, Name, COALESCE((select min(oa2.Accession) from Other_Accession as oa2 where oa2.Protein_ID = Protein.ID and oa2.Source=\"SwissProt\"), Protein.Accession) as PreferredAccession from Other_Accession as o, Protein where ID = Protein_ID and o.Accession = \""+protName+"\"";
                         rsTag = statement.executeQuery(sqlQuery2);
                         while (rsTag.next()) {
                             protID = rsTag.getString("Protein_ID");
                             name = rsTag.getString("Name");
+                            preferredAccession = rsTag.getString("PreferredAccession");
                             rsSize = rsSize + 1;
                         }
                     }
                     rsTag.close();
 
                     if (rsSize > 0) {
+                        if (preferredAccession == null || preferredAccession.length() == 0) {
+                            preferredAccession = protName;
+                        }
                         rsTag = statement.executeQuery("select * from Protein_InteractionCount where Protein_ID="+protID);
 
 
                         while (rsTag.next()) {
                             out.println("<TR><TD>" + protName + "</TD><TD><A href=Identifier.jsp?ID="+protID+"&Interactions=Prot&LR=400&modules=off title=\"View Protein Details\">" + name + "</A></TD>");
                             out.println("" +
-                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+protName+"&LR_check=\"on\"&LR=1&Modules_check=on title=\"View Interactions\">"+rsTag.getString(2)+"</A></TD>" +
-                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+protName+"&LR_check=\"on\"&LR=2.5&Modules_check=on title=\"View Interactions\">"+rsTag.getString(3)+"</A></TD>" +
-                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+protName+"&LR_check=\"on\"&LR=12.5&Modules_check=on title=\"View Interactions\">"+rsTag.getString(4)+"</A></TD>" +
-                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+protName+"&LR_check=\"on\"&LR=25&Modules_check=on title=\"View Interactions\">"+rsTag.getString(5)+"</A></TD>" +
-                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+protName+"&LR_check=\"on\"&LR=250&Modules_check=on title=\"View Interactions\">"+rsTag.getString(6)+"</A></TD>" +
-                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+protName+"&LR_check=\"on\"&LR=2500&Modules_check=on title=\"View Interactions\">"+rsTag.getString(7)+"</A></TD>");
+                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+preferredAccession+"&LR_check=\"on\"&LR=1&Modules_check=on title=\"View Interactions\">"+rsTag.getString(2)+"</A></TD>" +
+                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+preferredAccession+"&LR_check=\"on\"&LR=2.5&Modules_check=on title=\"View Interactions\">"+rsTag.getString(3)+"</A></TD>" +
+                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+preferredAccession+"&LR_check=\"on\"&LR=12.5&Modules_check=on title=\"View Interactions\">"+rsTag.getString(4)+"</A></TD>" +
+                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+preferredAccession+"&LR_check=\"on\"&LR=25&Modules_check=on title=\"View Interactions\">"+rsTag.getString(5)+"</A></TD>" +
+                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+preferredAccession+"&LR_check=\"on\"&LR=250&Modules_check=on title=\"View Interactions\">"+rsTag.getString(6)+"</A></TD>" +
+                            "<TD><A href=html_form_action.jsp?Interactions=Prot&Prot="+preferredAccession+"&LR_check=\"on\"&LR=2500&Modules_check=on title=\"View Interactions\">"+rsTag.getString(7)+"</A></TD>");
                         }
                         out.print("</TR>");
                         rsTag.close();

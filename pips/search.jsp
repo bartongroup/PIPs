@@ -116,8 +116,9 @@
         <br>
         <h3>Multiple Identifier Search</h3>
         <p>
-            Please enter the protein <a href="help-ipi.jsp" title="IPI00018731">IPI</a> identifier (eg IPI00017381) for the proteins that 
-            you wish to search for separated by a space.
+            Please enter protein identifiers separated by a space. Use
+            <a href="help-uniprot.jsp" title="P35249">UniProt</a> identifiers by default
+            (eg P35249). Legacy <a href="help-ipi.jsp" title="IPI00018731">IPI</a> identifiers are still accepted.
         </p>
         <%
         if (m!=null) {

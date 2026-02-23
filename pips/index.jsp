@@ -46,13 +46,13 @@
         <form name="tagInput" action="html_form_action.jsp" method="get">
             <b>Quick Search:</b> <a href=search.jsp>Advanced Search</a>
             <br>
-            Protein Name : <font align="right">eg IPI00017381</font>
-            <br><input type="text" name="Prot" maxlength="12">
+            Protein Name : <font align="right">eg P35249</font>
+            <br><input type="text" name="Prot" maxlength="20">
             <br>
-            (Currently supported identifiers include 
-            <a href="help-ipi.jsp" title="IPI00018731">IPI</a>, 
-            <a href="help-refseq.jsp" title="NP_002907">RefSeq</a> and 
-            <a href="help-uniprot.jsp" title="P35249">UniProt</a> identifiers)
+            (Supported identifiers include
+            <a href="help-uniprot.jsp" title="P35249">UniProt</a> (default),
+            <a href="help-refseq.jsp" title="NP_002907">RefSeq</a> and legacy
+            <a href="help-ipi.jsp" title="IPI00018731">IPI</a> identifiers)
 
             <br>
             <br>

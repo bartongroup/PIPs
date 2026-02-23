@@ -47,8 +47,12 @@
 %>
 
 <div class="mainPage">
-    <b>International Protein Index, IPI</b>,  
+    <b>International Protein Index (IPI) - legacy / deprecated</b>,
     <a href="http://www.ebi.ac.uk/IPI/IPIhelp.html" title="Link to IPI">Link</a>
+    <p>
+        IPI identifiers are supported only for backward compatibility.
+        Please use <a href="help-uniprot.jsp" title="UniProt help">UniProt</a> identifiers for new queries.
+    </p>
     <p>
         This is a non-redundant reference database maintained by the EBI.   
         The IPI identifier is characterised by:

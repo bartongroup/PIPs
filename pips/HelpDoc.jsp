@@ -97,8 +97,8 @@
              <td>
                  <b>Quick Search</b>
                  <p>
-                     With Quick Search on the main page you can enter either an IPI (eg IPI00017381),
-                     RefSeq (eg NP_002907) or Uniprot (eg P35249) value to reference a protein within the 
+                     With Quick Search on the main page you can enter either a UniProt (eg P35249),
+                     RefSeq (eg NP_002907) or legacy IPI (eg IPI00017381) value to reference a protein within the
                      database.   Once you have clicked search you will be returned with the <a href="#pi">Protein
                      Interactions</a> results page.
                  </p>
@@ -218,7 +218,7 @@
              <td>
                  <b>Multiple Protein Search</b>
                  <p>
-                     For a multiple protein search, insert the IPI tag for each protein separated by a single 
+                     For a multiple protein search, insert the UniProt identifier for each protein separated by a single
                      space into the box provided (image top left) on the search page.   Then click Search.
                  </p>
                  <p>
@@ -272,7 +272,7 @@
          <tr><td colspan="2"><a name="e"></a><hr></td></tr>
          <tr>
              <td>
-                 <A href="evidence.jsp?Prot=IPI00016572&Prot1=6795&Prot2=6800&Interactions=Prot&LR=1&modules=on" TITLE="Example Evidence of Iteraction (Webpage)"><img src="images/Evidence.png" title="Evidence Summary"></A><br>
+                 <A href="evidence.jsp?Prot=P62308&Prot1=6795&Prot2=6800&Interactions=Prot&LR=1&modules=on" TITLE="Example Evidence of Iteraction (Webpage)"><img src="images/Evidence.png" title="Evidence Summary"></A><br>
              </td>
              <td>
                  <b>Evidence of Interaction</b>
@@ -388,7 +388,7 @@
                  </p>
                  <p>
                      The table lists the protein name and extended descriptive name, external database 
-                     reference tags (IPI, RefSeq, HPRD, UniProt and Entrez) and the protein sequence. It
+                     reference tags (UniProt, RefSeq, HPRD, legacy IPI and Entrez) and the protein sequence. It
                      also has a break down of the number of predicted interactions in relation to different
                      interaction score cutoff points, the values of which link through to the Protein 
                      Interactions results table with the respective cutoff point.
