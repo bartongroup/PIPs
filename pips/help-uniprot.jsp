@@ -50,6 +50,9 @@
     <b>UniProt</b>,  
     <a href="http://www.ebi.uniprot.org/index.shtml" title="Link to UniProt">Link</a>
     <p>
+        UniProt is the default identifier used throughout this website.
+    </p>
+    <p>
         The UniProt identifier is characterised by:
         <ul>
             <li>[A-N,R-Z][0-9][A-Z][A-Z,0-9][A-Z,0-9][0-9]</li>

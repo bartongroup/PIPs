@@ -120,7 +120,7 @@
         } else if (interaction.compareTo("Prot") == 0) { 
             //A protein has been specified, check the Acession and name in the Protein table
             String protName = prot_ID;
-            String sqlProtFind1 = "select ID, Name, Accession from Protein where Name = \""+protName+"\" or Accession = \""+protName+"\"";
+            String sqlProtFind1 = "select ID, Name, COALESCE((select min(oa.Accession) from Other_Accession as oa where oa.Protein_ID = Protein.ID and oa.Source=\"SwissProt\"), Accession) as PreferredAccession from Protein where Name = \""+protName+"\" or Accession = \""+protName+"\"";
             ResultSet rs = statement.executeQuery(sqlProtFind1);
             int rsSize = 0;
             while (rs.next()) {
@@ -130,21 +130,21 @@
                 String[] p = new String[3];
                 p[0] = rs.getString("ID");
                 p[1] = rs.getString("Name");
-                p[2] = rs.getString("Accession");
+                p[2] = rs.getString("PreferredAccession");
                 potentialProteins.add(p);
                 //out.println("<br>"+rsSize+" rs1");
                 //out.println("<br>protID: "+protID);
             }
             if (rsSize == 0) {
                 //If the Prot is not in the Protein tabel check the other acession numbers.
-                String sqlProtFind2 = "select Protein_ID, Name, o.Accession from Other_Accession as o, Protein where ID = Protein_ID and o.Accession REGEXP '^"+protName+"';";
+                String sqlProtFind2 = "select Protein_ID, Name, COALESCE((select min(oa2.Accession) from Other_Accession as oa2 where oa2.Protein_ID = Protein.ID and oa2.Source=\"SwissProt\"), Protein.Accession) as PreferredAccession from Other_Accession as o, Protein where ID = Protein_ID and o.Accession REGEXP '^"+protName+"';";
                 rs = statement.executeQuery(sqlProtFind2);
                 rsSize = 0;
                 while (rs.next()) {
                     String[] p = new String[3];
                     p[0] = rs.getString("Protein_ID");
                     p[1] = rs.getString("Name");
-                    p[2] = rs.getString("Accession");
+                    p[2] = rs.getString("PreferredAccession");
                     potentialProteins.add(p);
                     protID = rs.getString("Protein_ID");
                     //out.println(protID);<h2><a href=$home>return to search page</a></h2>
@@ -406,6 +406,7 @@
                 }
 
                 out.println("<P>Click on the protein name for more information about the protein.</P>");
+                out.println("<P>UniProt identifiers are shown by default. Legacy IPI identifiers remain supported for compatibility.</P>");
                 out.println("<P>The <A HREF=\"help-score.jsp\" TITLE=\"Description of Score.\">Score</A> column is the predicted score " +
                         "of interaction between the two proteins</P>");
                 out.println("<P>Click on the Evidence link to view a breakdown of the information " +
@@ -1019,10 +1020,10 @@
             log.close();
             
             out.println("<div class=\"interactions\">");
-            out.println("<p>Several proteins have been found that match your query. To view information about the protein click on the Protein Name, or to view the interactions at the various minimum cut off points click on the value.</p>");
+            out.println("<p>Several proteins have been found that match your query. UniProt identifiers are shown where available. To view information about the protein click on the Protein Name, or to view the interactions at the various minimum cut off points click on the value.</p>");
             out.println("<TABLE border=\"1\" width=\"650\">");
             out.println("<TR>" +
-                        "<TD rowspan=2>Protein</TD>" +
+                        "<TD rowspan=2>Preferred ID (UniProt)</TD>" +
                         "<TD rowspan=2>Name</TD>" +
                         "<TD colspan=6>No. Predicted Interactions with Score " +
                         "(<A HREF=\"help-score.jsp\" TITLE=\"Description of Score.\">?</A>) &ge;:</TD>" +

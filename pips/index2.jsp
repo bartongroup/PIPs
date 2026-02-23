@@ -19,13 +19,13 @@
             <form name="input" action="htmlActionForm.jsp" method="get">
                 <b>Quick Search:</b> <a href=search.jsp>Advanced Sequence Search</a>
             <br>
-            Protein Name : <font align="right">eg IPI00017381</font>
+            Protein Name : <font align="right">eg P35249</font>
             <br><input type="text" name="Prot">
             <br>
-            (Currently supported identifiers include 
-            <a href="http://www.ebi.ac.uk/IPI/IPIhelp.html" title="IPI00018731">IPI</a>, 
-            <a href="http://www.ncbi.nlm.nih.gov/RefSeq/" title="NP_002907">RefSeq</a> and 
-            <a href="http://www.ebi.uniprot.org/index.shtml" title="P35249">UniProt</a> identifiers)
+            (Supported identifiers include
+            <a href="http://www.ebi.uniprot.org/index.shtml" title="P35249">UniProt</a> (default),
+            <a href="http://www.ncbi.nlm.nih.gov/RefSeq/" title="NP_002907">RefSeq</a> and legacy
+            <a href="http://www.ebi.ac.uk/IPI/IPIhelp.html" title="IPI00018731">IPI</a> identifiers)
             
             <br>
             <input type="radio" name="Interactions" value="All">
@@ -66,8 +66,8 @@
         <p>
             All the predicted interactions can be browsed by selecting the All
             Predicted Interactions radio button and clicking Search, or using the 
-            Quick Search box (left) to return a specific protein by inserting an 
-            IPI, RefSeq or UniProt reference. If you would like to search for 
+            Quick Search box (left) to return a specific protein by inserting a
+            UniProt, RefSeq or legacy IPI reference. If you would like to search for
             interactions using a protein sequence, then click 
             <a href=search.jsp>here</a>.
         </p>
