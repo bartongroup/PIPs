@@ -1,5 +1,8 @@
 # Regenerate Download Accessions (IPI -> UniProt)
 
+For direct DB exports (often simpler than post-processing existing files), see:
+`mariadb/USEFUL_DB_QUERIES.md`.
+
 Use the MariaDB container directly:
 
 ```bash
