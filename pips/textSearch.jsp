@@ -199,6 +199,7 @@
             log.close();
             
             out.println("<div class=\"interactions\">");
+            out.println("<h3>Text Search Results</h3>");
             out.println("<p>Several proteins have been found that match your query. To view information about the protein click on the Protein Name, or to view the interactions at the various minimum cut off points click on the value.</p>");
             out.println("<p>Terms searched:");
             String[] unCleanSearchTerm = sT.split(" ");
@@ -223,7 +224,7 @@
                 pageCount = pageCount + 1;
             }
 
-            out.println("<br><center><TABLE border=\"0\">");
+            out.println("<br><center><TABLE border=\"0\" class=\"pips-pagination-table\">");
             out.println("<TR>");
 
             if (pg==start+1) {
@@ -260,7 +261,7 @@
             }
             out.println("</TR></TABLE></center>");
             
-            out.println("<TABLE border=\"1\" width=\"700\">");
+            out.println("<TABLE border=\"1\" width=\"700\" class=\"table table-sm table-bordered table-striped pips-data-table\">");
             out.println("<TR>\n" +
                         "<TH rowspan=2>Protein</TH>\n" +
                         "<TH rowspan=2>Name</TH>\n" +
@@ -329,7 +330,7 @@
                 }
             }
             out.println("</TABLE>");
-            out.println("<center><TABLE border=\"0\">");
+            out.println("<center><TABLE border=\"0\" class=\"pips-pagination-table\">");
             out.println("<TR>");
 
             if (pg==start+1) {

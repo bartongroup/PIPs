@@ -62,6 +62,80 @@ th {
     overflow-x: auto;
 }
 
+.pips-panel {
+    margin-top: 1.25rem;
+}
+
+.pips-table-wrap {
+    margin: 0.9rem 0;
+}
+
+.pips-data-table {
+    background: #ffffff;
+    margin-bottom: 0;
+}
+
+.pips-data-table th {
+    background: #eaf2fb;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.pips-data-table td,
+.pips-data-table th {
+    vertical-align: middle;
+}
+
+.pips-pagination-table {
+    margin: 0.75rem auto;
+    width: auto;
+}
+
+.pips-pagination-table td {
+    border: 0;
+    padding: 0.2rem 0.25rem;
+    vertical-align: middle;
+}
+
+.pips-pagination-table p {
+    margin: 0;
+}
+
+.pips-pagination-table a {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid #c8d3e4;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    text-decoration: none;
+    color: #0056b3;
+}
+
+.pips-pagination-table .diamondG {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid #d6dee9;
+    border-radius: 0.25rem;
+    background: #eef2f7;
+    color: #6b7280;
+}
+
+.mainPage .pips-legacy-form .btn,
+.protInfo .pips-legacy-form .btn,
+.interactions .pips-legacy-form .btn {
+    margin-right: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+
+.mainPage .pips-legacy-form .form-control,
+.protInfo .pips-legacy-form .form-control,
+.interactions .pips-legacy-form .form-control {
+    display: inline-block;
+    width: auto;
+    min-width: 220px;
+    max-width: 100%;
+}
+
 .indexSearch,
 .indexDescription {
     min-height: 100%;

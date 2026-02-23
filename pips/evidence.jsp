@@ -1203,7 +1203,7 @@
         out.println("<P>The Scores that are listed with each module are based on the interaction score " +
                 "where that module provides the only source of evidence.   The final Score is the integration of all " +
                 "the sources of evidence.</P>");
-        out.println("<TABLE border=1>");
+        out.println("<TABLE border=1 class=\"table table-sm table-bordered pips-data-table\">");
         out.println("<TR>" +
                         "<TH>Feature</TH>" + 
                         "<TH>Evidence</TH>" + 
@@ -1231,7 +1231,7 @@
         out.println("<TD><A href=HelpDoc.jsp#e>Orthology</A></TD>");
         out.println("<TD>");
         if (orthProt.size()>0) {
-            out.println("<TABLE border=1>");
+            out.println("<TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
             out.println("<TR>" +
                     "<TH rowspan=\"2\">Organism</TH>" + 
                     "<TH colspan=\"2\">" + p1_Name + " Orthologue</TH>" + 
@@ -1318,14 +1318,14 @@
 
             if (motifScores.size()>0) {
                 out.println("Domains present in " + p1_Name + " and " + p2_Name + ":");
-                out.println("<center><TABLE border=1>");
+                out.println("<center><TABLE border=1 class=\"table table-sm table-bordered pips-data-table\">");
                 out.println("<TR>" +
                             "<TH>Domains in " + p1_Name + "</TH>" + 
                             "<TH width=20px></TH>" +
                             "<TH>Domains in " + p2_Name + "</TH>" +
                             "</TR><TR>");
                 out.println("<TD>" +
-                        "<TABLE>");
+                        "<TABLE class=\"table table-sm table-bordered pips-data-table\">");
                 ArrayList p1M = new ArrayList();
                 ArrayList p2M = new ArrayList();
                 for (int i=0; i<p1Motifs.size(); i++) {
@@ -1339,7 +1339,7 @@
                 out.println("<TD></TD>");
 
                 out.println("<TD>" +
-                        "<TABLE>");	
+                        "<TABLE class=\"table table-sm table-bordered pips-data-table\">");	
                 for (int i=0; i<p2Motifs.size(); i++) {
                     String[] m = (String[])p2Motifs.get(i);
                     p2M.add(m[1]);
@@ -1353,7 +1353,7 @@
                 out.println("<br><p>The Chi square scores for co-occurrence of domains that are present " +
                         "in " + p1_Name + " and " + p2_Name + " are listed below.</p>");
 
-                out.println("<CENTER><TABLE border=1>");
+                out.println("<CENTER><TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<TR>" +
                             "<TH colspan=2>Domain 1</TH>" + 
                             "<TH colspan=2>Domain 2</TH>" +
@@ -1448,7 +1448,7 @@
             out.println("<TD BGCOLOR=#EEEEFF>");
             if (p1_PTM.size()>0 || p2_PTM.size()>0) {
                 out.println("<P>Protein: " + p1_Name + "</P>");
-                out.println("<CENTER><TABLE border=1>");
+                out.println("<CENTER><TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<TR>" +
                             "<TH>PTM</TH>" + 
                             "<TH>Residue</TH>" +
@@ -1471,7 +1471,7 @@
                 out.println("<HR>");
 
                 out.println("<P>Protein: " + p2_Name + "</P>");	
-                out.println("<CENTER><TABLE border=1>");
+                out.println("<CENTER><TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<TR>" +
                             "<TH>PTM</TH>" + 
                             "<TH>Residue</TH>" +
@@ -1502,7 +1502,7 @@
             out.println("<TD BGCOLOR=#EEEEFF>");
             if (p1_Local.size()>0) {
                 out.println("<P>Protein: " + p1_Name + "</P>");	
-                out.println("<CENTER><TABLE border=1>");
+                out.println("<CENTER><TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<TR>" +
                             "<TH>Localisation</TH>" + 
                             "<TH>Reference</TH>" +
@@ -1530,7 +1530,7 @@
             
             out.println("<P>Protein: " + p2_Name + "</P>");	
             if (p2_Local.size()>0) {
-                out.println("<CENTER><TABLE border=1>");
+                out.println("<CENTER><TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<TR>" +
                             "<TH>Localisation</TH>" + 
                             "<TH>Reference</TH>" +
@@ -1585,7 +1585,7 @@
                     "interactors and " + p2_Name + " has " + p2_Bridge.size() + " interactors " +
                     "of which there are " + common_Int.size() + " common interactors.</P>");
             
-            out.println("<CENTER><TABLE border=1>");
+            out.println("<CENTER><TABLE border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
             out.println("<TR>" +
                         "<TH>Common Interactor</TH>" +
                         "<TH>Name of Common Interactor</TH>" +
