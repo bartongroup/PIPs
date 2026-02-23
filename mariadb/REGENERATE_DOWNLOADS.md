@@ -78,3 +78,18 @@ FROM (
     )
 ) t;
 ```
+
+## Coverage snapshot (current dataset)
+
+As of 2026-02-23, after UniProt replacement in `pips/downloads/*.txt`:
+
+- Remaining unique IPI IDs in downloads: `314`
+- Present in `Protein`: `313`
+- Not present in `Protein`: `1` (`IPI00033904`)
+
+RefSeq breakdown for the `313` present in `Protein`:
+
+- `91` have both `RefSeq` (protein) and `RefSeq_mRNA`
+- `13` have `RefSeq` (protein) only
+- `0` have `RefSeq_mRNA` only
+- `209` have neither
