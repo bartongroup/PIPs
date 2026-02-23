@@ -86,7 +86,7 @@
                 "protein "+Name+"</p>" +
                 "<p>Clicking on the database references takes you through to that entry.</p>" +
                 "<p></p>");
-                out.println("<TABLE border=\"1\" width=\"450\">");
+                out.println("<TABLE border=\"1\" width=\"450\" class=\"table table-sm table-bordered pips-data-table\">");
                 out.println("<TR><TD width=\"100px\">Protein Name</TD><TD width=\"100px\">"+Name+"</TD><TD width=\"100px\">IPI Reference</TD><TD width=\"100px\"><a href=http://srs.ebi.ac.uk/srsbin/cgi-bin/wgetz?-e+[IPI-acc:"+Accession+"]+-vn+2 title=\"Link to IPI @ EBI\">"+Accession+"</a></TD></TR>");
                 dbLinks = statement.executeQuery(sqlProtDesc);
                 while (dbLinks.next()) {
@@ -177,7 +177,7 @@
                     out.println(newProtLine.concat(protSeq.substring(protSeq.length()-remainder,protSeq.length())));
                 }
                 
-                out.println("</code></TD></TR><TABLE><br>");
+                out.println("</code></TD></TR></TABLE><br>");
                 
                 out.println("<h4>View the Interaction Network:</h4>");
                 out.println("<p>" +
@@ -185,7 +185,7 @@
                 "required minimum interaction score, the depth away from "+Name+" that you would like to search and if you " +
                 "want to view the proteins that are predicted to interact with other listed proteins or not." +
                 "</p>");
-                out.println("<table>" +
+                out.println("<table class=\"table table-sm table-bordered pips-data-table\">" +
                 "    <form name=param action=\"startGView.jsp\" method=\"get\">" +
                 "        <input type=hidden name=protID value="+protID+">" +
                 "        <tr><td>" +
