@@ -62,15 +62,24 @@
                 String sqlRefSeq = "select Accession from Other_Accession where Source=\"RefSeq\" and Protein_ID="+protID;
                 String sqlhprd = "select Accession from Other_Accession where Source=\"HPRD\" and Protein_ID="+protID;
                 String sqlSwissProt = "select Accession from Other_Accession where Source=\"SwissProt\" and Protein_ID="+protID;
+                String sqlPreferredAccession = "select Accession from Other_Accession where Source=\"SwissProt\" and Protein_ID="+protID+" order by Accession limit 1";
                 String sqlEntrezGene = "select Entrez_GeneID from GeneProteinUpdated where Protein_ID="+protID;
                 
                 String Accession = null;
+                String preferredAccession = null;
                 String Name = null;
                 
                 dbLinks = statement.executeQuery(sqlProtIPI);
                 if (dbLinks.next()) { 
                     Accession = dbLinks.getString("Accession");
                     Name = dbLinks.getString("Name");
+                }
+                dbLinks = statement.executeQuery(sqlPreferredAccession);
+                if (dbLinks.next()) {
+                    preferredAccession = dbLinks.getString("Accession");
+                }
+                if (preferredAccession == null) {
+                    preferredAccession = Accession;
                 }
                 
                 //dbLinks = statement.executeQuery(sqlProtIntCount);
@@ -87,19 +96,28 @@
                 "<p>Clicking on the database references takes you through to that entry.</p>" +
                 "<p></p>");
                 out.println("<TABLE border=\"1\" width=\"450\">");
-                out.println("<TR><TD width=\"100px\">Protein Name</TD><TD width=\"100px\">"+Name+"</TD><TD width=\"100px\">IPI Reference</TD><TD width=\"100px\"><a href=http://srs.ebi.ac.uk/srsbin/cgi-bin/wgetz?-e+[IPI-acc:"+Accession+"]+-vn+2 title=\"Link to IPI @ EBI\">"+Accession+"</a></TD></TR>");
+                if (preferredAccession != null && Accession != null && preferredAccession.compareTo(Accession) != 0) {
+                    out.println("<TR><TD width=\"100px\">Protein Name</TD><TD width=\"100px\">"+Name+"</TD><TD width=\"100px\">UniProt Reference</TD><TD width=\"100px\"><a href=http://www.uniprot.org/uniprot/"+preferredAccession+" title=\"Link to UniProt\">"+preferredAccession+"</a></TD></TR>");
+                    out.println("<TR><TD width=\"100px\">Legacy IPI Reference</TD><TD colspan=\"3\"><a href=http://srs.ebi.ac.uk/srsbin/cgi-bin/wgetz?-e+[IPI-acc:"+Accession+"]+-vn+2 title=\"Link to IPI @ EBI\">"+Accession+"</a></TD></TR>");
+                } else {
+                    String referenceLabel = "Reference";
+                    if (Accession != null && Accession.startsWith("IPI")) {
+                        referenceLabel = "Legacy IPI Reference";
+                    }
+                    out.println("<TR><TD width=\"100px\">Protein Name</TD><TD width=\"100px\">"+Name+"</TD><TD width=\"100px\">"+referenceLabel+"</TD><TD width=\"100px\">"+Accession+"</TD></TR>");
+                }
                 dbLinks = statement.executeQuery(sqlProtDesc);
                 while (dbLinks.next()) {
                     out.println("<TR><TD>Protein Description</TD><TD colspan=\"3\">"+dbLinks.getString(1)+"</TD></TR>");
                 }
                 dbLinks = statement.executeQuery(sqlProtIntCount);
                 if (dbLinks.next()) {
-                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 2500</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+Accession+"&LR=2500&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(7)+"</A></TD></TR>");
-                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 250</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+Accession+"&LR=250&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(6)+"</A></TD></TR>");
-                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 25</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+Accession+"&LR=25&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(5)+"</A></TD></TR>");
-                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 12.5</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+Accession+"&LR=12.5&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(4)+"</A></TD></TR>");
-                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 2.5</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+Accession+"&LR=2.5&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(3)+"</A></TD></TR>");
-                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 1</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+Accession+"&LR=1&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(2)+"</A></TD></TR>");
+                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 2500</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+preferredAccession+"&LR=2500&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(7)+"</A></TD></TR>");
+                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 250</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+preferredAccession+"&LR=250&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(6)+"</A></TD></TR>");
+                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 25</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+preferredAccession+"&LR=25&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(5)+"</A></TD></TR>");
+                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 12.5</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+preferredAccession+"&LR=12.5&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(4)+"</A></TD></TR>");
+                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 2.5</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+preferredAccession+"&LR=2.5&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(3)+"</A></TD></TR>");
+                    out.println("<TR><TD colspan=\"3\">No. Interactions when score &ge; 1</TD><TD><A href=html_form_action.jsp?Interactions="+Interactions+"&Prot="+preferredAccession+"&LR=1&Modules_check="+modules+" title=\"View Interactions\">"+dbLinks.getString(2)+"</A></TD></TR>");
                 }
                 
                 out.println("<TR><TD colspan = \"4\">Interactions in other databases:</TD></TR>");
@@ -129,7 +147,7 @@
                     out.println("<TR><TD colspan=\"3\">No. Interactions in OPHID</TD><TD><A href=OtherDBpred.jsp?Interactions="+Interactions+"&Prot="+protID+"&Modules_check="+modules+"&db=OPHID title=\"View Interactions\">"+dbLinks.getString(1)+"</A></TD></TR>");
                 }
                 out.println("<TR><TD colspan = \"4\">Other database reference links</TD></TR>");
-                out.println("<TR><TD>RefSeq</TD><TD>HPRD Ref</TD><TD>Uni-Prot Ref</TD><TD>Entrez Gene Ref</TD></TR>");
+                out.println("<TR><TD>RefSeq</TD><TD>HPRD Ref</TD><TD>UniProt Ref</TD><TD>Entrez Gene Ref</TD></TR>");
                 out.print("<TR><TD>");
                 
                 //Execute queries and layout.

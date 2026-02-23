@@ -10,7 +10,7 @@ Primary protein information table.
 **Fields used:**
 - `ID` - Internal protein ID (primary key)
 - `Name` - Protein name
-- `Accession` - Primary accession (IPI)
+- `Accession` - Legacy primary accession (IPI). UniProt is preferred via `Other_Accession`
 - `AA_sequence` - Amino acid sequence
 
 **Used in:**
@@ -144,7 +144,7 @@ For a **minimal working deployment**, you need only:
 6. **Taxon** (14 rows)
 
 This gives you:
-- ✅ Protein lookup (by IPI, RefSeq, UniProt)
+- ✅ Protein lookup (by UniProt, RefSeq, legacy IPI)
 - ✅ Interaction predictions
 - ✅ Basic browsing/searching
 - ❌ No detailed evidence breakdown

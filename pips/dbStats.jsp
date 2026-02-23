@@ -43,6 +43,9 @@
      <p>
          The number of interactions with <A HREF="help-score.jsp" TITLE="Description of Score.">Score</A> above various cut off points.
      </p>
+     <p>
+         Download files use UniProt accessions where available, with legacy IPI accessions retained as fallback.
+     </p>
      <center>
      <table border="1">
          <TR>
