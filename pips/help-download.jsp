@@ -55,12 +55,16 @@
         cut off points are available for download.
     </P>
     <P>
+        Accession columns use <a href="help-uniprot.jsp" title="P35249">UniProt</a> identifiers where available.
+        If no UniProt mapping exists, a legacy <a href="help-ipi.jsp" title="IPI00018731">IPI</a> identifier is shown.
+    </P>
+    <P>
         The files are tab separated files.   There are five coloumns:
         <OL>
             <LI>Protein 1 - Name</LI>
-            <LI>Protein 1 - Accession (legacy <a href="help-ipi.jsp" title="IPI00018731">IPI</a>)</LI>
+            <LI>Protein 1 - Accession (UniProt preferred, legacy IPI fallback)</LI>
             <LI>Protein 2 - Name</LI>
-            <LI>Protein 2 - Accession (legacy <a href="help-ipi.jsp" title="IPI00018731">IPI</a>)</LI>
+            <LI>Protein 2 - Accession (UniProt preferred, legacy IPI fallback)</LI>
             <LI><A HREF="help-score.jsp">Score</A></LI>
         </OL>
         The character "\t" is used to separate each column.
