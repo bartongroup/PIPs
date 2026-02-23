@@ -40,132 +40,133 @@
     log.println(date + "\t" + ipAddressString + "\tindex.jsp");
     log.close();
 %>
-<body>
-    <div id='Alt2' class="indexSearch">
-        
-        <form name="tagInput" action="html_form_action.jsp" method="get">
-            <b>Quick Search:</b> <a href=search.jsp>Advanced Search</a>
-            <br>
-            Protein Name : <font align="right">eg IPI00017381</font>
-            <br><input type="text" name="Prot" maxlength="12">
-            <br>
-            (Currently supported identifiers include 
-            <a href="help-ipi.jsp" title="IPI00018731">IPI</a>, 
-            <a href="help-refseq.jsp" title="NP_002907">RefSeq</a> and 
-            <a href="help-uniprot.jsp" title="P35249">UniProt</a> identifiers)
-
-            <br>
-            <br>
-            <b>Additional options:</b>
-
-
-            <table>
-                <tr>
-                    <td>Display module breakdown: <input type="checkbox" name="Modules_check" checked></td>
-                </tr>
-                <tr>
-                    <td>
-                        Minimum Score (<A HREF="help-score.jsp" TITLE="Description of Score.">?</A>): <input type="text" name="LR" size="5" value="1.0">
-                    </td>
-                </tr>
-                <tr>
-                    <td><input type="submit" value="Submit"> <input type="reset" value="Reset"></td>
-                </tr>
-            </table>
-        </form>
-        
-        <hr>
-        
-        <form name="textInput" action="textSearch.jsp" method="get">
-            <b>Text Search:</b> <a href=help-textSearch.jsp>How to use Text Search ...</a>
-            <br>
-            Search Term: <input type="text" name="searchTerm" maxlength="100" size="15">
-            <br>
-                To search multiple terms, separate each with a space, eg "replication factor".
-            <br>
-            <table>
-                <tr>
-                    <td>
-                        <input type="hidden" name="page" value="1" >
-                        <input type="hidden" name="division" value="25" >
-                        <input type="submit" value="Submit"> <input type="reset" value="Reset">
-                    </td>
-                </tr>
-            </table>
-        </form>
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-1">Quick Search</h5>
+                    <p class="small text-muted mb-3">Jump to interaction results by identifier. <a href="search.jsp">Advanced Search</a></p>
+                    <form name="tagInput" action="html_form_action.jsp" method="get">
+                        <div class="form-group">
+                            <label for="Prot">Protein identifier</label>
+                            <input id="Prot" class="form-control" type="text" name="Prot" maxlength="12" placeholder="eg IPI00017381">
+                            <small class="form-text text-muted">
+                                Supported:
+                                <a href="help-ipi.jsp" title="IPI00018731">IPI</a>,
+                                <a href="help-refseq.jsp" title="NP_002907">RefSeq</a>,
+                                <a href="help-uniprot.jsp" title="P35249">UniProt</a>.
+                            </small>
+                        </div>
+                        <div class="form-group form-check">
+                            <input id="modules" class="form-check-input" type="checkbox" name="Modules_check" checked>
+                            <label class="form-check-label" for="modules">Display module breakdown</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="LR">Minimum score <a href="help-score.jsp" title="Description of Score.">?</a></label>
+                            <input id="LR" class="form-control" type="text" name="LR" value="1.0">
+                        </div>
+                        <div class="d-flex">
+                            <button class="btn btn-primary mr-2" type="submit">Submit</button>
+                            <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                        </div>
+                    </form>
+                    <hr>
+                    <h6 class="mb-1">Text Search</h6>
+                    <p class="small text-muted mb-3"><a href="help-textSearch.jsp">How to use Text Search</a></p>
+                    <form name="textInput" action="textSearch.jsp" method="get">
+                        <input type="hidden" name="page" value="1">
+                        <input type="hidden" name="division" value="25">
+                        <div class="form-group">
+                            <label for="searchTerm">Search term</label>
+                            <input id="searchTerm" class="form-control" type="text" name="searchTerm" maxlength="100">
+                            <small class="form-text text-muted">Separate multiple terms with spaces, for example: replication factor.</small>
+                        </div>
+                        <div class="d-flex">
+                            <button class="btn btn-primary mr-2" type="submit">Submit</button>
+                            <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title mb-0">What Does PIPs Do?</h5>
+                        <a href="HelpDoc.jsp" title="Link to Help Documentation">Help Document</a>
+                    </div>
+                    <p>
+                        PIPs is a database of predicted human protein-protein interactions. The predictions are generated
+                        using a naïve Bayesian classifier to calculate a <a href="help-score.jsp" title="Description of Score.">score</a>
+                        for each interaction. There are 37606 interactions with score &ge; 1, indicating the interaction
+                        is more likely to occur than not.
+                    </p>
+                    <p>The probability of interaction between two proteins is calculated by combining these features:</p>
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <a href="help-expression.jsp" title="Description of gene co-expression data.">Gene Co-expression</a>
+                            <div class="mt-2">
+                                <a href="help-expression.jsp"><img src="images/expression-diagram.png" alt="Gene Co-expression"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="help-orthology.jsp" title="Description of orthology data.">Orthology</a>
+                            <div class="mt-2">
+                                <a href="help-orthology.jsp"><img src="images/orthology-diagram.png" alt="Orthology"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="help-domain.jsp" title="Description of domain co-occurrence data.">Domain Co-occurrence</a>
+                            <div class="mt-2">
+                                <a href="help-domain.jsp"><img src="images/domain-diagram.png" alt="Domain Co-occurrence"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="help-localisation.jsp" title="Description of co-locaisation data.">Co-localisation</a>
+                            <div class="mt-2">
+                                <a href="help-localisation.jsp"><img src="images/localisation-diagram.png" alt="Co-localisation"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="help-ptm.jsp" title="Description of post-translational data.">Post Translational Modification</a>
+                            <div class="mt-2">
+                                <a href="help-ptm.jsp"><img src="images/ptm-diagram.png" alt="Post Translational Modification"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="help-transitive.jsp" title="Description of the Transitive data.">Network Analysis (Transitive)</a>
+                            <div class="mt-2">
+                                <a href="help-transitive.jsp"><img src="images/transitive-diagram.png" alt="Network Analysis"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  
-    <div class="indexDescription">
-        <table width=100%>
-            <tr>
-                <td align="left"><B>What Does PIPs Do ...</B></td>
-                <td align="right"><a href="HelpDoc.jsp" title="Link to Help Documentation">Help Document</a></td>
-            </tr>
-        </table>
-
-        <p>
-            PIPs is a database of predicted human protein-protein interactions.   The 
-            predictions have been made using a naïve Bayesian classifier to calculate 
-            a <A HREF="help-score.jsp" TITLE="Description of Score.">Score</A> 
-            of interaction. There are 37606 interactions with a Score ≥1 indicating 
-            that the interaction is more likely to occur than not to occur.
-        </p>
-        
-        <p>
-            The probability of interaction between two proteins is calculated by combining 
-            different features including:
-        </p>
-        <center>
-        <table>
-            <tr>
-                <td align="center"><A HREF="help-expression.jsp" TITLE="Description of gene co-expression data.">Gene Co-expression</A></td>
-                <td></td>
-                <td align="center"><A HREF="help-orthology.jsp" TITLE="Description of orthology data.">Orthology</A></td>
-                <td></td>
-                <td align="center"><A HREF="help-domain.jsp" TITLE="Description of domain co-occurrence data.">Domain Co-occurrence</A></td>
-            </tr>
-            <tr>
-                <td align="center"><A HREF="help-expression.jsp"><img src="images/expression-diagram.png" title="Gene Co-expression" border="0"></A></td>
-                <td></td>
-                <td align="center"><A HREF="help-orthology.jsp"><img src="images/orthology-diagram.png" title="Orthology" border="0"></A></td>
-                <td></td>
-                <td align="center"><A HREF="help-domain.jsp"><img src="images/domain-diagram.png" title="Domain Co-occurrence" border="0"></A></td>
-            </tr>
-            <tr>
-                <td align="center"><A HREF="help-localisation.jsp" TITLE="Description of co-locaisation data.">Co-localisation</A></td>
-                <td></td>
-                <td align="center"><A HREF="help-ptm.jsp" TITLE="Description of post-translational data.">Post Translational Modification</A></td>
-                <td></td>
-                <td align="center"><A HREF="help-transitive.jsp" TITLE="Description of the Transitive data.">Network Analysis (Transitive)</A></td>
-            </tr>
-            <tr>
-                <td align="center"><A HREF="help-localisation.jsp"><img src="images/localisation-diagram.png" title="Co-localisation" border="0"></A></td>
-                <td></td>
-                <td align="center"><A HREF="help-ptm.jsp"><img src="images/ptm-diagram.png" title="Post Translational Modification" border="0"></A></td>
-                <td></td>
-                <td align="center"><A HREF="help-transitive.jsp"><img src="images/transitive-diagram.png" title="Network Analysis (Transitive)" border="0"></A></td>
-            </tr>
-        </table>
-        </center>
-
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">If you use this server in your work, please cite:</h5>
+                    <p>
+                        McDowall, MD, Scott, MS and Barton, GJ <b>PIPs: Human protein-protein interactions prediction database</b>
+                        <i>Nucleic Acids Research</i> <b>37</b>:D651-D656 <b>2009</b>,
+                        <a href="http://nar.oxfordjournals.org/cgi/content/abstract/gkn870" title="Link to abstract at NAR">Abstract</a>,
+                        doi: <a href="http://dx.doi.org/10.1093/nar/gkn870" title="DOI: Link to Abstract">10.1093/nar/gkn870</a>.
+                    </p>
+                    <p class="mb-0">
+                        Scott, MS and Barton, GJ <b>Probabilistic prediction and ranking of human protein-protein interactions</b>
+                        <i>BMC Bioinformatics</i> <b>2007 8</b>:239-260
+                        <a href="http://www.biomedcentral.com/1471-2105/8/239/abstract" title="Link to abstract at BMC Bioinformatics">Abstract</a>
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
-    
-    <div class="indexReference">
-        <B>If you use this server in your work please cite:</B>
-        <p>
-            McDowall, MD, Scott, MS and Barton, GJ <b>PIPs: Human protein-protein interactions 
-            prediction database</b> <i>Nucleic Acids Research</i> <b>37</b>:D651-D656 <b>2009</b>, 
-            <a href="http://nar.oxfordjournals.org/cgi/content/abstract/gkn870" title="Link to abstract at NAR">Abstract</a>,
-            doi: <a href="http://dx.doi.org/10.1093/nar/gkn870" title="DOI: Link to Abstract">10.1093/nar/gkn870</a>.
-        </p>
-        
-        <p>
-            Scott, MS and Barton, GJ <b>Probabilistic prediction and ranking of human 
-            protein-protein interactions</b> <i>BMC Bioinformatics</i> <b>2007 8</b>:239-260 
-            <a href="http://www.biomedcentral.com/1471-2105/8/239/abstract" title="Link to 
-            abstract at BMC Bioinformatics">Abstract</a>
-        </p>
-    </div>
+</div>
 
 <jsp:include page="googleAnalytics.txt" />
 

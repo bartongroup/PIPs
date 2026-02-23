@@ -1,208 +1,192 @@
-/* 
-    Document   : style
-    Created on : 24 September 2007, 13:31
-    Author     : mmcdowall
-    Description:
-        Purpose of the stylesheet follows.
-*/
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css");
 
-/* 
-   TODO customize this sample style
-   Syntax recommendation http://www.w3.org/TR/REC-CSS2/
-*/
-
-A:link {
-    color: blue;
-}
-A:visited {
-    color: blue;
-}
-A:hover {
-    color: red; 
+body {
+    background: #f6f8fb;
+    color: #1f2937;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
-TD {
+a:link,
+a:visited {
+    color: #0056b3;
+}
+
+a:hover {
+    color: #003d80;
+    text-decoration: underline;
+}
+
+td {
     vertical-align: top;
-    font-size: 12;
+    font-size: 14px;
 }
 
-TH {
+th {
     vertical-align: bottom;
 }
 
-TD.colourRed {
-    background: #FF0000;
+.pips-navbar {
+    background: #ffffff;
 }
 
-TD.colourGrey {
-    background: #AAAAAA;
+.pips-logo {
+    height: 48px;
+    width: auto;
 }
 
-TD.colour1 {
-    background: #99BBEE
-}
-TD.colour2 {
-    background: #0088EE
-}
-TD.colour3 {
-    background: #0055EE
-}
-TD.colour4 {
-    background: #0022EE
-}
-TD.colour5 {
-    background: #0000EE
+.pips-title {
+    height: 42px;
+    width: auto;
 }
 
-BODY {
-    background: #FFFFFF;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 12;
+.mainPage,
+.protInfo,
+.interactions,
+.indexSearch,
+.indexDescription,
+.indexReference {
+    position: static;
+    width: auto;
+    max-width: 1140px;
+    margin: 1.25rem auto;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #dfe5ef;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(15, 23, 42, 0.08);
+}
+
+.interactions {
+    overflow-x: auto;
+}
+
+.indexSearch,
+.indexDescription {
+    min-height: 100%;
+}
+
+.indexDescription img {
+    max-width: 100%;
+    height: auto;
+}
+
+.indexReference {
+    margin-top: 0;
 }
 
 .HL {
-    background: yellow;
+    background: #fff3bf;
     font-weight: bold;
 }
 
 p.diamondR {
     text-align: center;
-    font-size: 12;
-    color: #FF0000
+    font-size: 12px;
+    color: #ff0000;
 }
+
 p.diamondG {
     text-align: center;
-    font-size: 12;
-    color: #AAAAAA
+    font-size: 12px;
+    color: #aaaaaa;
 }
+
 p.diamond1 {
     text-align: center;
-    font-size: 12;
-    color: #99BBEE
+    font-size: 12px;
+    color: #99bbee;
 }
+
 p.diamond2 {
     text-align: center;
-    font-size: 12;
-    color: #0088EE
+    font-size: 12px;
+    color: #0088ee;
 }
+
 p.diamond3 {
     text-align: center;
-    font-size: 12;
-    color: #0055EE
+    font-size: 12px;
+    color: #0055ee;
 }
+
 p.diamond4 {
     text-align: center;
-    font-size: 12;
-    color: #0022EE
+    font-size: 12px;
+    color: #0022ee;
 }
+
 p.diamond5 {
     text-align: center;
-    font-size: 12;
-    color: #0000EE
+    font-size: 12px;
+    color: #0000ee;
 }
 
-.headerImage {
-    position: absolute;
-    height: 100px;
-    width: 150px;
-    top: 10px;
-    left: 10px;
+td.colourRed {
+    background: #ff0000;
 }
 
-.headerTitle {
-    position: absolute;
-    height: 100px;
-    top: 10px;
-    left: 160px;
+td.colourGrey {
+    background: #aaaaaa;
 }
 
-.menuCol {
-    position: absolute;
-    width: 150px;
-    top: 120px;
-    left: 10px;
+td.colour1 {
+    background: #99bbee;
 }
 
-.mainPage {
-    position: absolute;
-    padding: 10px;
-    top: 120px;
-    left: 160px;
-    width: 740px;
-    background: #eeeeee;
-    border-style: solid;
-    border-color: #999999;
-    border-style: 2px;
+td.colour2 {
+    background: #0088ee;
 }
 
-.protInfo {
-    position: absolute;
-    padding: 10px;
-    top: 120px;
-    left: 160px;
-    width: 700px;
-    background: #eeeeee;
-    border-style: solid;
-    border-color: #999999;
-    border-width: 2px;
+td.colour3 {
+    background: #0055ee;
 }
 
-.interactions {
-    position: absolute;
-    padding: 10px;
-    top: 120px;
-    left: 160px;
-    width: 850px;
-    background: #eeeeee;
-    border-style: solid;
-    border-color: #999999;
-    border-width: 2px;
+td.colour4 {
+    background: #0022ee;
 }
 
-.indexFrame {
-    position: absolute;
-    padding: 0px;
-    top: 120;
-    left: 160px;
-    width: 900px;
+td.colour5 {
+    background: #0000ee;
 }
 
-.indexSearch {
-    position: absolute;
-    padding: 10px;
-    top: 120px;
-    left: 160px;
-    width: 250px;
-    height: 450px;
-    overflow: hidden;
-    background: #eeeeee;
-    border-style: solid;
-    border-color: #999999;
-    border-style: 2px;
+table {
+    border-collapse: collapse;
 }
 
-.indexDescription {
-    position: absolute;
-    padding: 10px;
-    top: 120px;
-    left: 450px;
-    width: 450px;
-    height: 450px;
-    overflow: auto;
-    background: #eeeeee;
-    border-style: solid;
-    border-color: #999999;
-    border-style: 2px;
+table th,
+table td {
+    padding: 0.3rem 0.5rem;
 }
 
-.indexReference {
-    position: absolute;
-    padding: 10px;
-    top: 610px;
-    left: 160px;
-    width: 740px;
-    background: #eeeeee;
-    border-style: solid;
-    border-color: #999999;
-    border-style: 2px;
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    max-width: 100%;
+}
+
+.font-monospace {
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (max-width: 991.98px) {
+    .pips-title {
+        height: 34px;
+    }
+
+    .pips-logo {
+        height: 38px;
+    }
+
+    .mainPage,
+    .protInfo,
+    .interactions,
+    .indexSearch,
+    .indexDescription,
+    .indexReference {
+        margin: 1rem 0.75rem;
+        padding: 1rem;
+    }
 }
