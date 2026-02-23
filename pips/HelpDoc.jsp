@@ -8,68 +8,60 @@
 <%@ page import="java.io.*" %>
 <%@ page import="org.apache.tomcat.*" %>
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
-
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>PIPs: Human Protein-Protein Interaction Prediction</title>
-        <LINK REL=stylesheet HREF="style.css" TYPE="text/css">
-        <SCRIPT type="text/javascript" >
-            var newwindow;
-            function poptastic(url, h, w) {
-                newwindow=window.open(url,'name', 'height='+h+',width='+w+',left=100, top=100, status=no');
-                if (window.focus) {newwindow.focus()}
-            }
-        </SCRIPT>
-    </head>
-    
-
-    <script language="javascript">
-        <!--
-            function mnZskcVRxyWiTiU() {
-                /* Munged addy code - YOU CAN EDIT COMMENT THIS TAG BETWEEN THE TWO STARS */ 
-                var gUKYtlCasIfMlfK=["119","x77","x77","x2d","112","105","112","115","x40","x63","x6f","x6d","x70","98","105","x6f","x2e","100","x75","110","100","x65","101","x2e","x61","x63","x2e","x75","x6b"];
-                var XmWNOMZrBcpmezO=[" "];
-                var OOQlFifwzaVPxZN=["119","119","x77","45","112","105","x70","115","64","99","111","x6d","112","98","x69","111","46","x64","117","x6e","x64","101","101","46","x61","x63","x2e","x75","107"];
-                document.write("<a href=\"&#x6d;&#97;&#x69;&#x6c;&#x74;&#x6f;&#00058;");
-                for (i=0; i<gUKYtlCasIfMlfK.length; i++) document.write("&#"+gUKYtlCasIfMlfK[i]+";");
-                for (i=0; i<XmWNOMZrBcpmezO.length; i++) document.write(XmWNOMZrBcpmezO[i]);
-                document.write("\">");
-                for (i=0; i<OOQlFifwzaVPxZN.length; i++) document.write("&#"+OOQlFifwzaVPxZN[i]+";");
-                document.write('</a>');
-                /* Munged addy code - YOU CAN EDIT COMMENT THIS TAG BETWEEN THE TWO STARS */
-            }
-        //-->
-    </script>
-
-
-    
-    <a name="top"></a>
-    
 <jsp:include page="headerHelpDoc.txt" />
 <jsp:useBean id="protS" scope="session" class="PIPs.ProtSeqbean" />
 <jsp:setProperty name="protS" property="*" />
 <jsp:useBean id="pip" scope="session" class="PIPs.PIPbean" />
 
- <div class="mainPage">
-     <b>Help Documentation</b>
-     <p>
-         <ul>
-             <li><a href="#contacts">Contacts</a>
-             <li><a href="#qs">Quick Search</a>
-             <li><a href="#pss">Protein Sequence Search</a>
-             <li><a href="#bs">BLAST Search</a>
-             <li><a href="#mps">Multiple Protein Search</a>
-             <li><a href="#pi">Table of Protein Interactions</a>
-             <li><a href="#e">Evidence of Interaction</a>
-             <li><a href="#ps">Protein Summary</a>
-             <li><a href="#pnv">Protein Network Viewer</a>
+<script type="text/javascript">
+    var newwindow;
+    function poptastic(url, h, w) {
+        newwindow = window.open(url, "name", "height=" + h + ",width=" + w + ",left=100, top=100, status=no");
+        if (window.focus) {
+            newwindow.focus();
+        }
+    }
+</script>
+
+<script language="javascript">
+    <!--
+        function mnZskcVRxyWiTiU() {
+            /* Munged addy code - YOU CAN EDIT COMMENT THIS TAG BETWEEN THE TWO STARS */ 
+            var gUKYtlCasIfMlfK=["119","x77","x77","x2d","112","105","112","115","x40","x63","x6f","x6d","x70","98","105","x6f","x2e","100","x75","110","100","x65","101","x2e","x61","x63","x2e","x75","x6b"];
+            var XmWNOMZrBcpmezO=[" "];
+            var OOQlFifwzaVPxZN=["119","119","x77","45","112","105","x70","115","64","99","111","x6d","112","98","x69","111","46","x64","117","x6e","x64","101","101","46","x61","x63","x2e","x75","107"];
+            document.write("<a href=\"&#x6d;&#97;&#x69;&#x6c;&#x74;&#x6f;&#00058;");
+            for (i=0; i<gUKYtlCasIfMlfK.length; i++) document.write("&#"+gUKYtlCasIfMlfK[i]+";");
+            for (i=0; i<XmWNOMZrBcpmezO.length; i++) document.write(XmWNOMZrBcpmezO[i]);
+            document.write("\">");
+            for (i=0; i<OOQlFifwzaVPxZN.length; i++) document.write("&#"+OOQlFifwzaVPxZN[i]+";");
+            document.write('</a>');
+            /* Munged addy code - YOU CAN EDIT COMMENT THIS TAG BETWEEN THE TWO STARS */
+        }
+    //-->
+</script>
+
+<a id="top"></a>
+
+ <div class="mainPage pips-help-page">
+     <h2 class="mb-3">Help Documentation</h2>
+     <div class="alert alert-light border">
+         <p class="mb-2"><strong>Contents</strong></p>
+         <ul class="mb-2 pips-help-toc">
+             <li><a href="#contacts">Contacts</a></li>
+             <li><a href="#qs">Quick Search</a></li>
+             <li><a href="#pss">Protein Sequence Search</a></li>
+             <li><a href="#bs">BLAST Search</a></li>
+             <li><a href="#mps">Multiple Protein Search</a></li>
+             <li><a href="#pi">Table of Protein Interactions</a></li>
+             <li><a href="#e">Evidence of Interaction</a></li>
+             <li><a href="#ps">Protein Summary</a></li>
+             <li><a href="#pnv">Protein Network Viewer</a></li>
          </ul>
-         (Click on the thumbnail diagrams to view a larger version of the image.)
-     </p>
+         <p class="mb-0 small text-muted">Click thumbnail diagrams to open larger versions.</p>
+     </div>
      <hr>
-     <table>
+     <table class="table table-sm table-bordered pips-data-table pips-help-table">
          <tr><td colspan="2"><a name="contacts"></a></td></tr>
          <tr>
              <td colspan="2">

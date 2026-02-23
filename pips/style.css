@@ -245,6 +245,65 @@ select {
     font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+.pips-help-page img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #dfe5ef;
+    border-radius: 0.35rem;
+}
+
+.pips-help-toc {
+    columns: 2;
+    column-gap: 1.5rem;
+}
+
+.pips-help-toc li {
+    break-inside: avoid;
+    margin-bottom: 0.2rem;
+}
+
+.pips-help-table td {
+    vertical-align: top;
+}
+
+.pips-help-table td:first-child {
+    width: 280px;
+}
+
+.pips-help-table p {
+    margin-bottom: 0.75rem;
+}
+
+.pips-help-table ul,
+.pips-help-table ol {
+    padding-left: 1.25rem;
+}
+
+center {
+    display: block;
+    margin: 0.75rem 0;
+}
+
+td[bgcolor="#EEEEFF"],
+td[bgcolor="#eeeeff"] {
+    background-color: #eef4ff !important;
+}
+
+td[bgcolor="#66FF77"],
+td[bgcolor="#66ff77"] {
+    background-color: #d8f8de !important;
+}
+
+td[bgcolor="#66BBEE"],
+td[bgcolor="#66bbee"] {
+    background-color: #d8ebf8 !important;
+}
+
+td[bgcolor="#FFFF77"],
+td[bgcolor="#ffff77"] {
+    background-color: #fff7cc !important;
+}
+
 @media (max-width: 991.98px) {
     .pips-title {
         height: 34px;
@@ -262,5 +321,9 @@ select {
     .indexReference {
         margin: 1rem 0.75rem;
         padding: 1rem;
+    }
+
+    .pips-help-toc {
+        columns: 1;
     }
 }
