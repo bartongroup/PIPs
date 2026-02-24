@@ -53,7 +53,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-lg-8">
-            <div class="card shadow-sm mb-4">
+            <div class="card shadow-sm mb-4 border-0 bg-light">
                 <div class="card-body">
                     <h4 class="card-title">Protein Sequence Search</h4>
                     <p class="text-muted">
@@ -80,7 +80,7 @@
                     </form>
                 </div>
             </div>
-            <div class="card shadow-sm mb-4">
+            <div class="card shadow-sm mb-4 border-0 bg-light">
                 <div class="card-body">
                     <h5 class="card-title">Retrieve Existing BLAST Job</h5>
                     <p class="text-muted">If you already have a query reference number, enter it below.</p>
@@ -96,7 +96,7 @@
                     </form>
                 </div>
             </div>
-            <div class="card shadow-sm mb-4">
+            <div class="card shadow-sm mb-4 border-0 bg-light">
                 <div class="card-body">
                     <h4 class="card-title">Multiple Identifier Search</h4>
                     <p class="text-muted">
