@@ -43,7 +43,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-lg-4 mb-4">
-            <div class="card h-100 shadow-sm">
+            <div class="card h-100 shadow-sm border-0 bg-light">
                 <div class="card-body">
                     <h5 class="card-title mb-1">Quick Search</h5>
                     <p class="small text-muted mb-3">Jump to interaction results by identifier. <a href="search.jsp">Advanced Search</a></p>
@@ -91,7 +91,7 @@
             </div>
         </div>
         <div class="col-lg-8 mb-4">
-            <div class="card shadow-sm h-100">
+            <div class="card shadow-sm h-100 border-0 bg-light">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <h5 class="card-title mb-0">What Does PIPs Do?</h5>
@@ -148,7 +148,7 @@
     </div>
     <div class="row">
         <div class="col-12">
-            <div class="card shadow-sm mb-4">
+            <div class="card shadow-sm mb-4 border-0 bg-light">
                 <div class="card-body">
                     <h5 class="card-title">If you use this server in your work, please cite:</h5>
                     <p>

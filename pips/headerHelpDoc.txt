@@ -7,24 +7,31 @@
         <link rel="stylesheet" href="style.css" type="text/css">
     </head>
     <body>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top pips-navbar">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center" href="index.jsp">
-                    <img src="images/logo_clear_small.png" alt="University of Dundee" class="pips-logo mr-2">
-                    <img src="images/pips-title.png" alt="PIPs" class="pips-title">
-                </a>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm sticky-top pips-navbar">
+            <div class="container pips-navbar-shell">
+                <div class="navbar-brand pips-brand mb-0">
+                    <a class="pips-brand-link" href="https://www.compbio.dundee.ac.uk" title="Barton Group">
+                        <img src="images/BG00.svg" alt="Barton Group" class="pips-brand-logo pips-brand-logo-bg">
+                    </a>
+                    <a class="pips-brand-link pips-brand-link-uod" href="https://www.dundee.ac.uk" title="University of Dundee">
+                        <img src="images/uod-logo-blue.png" alt="University of Dundee" class="pips-brand-logo pips-brand-logo-uod">
+                    </a>
+                    <a class="pips-brand-link pips-brand-link-pips" href="index.jsp" title="PIPs home">
+                        <img src="images/pips-title.png" alt="PIPs" class="pips-title">
+                    </a>
+                </div>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#pipsNav" aria-controls="pipsNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="pipsNav">
-                    <ul class="navbar-nav ml-auto">
+                    <ul class="navbar-nav ml-auto pips-nav-links">
                         <li class="nav-item"><a class="nav-link" href="index.jsp">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="search.jsp">Advanced Search</a></li>
                         <li class="nav-item"><a class="nav-link" href="HelpDoc.jsp">Help</a></li>
                         <li class="nav-item"><a class="nav-link" href="updates.jsp">Update History</a></li>
                         <li class="nav-item"><a class="nav-link" href="dbStats.jsp">Statistics</a></li>
                         <li class="nav-item"><a class="nav-link" href="dbStats.jsp">Downloads</a></li>
-                        <li class="nav-item"><a class="nav-link" href="http://www.compbio.dundee.ac.uk">Barton Group</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.compbio.dundee.ac.uk">Barton Group</a></li>
                     </ul>
                 </div>
             </div>
