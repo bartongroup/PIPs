@@ -221,13 +221,7 @@
             "            <TD><A href=\"updates.jsp\">Update History</A></TD>" +
             "        </TR>" +
             "        <TR>" +
-            "            <TD><A href=\"dbStats.jsp\">Statistics</A></TD>" +
-            "        </TR>" +
-            "        <TR>" +
             "            <TD><A href=\"dbStats.jsp\">Downloads</A></TD>" +
-            "        </TR>" +
-            "        <TR>" +
-            "            <TD><A href=\"http://www.compbio.dundee.ac.uk\">The Barton Group</A></TD>" +
             "        </TR>" +
             "    </TABLE>" +
             "</div>");

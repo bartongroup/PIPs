@@ -43,9 +43,6 @@
             <TR>
                 <TD><A href="HelpDoc.jsp">Help</A></TD>
             </TR>
-            <TR>
-                <TD><A href="http://www.compbio.dundee.ac.uk">The Barton Group</A></TD>
-            </TR>
         </TABLE>
     </div>
 

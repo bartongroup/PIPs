@@ -22,9 +22,7 @@
                     <li class="nav-item"><a class="nav-link" href="search.jsp">Advanced Search</a></li>
                     <li class="nav-item"><a class="nav-link" href="HelpDoc.jsp">Help</a></li>
                     <li class="nav-item"><a class="nav-link" href="updates.jsp">Update History</a></li>
-                    <li class="nav-item"><a class="nav-link" href="dbStats.jsp">Statistics</a></li>
                     <li class="nav-item"><a class="nav-link" href="dbStats.jsp">Downloads</a></li>
-                    <li class="nav-item"><a class="nav-link" href="https://www.compbio.dundee.ac.uk">Barton Group</a></li>
                 </ul>
             </div>
         </nav>
