@@ -1,20 +1,20 @@
 @import url("https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css");
 
 :root {
-    --pips-primary: #00539f;
-    --pips-primary-hover: #003f7a;
-    --pips-link: #00539f;
-    --pips-link-hover: #003f7a;
-    --pips-body-bg: #f8fafc;
+    --pips-primary: #007bff;
+    --pips-primary-hover: #0069d9;
+    --pips-link: #007bff;
+    --pips-link-hover: #0056b3;
+    --pips-body-bg: #ffffff;
     --pips-surface: #ffffff;
     --pips-muted-surface: #f8f9fa;
-    --pips-border: rgba(15, 23, 42, 0.1);
-    --pips-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.1);
+    --pips-border: rgba(0, 0, 0, 0.125);
+    --pips-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 
 body {
     background: var(--pips-body-bg);
-    color: #1f2937;
+    color: #212529;
     font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
     font-size: 14px;
     line-height: 1.45;
@@ -130,8 +130,8 @@ th {
 }
 
 .pips-data-table th {
-    background: #e9f1fb;
-    color: #1f2937;
+    background: #f8f9fa;
+    color: #212529;
     font-weight: 600;
 }
 
@@ -169,7 +169,7 @@ th {
 .pips-pagination-table a {
     display: inline-block;
     padding: 0.25rem 0.55rem;
-    border: 1px solid #c8d3e4;
+    border: 1px solid #dee2e6;
     border-radius: 0.25rem;
     background: var(--pips-surface);
     text-decoration: none;
@@ -179,10 +179,10 @@ th {
 .pips-pagination-table .diamondG {
     display: inline-block;
     padding: 0.25rem 0.55rem;
-    border: 1px solid #d6dee9;
+    border: 1px solid #dee2e6;
     border-radius: 0.25rem;
-    background: #eef2f7;
-    color: #6b7280;
+    background: #e9ecef;
+    color: #6c757d;
 }
 
 .table-responsive {
@@ -243,12 +243,12 @@ th {
 }
 
 .card-title {
-    color: #1f2937;
+    color: #212529;
     font-weight: 600;
 }
 
 .card.border-info {
-    border-color: rgba(0, 83, 159, 0.32) !important;
+    border-color: rgba(23, 162, 184, 0.5) !important;
 }
 
 .btn-primary {
