@@ -311,6 +311,7 @@ th {
 }
 
 .btn-primary {
+    color: #ffffff;
     background-color: var(--pips-primary);
     border-color: var(--pips-primary);
 }
@@ -318,8 +319,19 @@ th {
 .btn-primary:hover,
 .btn-primary:focus,
 .btn-primary:not(:disabled):not(.disabled):active {
+    color: #ffffff;
     background-color: var(--pips-primary-hover);
     border-color: var(--pips-primary-hover);
+}
+
+a.btn-primary,
+a.btn-primary:link,
+a.btn-primary:visited,
+a.btn-primary:hover,
+a.btn-primary:focus,
+a.btn-primary:active {
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .btn-outline-primary {
