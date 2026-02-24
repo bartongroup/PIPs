@@ -40,11 +40,10 @@
     log.println(date + "\t" + ipAddressString + "\tindex.jsp");
     log.close();
 %>
-<div class="container py-4">
+<div class="mainPage">
     <div class="row">
         <div class="col-lg-4 mb-4">
-            <div class="card h-100 shadow-sm border-0 bg-light">
-                <div class="card-body">
+            <div class="pips-section h-100">
                     <h5 class="card-title mb-1">Quick Search</h5>
                     <p class="small text-muted mb-3">Jump to interaction results by identifier. <a href="search.jsp">Advanced Search</a></p>
                     <form name="tagInput" action="html_form_action.jsp" method="get">
@@ -87,12 +86,10 @@
                             <button class="btn btn-outline-secondary" type="reset">Reset</button>
                         </div>
                     </form>
-                </div>
             </div>
         </div>
         <div class="col-lg-8 mb-4">
-            <div class="card shadow-sm h-100 border-0 bg-light">
-                <div class="card-body">
+            <div class="pips-section h-100">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <h5 class="card-title mb-0">What Does PIPs Do?</h5>
                         <a href="HelpDoc.jsp" title="Link to Help Documentation">Help Document</a>
@@ -142,14 +139,12 @@
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-12">
-            <div class="card shadow-sm mb-4 border-0 bg-light">
-                <div class="card-body">
+            <div class="pips-section mb-4">
                     <h5 class="card-title">If you use this server in your work, please cite:</h5>
                     <p>
                         McDowall, MD, Scott, MS and Barton, GJ <b>PIPs: Human protein-protein interactions prediction database</b>
@@ -162,7 +157,6 @@
                         <i>BMC Bioinformatics</i> <b>2007 8</b>:239-260
                         <a href="http://www.biomedcentral.com/1471-2105/8/239/abstract" title="Link to abstract at BMC Bioinformatics">Abstract</a>
                     </p>
-                </div>
             </div>
         </div>
     </div>

@@ -50,11 +50,10 @@
     String multiClass = (m != null) ? " is-invalid" : "";
 %>
 
-<div class="container py-4">
+<div class="mainPage">
     <div class="row">
         <div class="col-lg-8">
-            <div class="card shadow-sm mb-4 border-0 bg-light">
-                <div class="card-body">
+            <div class="pips-section mb-4">
                     <h4 class="card-title">Protein Sequence Search</h4>
                     <p class="text-muted">
                         If you have a protein sequence and would like to know if it is in the database,
@@ -78,10 +77,8 @@
                         <input type="hidden" name="searchtype" value="MD5">
                         <button class="btn btn-primary" type="submit">Search</button>
                     </form>
-                </div>
             </div>
-            <div class="card shadow-sm mb-4 border-0 bg-light">
-                <div class="card-body">
+            <div class="pips-section mb-4">
                     <h5 class="card-title">Retrieve Existing BLAST Job</h5>
                     <p class="text-muted">If you already have a query reference number, enter it below.</p>
                     <form method="GET" action="blast_retrieve.jsp">
@@ -94,10 +91,8 @@
                             </div>
                         </div>
                     </form>
-                </div>
             </div>
-            <div class="card shadow-sm mb-4 border-0 bg-light">
-                <div class="card-body">
+            <div class="pips-section mb-4">
                     <h4 class="card-title">Multiple Identifier Search</h4>
                     <p class="text-muted">
                         Enter protein <a href="help-ipi.jsp" title="IPI00018731">IPI</a> identifiers (for example IPI00017381),
@@ -112,19 +107,16 @@
                         </div>
                         <button class="btn btn-primary" type="submit">Search</button>
                     </form>
-                </div>
             </div>
         </div>
         <div class="col-lg-4">
-            <div class="card border-info shadow-sm mb-4">
-                <div class="card-body">
+            <div class="pips-section pips-section-accent mb-4">
                     <h6 class="card-title text-info">Search Tips</h6>
                     <ul class="mb-0 pl-3">
                         <li>Use one sequence at a time for MD5 matching.</li>
                         <li>Paste raw FASTA sequence text only.</li>
                         <li>Use Multi Identifier Search for batch IPI lookups.</li>
                     </ul>
-                </div>
             </div>
         </div>
     </div>

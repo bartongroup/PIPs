@@ -45,7 +45,7 @@
 
  <div class="mainPage pips-help-page">
      <h2 class="mb-3">Help Documentation</h2>
-     <div class="alert alert-light border">
+     <div class="pips-help-intro">
          <p class="mb-2"><strong>Contents</strong></p>
          <ul class="mb-2 pips-help-toc">
              <li><a href="#contacts">Contacts</a></li>
@@ -61,7 +61,7 @@
          <p class="mb-0 small text-muted">Click thumbnail diagrams to open larger versions.</p>
      </div>
      <hr>
-     <table class="table table-sm table-bordered pips-data-table pips-help-table">
+     <table class="table table-sm pips-help-table">
          <tr><td colspan="2"><a id="contacts"></a></td></tr>
          <tr>
              <td colspan="2">
