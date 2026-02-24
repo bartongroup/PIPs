@@ -40,58 +40,38 @@ th {
 }
 
 .pips-navbar {
-    background: var(--pips-muted-surface) !important;
-    border-bottom: 1px solid var(--pips-border) !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-}
-
-.pips-navbar-shell {
-    align-items: center;
-    gap: 0.75rem;
+    background: #f8f9fa !important;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .pips-brand {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    flex-wrap: nowrap;
-    gap: 0.25rem;
-    margin-right: 0.8rem;
 }
 
 .pips-brand.navbar-brand {
     padding-top: 0;
     padding-bottom: 0;
-    margin-right: 1rem;
+    margin-right: 1.5rem;
 }
 
 .pips-brand-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.15rem 0.2rem;
-    border-radius: 0.35rem;
-}
-
-.pips-brand-link:hover {
-    background: rgba(0, 83, 159, 0.08);
-    text-decoration: none;
+    display: inline-block;
 }
 
 .pips-brand-logo {
     width: auto;
+    max-width: none;
 }
 
 .pips-brand-logo-bg {
-    height: 52px;
+    height: 80px;
 }
 
 .pips-brand-logo-uod {
-    height: 52px;
-}
-
-.pips-brand-link-pips {
-    margin-left: 0.2rem;
-    padding-left: 0.55rem;
-    border-left: 1px solid rgba(15, 23, 42, 0.12);
+    height: 80px;
+    padding: 10px;
 }
 
 .pips-logo {
@@ -100,27 +80,8 @@ th {
 }
 
 .pips-title {
-    height: 34px;
+    height: 32px;
     width: auto;
-}
-
-.pips-nav-links .nav-link {
-    color: #495057 !important;
-    font-weight: 600;
-    border-radius: 0.35rem;
-    margin: 0 0.1rem;
-    padding: 0.5rem 0.65rem;
-}
-
-.pips-nav-links .nav-link:hover,
-.pips-nav-links .nav-link:focus {
-    color: #1f2937 !important;
-    background: rgba(15, 23, 42, 0.06);
-    text-decoration: none;
-}
-
-.pips-navbar .navbar-toggler {
-    margin-left: auto;
 }
 
 .mainPage,
@@ -474,30 +435,21 @@ td[bgcolor="#ffff77"] {
 }
 
 @media (max-width: 991.98px) {
-    .pips-title {
-        height: 28px;
-    }
-
     .pips-brand-logo-bg {
-        height: 42px;
+        height: 56px;
     }
 
     .pips-brand-logo-uod {
-        height: 40px;
+        height: 56px;
+        padding: 6px;
     }
 
-    .pips-brand-link-pips {
-        margin-left: 0.1rem;
-        padding-left: 0.35rem;
+    .pips-brand.navbar-brand {
+        margin-right: 0.75rem;
     }
 
-    .pips-nav-links {
-        padding-top: 0.5rem;
-    }
-
-    .pips-nav-links .nav-link {
-        margin: 0;
-        padding: 0.45rem 0.55rem;
+    .pips-title {
+        height: 26px;
     }
 
     .mainPage,
