@@ -15,9 +15,9 @@
 body {
     background: var(--pips-body-bg);
     color: #212529;
-    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    line-height: 1.45;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 a:link,
@@ -32,7 +32,7 @@ a:hover {
 
 td {
     vertical-align: top;
-    font-size: 14px;
+    font-size: inherit;
 }
 
 th {
