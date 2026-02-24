@@ -202,7 +202,7 @@
                     pageCount = pageCount + 1;
                 }
                 
-                out.println("<TABLE border=\"1\">");
+                out.println("<TABLE border=\"1\" class=\"table table-sm table-bordered pips-data-table pips-legend-table\">");
                 out.println("<TR><TH><b>Key</b></TH></TR>");
                 out.println("<TR><TH><b>Databases</b></TH></TR>");
                 out.println("<TR>\n" +
@@ -218,7 +218,7 @@
                         "</TR>");
                 out.println("</TABLE>");
                 
-                out.println("<center><TABLE border=\"0\">");
+                out.println("<div class=\"table-responsive\"><TABLE border=\"0\" class=\"pips-pagination-table\">");
                 out.println("<TR>");
                 
                 if (pg==start+1) {
@@ -253,10 +253,10 @@
                 } else {
                     out.println("<TD><p class=\"diamondG\">End >|</p><TD>");
                 }
-                out.println("</TR></TABLE></center>");
+                out.println("</TR></TABLE></div>");
                 
                 
-                out.println("<TABLE border=\"1\">");
+                out.println("<div class=\"table-responsive\"><TABLE border=\"1\" class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<thead><TR><TH>Protein 1 (<A HREF=\"help-protein.jsp\" TITLE=\"Description of Protein.\">?</A>)</TH><TH>Protein 1 Description</TH><TH>Protein 2 (<A HREF=\"help-protein.jsp\" TITLE=\"Description of Protein.\">?</A>)</TH><TH>Protein 2 Description</TH>");
                 out.println("<TH>Score (<A HREF=\"help-score.jsp\" TITLE=\"Description of Score.\">?</A>)</TH>");
                 out.println("<TH>Evidence (<A HREF=\"help-evidence.jsp\" TITLE=\"Description of Evidence.\">?</A>)</TH>");
@@ -438,9 +438,9 @@
                     
                 dbLinks.close();
                 
-                out.println("</tbody></TABLE><BR>");
+                out.println("</tbody></TABLE></div><BR>");
                 
-                out.println("<center><TABLE border=\"0\">");
+                out.println("<div class=\"table-responsive\"><TABLE border=\"0\" class=\"pips-pagination-table\">");
                 out.println("<TR>");
                 
                 if (pg==start+1) {
@@ -474,7 +474,7 @@
                 } else {
                     out.println("<TD><p class=\"diamondG\">End >|</p><TD>");
                 }
-                out.println("</TR></TABLE></center><br>");
+                out.println("</TR></TABLE></div><br>");
                 out.println("<h4>Key to Databases</h4>");
                 out.println("<OL>");
                 out.println("<li><img src=\"images/bind_logo.png\" border=\"0\"> - <a href=http://www.bind.ca/ title=\"Link to BIND\">BIND</a>");
