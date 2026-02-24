@@ -62,7 +62,7 @@
      </div>
      <hr>
      <table class="table table-sm table-bordered pips-data-table pips-help-table">
-         <tr><td colspan="2"><a name="contacts"></a></td></tr>
+         <tr><td colspan="2"><a id="contacts"></a></td></tr>
          <tr>
              <td colspan="2">
                  <b>Contact Details</b>
@@ -83,9 +83,9 @@
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="qs"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="qs"></a><hr></td></tr>
          <tr>
-             <td><A href="javascript:poptastic('image.jsp?Image=QuickSearch', 498, 298);"><img src="images/QuickSearch.png" title="Quick Search"></A></td>
+             <td><a href="javascript:poptastic('image.jsp?Image=QuickSearch', 498, 298);"><img src="images/QuickSearch.png" title="Quick Search"></a></td>
              <td>
                  <b>Quick Search</b>
                  <p>
@@ -98,9 +98,8 @@
                      There are extra options that are also available to filter the  
                      results that are returned.   These options include:
                      <ul>
-                         <li>Displaying all contributions to the Score by each module.
-                         <li>Altering the minimum Score that is used to select interactions. 
-                         The default is set to 1.
+                         <li>Displaying all contributions to the Score by each module.</li>
+                         <li>Altering the minimum Score that is used to select interactions. The default is set to 1.</li>
                      </ul>
                  </p>
                  <p>
@@ -108,30 +107,29 @@
                      of the protein to help locate the required protein.
                  </p>
                  
-                 <B>Query Syntax</B>
-                <P>
-                    <UL>
-                        <LI>Each term within the query should be separated by a space.</LI>
-                        <LI>Each term must have a length &ge; 3</LI>
-                        <LI>Use the minimum common string that you wish to seach for (eg to search for "factor" and 
-                        "factors", search using the term "factor")</LI>
-                    </UL>
-                </P>
+                 <strong>Query Syntax</strong>
+                <p>
+                    <ul>
+                        <li>Each term within the query should be separated by a space.</li>
+                        <li>Each term must have a length &ge; 3.</li>
+                        <li>Use the minimum common string that you wish to seach for (for example to search for "factor" and "factors", search using "factor").</li>
+                    </ul>
+                </p>
 
-                <P>
+                <p>
                     It is also possible to indicate terms that you do not want to be included in the search results.   Once
                     you have listed the terms that you want to search for use the "NOT" command then type each term that is not 
                     to be included in the output.
-                </P>
+                </p>
 
-                <P>
+                <p>
                     For example the text search query:
-                    <UL>
-                        <LI>replication factor NOT licensing</LI>
-                    </UL>
+                    <ul>
+                        <li>replication factor NOT licensing</li>
+                    </ul>
                     will bring back a search where the protein description contains the words "replication" or "factor", but not 
                     proteins that contain the word "licensing".
-                </P>
+                </p>
                  
                  <br>
                  <p>
@@ -139,9 +137,9 @@
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="pss"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="pss"></a><hr></td></tr>
          <tr>
-             <td><A href="javascript:poptastic('image.jsp?Image=AdvancedSearch', 475, 787);"><img src="images/AdvancedSearch.png" title="Protein Sequence Search"></A></td>
+             <td><a href="javascript:poptastic('image.jsp?Image=AdvancedSearch', 475, 787);"><img src="images/AdvancedSearch.png" title="Protein Sequence Search"></a></td>
              <td>
                  <b>Protein Sequence Search</b>
                  <p>
@@ -162,13 +160,13 @@
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="bs"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="bs"></a><hr></td></tr>
          <tr>
              <td>
-                 <A href="javascript:poptastic('image.jsp?Image=BlastSequence', 209, 796);"><img src="images/BlastSequence.png" title="Blast Sequence"></A><br>
-                 <A href="javascript:poptastic('image.jsp?Image=RetrieveResults', 304, 819);"><img src="images/RetrieveResults.png" title="Retrieve Results"></A><br>
-                 <A href="javascript:poptastic('image.jsp?Image=BlastResults', 598, 806);"><img src="images/BlastResults.png" title="Blast Results"></A><br>
-                 <A href="javascript:poptastic('image.jsp?Image=RetrieveResults2', 340, 787);"><img src="images/RetrieveResults2.png" title="Waiting For BLAST Results"></A><br>
+                 <a href="javascript:poptastic('image.jsp?Image=BlastSequence', 209, 796);"><img src="images/BlastSequence.png" title="Blast Sequence"></a><br>
+                 <a href="javascript:poptastic('image.jsp?Image=RetrieveResults', 304, 819);"><img src="images/RetrieveResults.png" title="Retrieve Results"></a><br>
+                 <a href="javascript:poptastic('image.jsp?Image=BlastResults', 598, 806);"><img src="images/BlastResults.png" title="Blast Results"></a><br>
+                 <a href="javascript:poptastic('image.jsp?Image=RetrieveResults2', 340, 787);"><img src="images/RetrieveResults2.png" title="Waiting For BLAST Results"></a><br>
              </td>
              <td>
                  <b>BLAST Search</b>
@@ -201,11 +199,11 @@
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="mps"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="mps"></a><hr></td></tr>
          <tr>
              <td>
-                 <A href="javascript:poptastic('image.jsp?Image=MultipleIdentifierSearch1', 265, 788);"><img src="images/MultipleIdentifierSearch1.png" title="Multiple identifier search box"></A><br>
-                 <A href="javascript:poptastic('image.jsp?Image=MultipleIdentifierSearch2', 369, 787);"><img src="images/MultipleIdentifierSearch2.png" title="Results page"></A><br>
+                 <a href="javascript:poptastic('image.jsp?Image=MultipleIdentifierSearch1', 265, 788);"><img src="images/MultipleIdentifierSearch1.png" title="Multiple identifier search box"></a><br>
+                 <a href="javascript:poptastic('image.jsp?Image=MultipleIdentifierSearch2', 369, 787);"><img src="images/MultipleIdentifierSearch2.png" title="Results page"></a><br>
              </td>
              <td>
                  <b>Multiple Protein Search</b>
@@ -227,10 +225,10 @@
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="pi"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="pi"></a><hr></td></tr>
          <tr>
             <td>
-                 <A href="javascript:poptastic('image.jsp?Image=html_form_action', 1748, 893);"><img src="images/html_form_action.png" title="Predicted Interactions Results Page"></A>
+                 <a href="javascript:poptastic('image.jsp?Image=html_form_action', 1748, 893);"><img src="images/html_form_action.png" title="Predicted Interactions Results Page"></a>
             </td>
             <td>
                 <b>Table of Protein Interactions</b>
@@ -261,10 +259,10 @@
                  </p>
             </td>
          </tr>
-         <tr><td colspan="2"><a name="e"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="e"></a><hr></td></tr>
          <tr>
              <td>
-                 <A href="evidence.jsp?Prot=IPI00016572&Prot1=6795&Prot2=6800&Interactions=Prot&LR=1&modules=on" TITLE="Example Evidence of Iteraction (Webpage)"><img src="images/Evidence.png" title="Evidence Summary"></A><br>
+                 <a href="evidence.jsp?Prot=IPI00016572&Prot1=6795&Prot2=6800&Interactions=Prot&LR=1&modules=on" title="Example Evidence of Iteraction (Webpage)"><img src="images/Evidence.png" title="Evidence Summary"></a><br>
              </td>
              <td>
                  <b>Evidence of Interaction</b>
@@ -292,35 +290,35 @@
                  
                  <b>Features</b>
                  <p>
-                     <b><A HREF="help-expression.jsp" TITLE="Description of Expression Data">Gene Co-expression</A></b>:
+                     <b><a href="help-expression.jsp" title="Description of Expression Data">Gene Co-expression</a></b>:
                      Shows the Pearson's correlation of co-expression over a range 
                      of conditions for a protein pair.
                  </p>
                  <p>
-                     <b><A HREF="help-orthology.jsp" TITLE="Description of Orthology Data">Orthology</A></b>:
+                     <b><a href="help-orthology.jsp" title="Description of Orthology Data">Orthology</a></b>:
                      Lists orthologous interactions for a protein pair. An orthologous 
                      interaction is when two proteins in one species are inferred to interact due to a 
                      homologous pair of proteins in a second species being identified as interacting.
                  </p>
                  <p>
-                     <b><A HREF="help-domain.jsp" TITLE="Description of Domain Data">Domains</A></b>:
+                     <b><a href="help-domain.jsp" title="Description of Domain Data">Domains</a></b>:
                      Provides a list of the domains that are present in each of the proteins.
                      Chi square scores for the co-occurrence of the domains are also provided, are also 
                      highlighted if the domains are present in one or the other protein or if present in 
                      both proteins.
                  </p>
                  <p>
-                     <b><A HREF="help-ptm.jsp" TITLE="Description of PTM Data">Post-Translational Modifications</A></b>:
+                     <b><a href="help-ptm.jsp" title="Description of PTM Data">Post-Translational Modifications</a></b>:
                      Lists the PTMs present in both proteins and the 
                      residue number of where they occur.
                  </p>
                  <p>
-                     <b><A HREF="help-localisation.jsp" TITLE="Description of Localisation Data">Localisation</A></b>:
+                     <b><a href="help-localisation.jsp" title="Description of Localisation Data">Localisation</a></b>:
                      Lists where the proteins have been annotated to be localised to in
                      the cell.
                  </p>
                  <p>
-                     <b><A HREF="help-transitive.jsp" TITLE="Description of Transitive Data">Local Network Topology (Transitive Score)</A></b>:
+                     <b><a href="help-transitive.jsp" title="Description of Transitive Data">Local Network Topology (Transitive Score)</a></b>:
                      Uses the network topology calculated from 
                      gene co-expression, orthology and the combined feature set to predict interaction.   
                      The score for interaction is based on a protein pair having a common set of interactions
@@ -329,21 +327,21 @@
                      listed are those output by the transitive module and not the Total Score value.
                  </p>
                  
-                 <B>Example</B>
-                 <P>
+                 <strong>Example</strong>
+                 <p>
                      The figure (left) shows the evidence for the prediction of interaction between SNRPG and SNRPD3.
                      The Expression section reports that there is a high Pearson’s correlation of 0.93 between the 
                      expression of the two genes as studied in the 
-                     <A HREF="http://www.ncbi.nlm.nih.gov/sites/entrez?db=gds&cmd=search&term=GDS596" TITLE="Link to NCBI GEO website">GDS596</A> 
+                     <a href="http://www.ncbi.nlm.nih.gov/sites/entrez?db=gds&cmd=search&term=GDS596" title="Link to NCBI GEO website">GDS596</a> 
                      dataset from the 
-                     <A HREF="http://www.ncbi.nlm.nih.gov/geo/" TITLE="Link to NCBI GEO">NCBI GEO</A> 
+                     <a href="http://www.ncbi.nlm.nih.gov/geo/" title="Link to NCBI GEO">NCBI GEO</a> 
                      database.  The Orthology section shows the orthologous proteins from <I>S. cerevisiae</I>, 
                      <I>C. elegans</I> and <I>D. melanogaster</I> as judged by the 
-                     <A href="http://inparanoid.sbc.su.se/cgi-bin/index.cgi" title="Link to InParanoid">Inparalog score</A>
+                     <a href="http://inparanoid.sbc.su.se/cgi-bin/index.cgi" title="Link to InParanoid">Inparalog score</a>
                      and highlights the fact that interactions have been documented only in <I>S. cerevisiae</I>, 
                      whilst in <I>C. elegans</I> and <I>D. melanogaster</I> the genes have been observed, but no 
                      studies have been performed to confirm an interaction.  Links to 
-                     <A HREF="http://www.ncbi.nlm.nih.gov/pubmed/"  TITLE="Link to PubMed">PubMed</A>
+                     <a href="http://www.ncbi.nlm.nih.gov/pubmed/"  title="Link to PubMed">PubMed</a>
                      are included to allow further exploration of the evidence on which the prediction is based.   
                      The information required by the combined module covers three sections.   
                      The Domains section, lists the domains that are present in each protein along with a Chi-square 
@@ -359,17 +357,17 @@
                      names and the interaction score between SNRPG and the common interactor and SNRPD3 and the common 
                      interactor.   For example, both SNRPG and SNRPD3 have a calculated interaction scores of 2.07E3 
                      and 3.41E3, respectively, with the common interactor SNRPD1.
-                 </P>
+                 </p>
                  <br>
                  <p>
                      <a href="#top">Back to top</a>
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="ps"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="ps"></a><hr></td></tr>
          <tr>
              <td>
-                 <A href="javascript:poptastic('image.jsp?Image=Identifier', 1258, 743);"><img src="images/Identifier.png" title="Protein Summary"></A><br>
+                 <a href="javascript:poptastic('image.jsp?Image=Identifier', 1258, 743);"><img src="images/Identifier.png" title="Protein Summary"></a><br>
              </td>
              <td>
                  <b>Protein Summary</b>
@@ -391,12 +389,12 @@
                  </p>
              </td>
          </tr>
-         <tr><td colspan="2"><a name="pnv"></a><hr></td></tr>
+         <tr><td colspan="2"><a id="pnv"></a><hr></td></tr>
          <tr>
              <td>
-                 <A href="javascript:poptastic('image.jsp?Image=ViewInteractionNetwork1', 331, 743);"><img src="images/ViewInteractionNetwork1.png" title="Create Network ..."></A><br>
-                 <A href="javascript:poptastic('image.jsp?Image=ViewInteractionNetwork2', 353, 518);"><img src="images/ViewInteractionNetwork2.png" title="Security Warning"></A><br>
-                 <A href="javascript:poptastic('image.jsp?Image=ViewInteractionNetwork3', 1008, 1045);"><img src="images/ViewInteractionNetwork3.png" title="Interaction Network"></A><br>
+                 <a href="javascript:poptastic('image.jsp?Image=ViewInteractionNetwork1', 331, 743);"><img src="images/ViewInteractionNetwork1.png" title="Create Network ..."></a><br>
+                 <a href="javascript:poptastic('image.jsp?Image=ViewInteractionNetwork2', 353, 518);"><img src="images/ViewInteractionNetwork2.png" title="Security Warning"></a><br>
+                 <a href="javascript:poptastic('image.jsp?Image=ViewInteractionNetwork3', 1008, 1045);"><img src="images/ViewInteractionNetwork3.png" title="Interaction Network"></a><br>
              </td>
              <td>
                  <b>Protein Network Viewer</b>
@@ -408,11 +406,11 @@
                  <p>
                      From the <a href="#ps" title="Description of Protein Summary page">Protein Summary</a> 
                      page, there is a section to "View the Interaction Network".   Here you can:
-                     <OL>
-                         <li>Set the minimum Score that you would like to limit the neighbours to.
-                         <li>Set the network depth
-                         <li>Specify if single interacting proteins should be included
-                     </OL>
+                     <ol>
+                         <li>Set the minimum score that you would like to limit the neighbours to.</li>
+                         <li>Set the network depth.</li>
+                         <li>Specify whether single interacting proteins should be included.</li>
+                     </ol>
                      The Score can be &ge; 1.   The higher the value, the greater the 
                      confidence that the predicted protein interacts with the main protein.
                  </p>
@@ -431,15 +429,11 @@
                      This will launch the web application.   You will need to click "Run" when you are presented
                      with the security warning.   When the application has loaded you can view the network, but 
                      also perform the following manipulations on the diagram:
-                     <OL>
-                         <LI>When Mouse Mode Transform is selected you are able to click and drag the whole 
-                         network to move it around the window.
-                         <LI>When Mouse Mode Picker is selected you are able to click on individual proteins, 
-                         or highlight groups of nodes, then click and drag them about the window to rearrange
-                         them into the required geometry.
-                         <LI>Using either the plus (+) and minus (-) button or the scroll wheel on your mouse,
-                         you can zoom in and out of the network.
-                     </OL>
+                     <ol>
+                         <li>When Mouse Mode Transform is selected you are able to click and drag the whole network to move it around the window.</li>
+                         <li>When Mouse Mode Picker is selected you are able to click on individual proteins, or highlight groups of nodes, then click and drag them about the window to rearrange them into the required geometry.</li>
+                         <li>Using either the plus (+) and minus (-) button or the scroll wheel on your mouse, you can zoom in and out of the network.</li>
+                     </ol>
                      Once you have an image that you want, you can then save it as a PNG file.   You are also 
                      able to download the adjacency table (a table that associates all the proteins in the 
                      network) so that you can load it into your graph viewing program of choice.
@@ -448,10 +442,10 @@
                      The application requires Java 1.5 or greater to run and uses Java WebStart to load.   If you
                      are having difficulties please view the respective help pages at Sun Microsystems for further 
                      information about Java:
-                     <OL>
-                         <LI><A HREF="http://www.java.com/en/download/" TITLE="Link to Download the latest version of Java">Java Download page</A></LI>
-                         <LI><A HREF="http://java.com/en/download/faq/5000070700.xml" TITLE="Link to java.com Help pages for Java Web Start">Java Web Start</A></LI>
-                     </OL>
+                     <ol>
+                         <li><a href="http://www.java.com/en/download/" title="Link to Download the latest version of Java">Java Download page</a></li>
+                         <li><a href="http://java.com/en/download/faq/5000070700.xml" title="Link to java.com Help pages for Java Web Start">Java Web Start</a></li>
+                     </ol>
                  </p>
                  <br>
                  <p>
