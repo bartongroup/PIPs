@@ -183,6 +183,15 @@ docker-compose down -v
 docker-compose up -d --build pips
 ```
 
+### Build and Export Webapp Image Archive
+```bash
+# Build + export default latest tag
+./build-webapp-image.sh
+
+# Build + export dev tag
+./build-webapp-image.sh --tag dev --output pips-webapp-dev.tar.gz
+```
+
 **Note**: On Apple Silicon Macs, the PIPs image requires `platform: linux/amd64` due to BLAST binaries (see compose files).
 
 ### Database Shell

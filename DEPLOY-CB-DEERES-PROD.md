@@ -7,7 +7,7 @@ Deployment guide for PIPs on cb-deeres-prod using Podman pods.
 - **Pod**: `pips-pod` - Groups MariaDB and webapp containers with shared network
 - **Port**: 48080 (host) → 8080 (webapp container)
 - **Database**: Internal to pod, not exposed to host
-- **Systemd**: Single unit file manages entire pod
+- **Systemd**: `pod-pips-pod.service` (and optional `pod-pips-dev-pod.service` for dev)
 
 ## Preparation on Build Machine
 
@@ -22,11 +22,11 @@ Deployment guide for PIPs on cb-deeres-prod using Podman pods.
 ### 2. Save Webapp Image
 
 ```bash
-# Build if needed
-docker-compose build pips
+# Build and export production image
+./build-webapp-image.sh --tag latest --output pips-webapp-latest.tar.gz
 
-# Save image to tarball
-docker save pips-webapp:latest | gzip > pips-webapp.tar.gz
+# Optional: also build dev image for separate dev pod
+# ./build-webapp-image.sh --tag dev --output pips-webapp-dev.tar.gz
 ```
 
 ### 3. Transfer to Server
@@ -34,7 +34,9 @@ docker save pips-webapp:latest | gzip > pips-webapp.tar.gz
 ```bash
 # Transfer artifacts
 scp pips-mariadb-data.tar.gz pods@cb-deeres-prod:/path/to/pips/
-scp pips-webapp.tar.gz pods@cb-deeres-prod:/path/to/pips/
+scp pips-webapp-latest.tar.gz pods@cb-deeres-prod:/path/to/pips/
+# Optional dev image:
+# scp pips-webapp-dev.tar.gz pods@cb-deeres-prod:/path/to/pips/
 ```
 
 ## Deployment on cb-deeres-prod
@@ -50,10 +52,13 @@ cd /path/to/pips
 
 ```bash
 # Load webapp image into Podman
-podman load -i pips-webapp.tar.gz
+podman load -i pips-webapp-latest.tar.gz
 
 # Verify
 podman images | grep pips-webapp
+
+# If needed, normalize tag name used below
+podman tag pips-webapp:latest localhost/pips-webapp:latest
 ```
 
 ### 2. Create and Populate Database Volume
@@ -75,11 +80,14 @@ podman run --rm -v pips-mariadb-data:/data:ro alpine \
 ### 3. Create Podman Pod
 
 ```bash
+# Create shared network (needed for optional separate dev pod)
+podman network inspect pips-net >/dev/null 2>&1 || podman network create pips-net
+
 # Create pod with published port 48080
 podman pod create \
   --name pips-pod \
   --publish 48080:8080 \
-  --network bridge
+  --network pips-net
 
 # Verify pod created
 podman pod ls
@@ -227,10 +235,10 @@ systemctl --user disable pod-pips-pod.service
 
 ```bash
 # Transfer new image
-scp pips-webapp.tar.gz pods@cb-deeres-prod:/path/to/pips/
+scp pips-webapp-latest.tar.gz pods@cb-deeres-prod:/path/to/pips/
 
 # On server
-podman load -i pips-webapp.tar.gz
+podman load -i pips-webapp-latest.tar.gz
 
 # Restart pod (will use new image)
 systemctl --user restart pod-pips-pod.service
@@ -238,7 +246,114 @@ systemctl --user restart pod-pips-pod.service
 
 **Note**: Database volume persists across updates.
 
-### Update Database
+## Deploy Dev Webapp (Option 2: Separate Dev Pod on Shared Network)
+
+This keeps production and dev lifecycles separate while sharing the existing MariaDB container.
+
+### 1. Build and Transfer Dev Image
+
+```bash
+# On build machine
+./build-webapp-image.sh --tag dev --output pips-webapp-dev.tar.gz
+scp pips-webapp-dev.tar.gz pods@cb-deeres-prod:/path/to/pips/
+```
+
+### 2. One-Time: Recreate Production Pod on Shared Network
+
+Skip this step if `pips-pod` is already using `pips-net` (for fresh installs from this guide, it is).
+
+```bash
+# On server
+podman network inspect pips-net >/dev/null 2>&1 || podman network create pips-net
+
+# Brief downtime while the production pod is recreated
+systemctl --user stop pod-pips-pod.service
+podman pod rm -f pips-pod
+
+podman pod create \
+  --name pips-pod \
+  --publish 48080:8080 \
+  --network pips-net
+
+podman run -d \
+  --name pips-mariadb \
+  --pod pips-pod \
+  --platform linux/amd64 \
+  -v pips-mariadb-data:/var/lib/mysql:Z \
+  -e MARIADB_ROOT_PASSWORD=rootpassword \
+  -e MARIADB_DATABASE=nucleolar \
+  -e MARIADB_USER=pips \
+  -e MARIADB_PASSWORD=pipspassword \
+  docker.io/library/mariadb:10.11
+
+podman run -d \
+  --name pips-webapp \
+  --pod pips-pod \
+  --platform linux/amd64 \
+  -e DB_HOST=localhost \
+  -e DB_PORT=3306 \
+  -e DB_NAME=nucleolar \
+  -e DB_USER=pips \
+  -e DB_PASSWORD=pipspassword \
+  -e BLAST_SCRIPT_PATH=/opt/pips/bin/run_blast_simple.pl \
+  -e BLAST_DB_PATH=/opt/pips/database/prot_human \
+  -e BLAST_QUERY_DIR=/opt/pips/query \
+  localhost/pips-webapp:latest
+
+podman generate systemd --new --files --name pips-pod
+mv pod-pips-pod.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable pod-pips-pod.service
+systemctl --user start pod-pips-pod.service
+```
+
+### 3. Create the Dev Pod and Run Dev Webapp
+
+```bash
+podman load -i pips-webapp-dev.tar.gz
+podman tag pips-webapp:dev localhost/pips-webapp:dev
+
+podman pod create \
+  --name pips-dev-pod \
+  --publish 48081:8080 \
+  --network pips-net
+
+podman run -d \
+  --name pips-webapp-dev \
+  --pod pips-dev-pod \
+  --platform linux/amd64 \
+  -e DB_HOST=pips-mariadb \
+  -e DB_PORT=3306 \
+  -e DB_NAME=nucleolar \
+  -e DB_USER=pips \
+  -e DB_PASSWORD=pipspassword \
+  -e BLAST_SCRIPT_PATH=/opt/pips/bin/run_blast_simple.pl \
+  -e BLAST_DB_PATH=/opt/pips/database/prot_human \
+  -e BLAST_QUERY_DIR=/opt/pips/query \
+  localhost/pips-webapp:dev
+
+podman generate systemd --new --files --name pips-dev-pod
+mv pod-pips-dev-pod.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable pod-pips-dev-pod.service
+systemctl --user start pod-pips-dev-pod.service
+```
+
+### 4. Verify Prod and Dev
+
+```bash
+# Prod
+curl http://localhost:48080/pips/
+
+# Dev
+curl http://localhost:48081/pips/
+
+# Pod status
+podman pod ps
+podman ps --pod
+```
+
+## Update Database Volume
 
 ```bash
 # Stop services
@@ -261,10 +376,11 @@ systemctl --user start pod-pips-pod.service
 
 ## Firewall Configuration
 
-If firewall is enabled, open port 48080:
+If firewall is enabled, open ports 48080 (prod) and 48081 (dev):
 
 ```bash
 sudo firewall-cmd --add-port=48080/tcp --permanent
+sudo firewall-cmd --add-port=48081/tcp --permanent
 sudo firewall-cmd --reload
 ```
 
@@ -278,7 +394,7 @@ ss -tlnp | grep 48080
 
 # Change port in pod creation
 podman pod rm pips-pod
-podman pod create --name pips-pod --publish 48081:8080
+podman pod create --name pips-pod --publish 48082:8080
 # Then recreate containers
 ```
 
@@ -291,7 +407,7 @@ sudo ausearch -m avc -ts recent | grep pips
 # If volume access issues, ensure :Z flag on volume mount
 ```
 
-### Database not accessible from webapp
+### Database not accessible from webapp (prod pod)
 
 ```bash
 # Verify both containers in same pod
@@ -302,6 +418,17 @@ podman exec pips-mariadb ss -tlnp | grep 3306
 
 # Test connection from webapp container
 podman exec pips-webapp nc -zv localhost 3306
+```
+
+### Database not accessible from dev webapp
+
+```bash
+# Verify both pods are on pips-net
+podman pod inspect pips-pod | grep -A3 '"Networks"'
+podman pod inspect pips-dev-pod | grep -A3 '"Networks"'
+
+# Resolve db container name from dev container network namespace
+podman exec pips-webapp-dev getent hosts pips-mariadb
 ```
 
 ### Container fails to start
@@ -327,20 +454,27 @@ To completely remove the deployment:
 # Stop and disable service
 systemctl --user stop pod-pips-pod.service
 systemctl --user disable pod-pips-pod.service
+systemctl --user stop pod-pips-dev-pod.service || true
+systemctl --user disable pod-pips-dev-pod.service || true
 
 # Remove systemd unit
-rm ~/.config/systemd/user/pod-pips-pod.service
+rm -f ~/.config/systemd/user/pod-pips-pod.service
+rm -f ~/.config/systemd/user/pod-pips-dev-pod.service
 systemctl --user daemon-reload
 
 # Remove pod and containers
 podman pod rm -f pips-pod
+podman pod rm -f pips-dev-pod
 
 # Remove volume (WARNING: deletes database)
 podman volume rm pips-mariadb-data
 
 # Remove images
-podman rmi pips-webapp:latest
+podman rmi pips-webapp:dev localhost/pips-webapp:dev pips-webapp:latest
 podman rmi mariadb:10.11
+
+# Optional: remove shared network
+podman network rm pips-net
 ```
 
 ## Architecture Notes
@@ -351,7 +485,7 @@ podman rmi mariadb:10.11
 - **Atomic management**: Single systemd unit controls both containers
 - **Port publishing**: Only webapp port exposed to host
 - **Network isolation**: Database not accessible outside pod
-- **Simplified networking**: No need for custom Podman networks
+- **Predictable service boundaries**: Pod-level networking and port mapping
 
 ### Alternative: Separate Containers
 

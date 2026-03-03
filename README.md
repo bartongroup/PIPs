@@ -10,6 +10,9 @@ rsync -av gjb-www-4:/cluster/gjb_lab/webservices/www-pip/tomcat/webapps/pips/ ./
 
 # Build image
 docker build -t pips:latest .
+
+# Build and export transferable webapp image archive
+./build-webapp-image.sh --tag dev --output pips-webapp-dev.tar.gz
 ```
 ## Quick Start
 
