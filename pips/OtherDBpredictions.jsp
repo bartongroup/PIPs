@@ -82,7 +82,7 @@
                 
                 dbLinks = statement.executeQuery(sqlSearch);
                 
-                out.println("<br><TABLE border=\"1\">");
+                out.println("<br><div class=\"table-responsive\"><TABLE border=\"1\" class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<TR><TH>Protein 1<TH>Protein 2");
                 out.println("<TH>PIPs Likelihood Ratio");
                 out.println("<TH>Database</TR>");
@@ -201,7 +201,7 @@
                     }
                 }
                 dbLinks.close();
-                out.println("</TABLE><BR>");
+                out.println("</TABLE></div><BR>");
                 out.println("<h4>Key to Databases</h4>");
                 out.println("<OL>");
                 out.println("<li><img src=\"images/bind_logo.png\" border=\"0\"> - <a href=http://www.bind.ca/ title=\"Link to BIND\">BIND</a>");

@@ -1,44 +1,37 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <title>PIPs: Human Protein-Protein Interaction Prediction</title>
-        <LINK REL=stylesheet HREF="style.css" TYPE="text/css">
+        <link rel="stylesheet" href="style.css" type="text/css">
         <script type="text/javascript" src="lib/MochiKit/MochiKit.js"></script>
         <script type="text/javascript" src="sortable_tables.js"></script>
     </head>
     <body>
-    <div class="headerImage">
-        <a href="http://www.dundee.ac.uk"><img src="images/logo_clear_small.png" border="0"></a>
-    </div>
-
-    <div class="headerTitle">
-        <a href="index.jsp"><img src="images/pips-title.png" border="0"></a>
-    </div>
-    
-    <div class="menuCol">
-        <TABLE width="100%">
-            <TR>
-                <TD><A href="index.jsp">Home</A></TD>
-            </TR>
-            <TR>
-                <TD><A href="search.jsp">Advanced Search</A></TD>
-            </TR>
-            <TR>
-                <TD><A href="HelpDoc.jsp">Help</A></TD>
-            </TR>
-            <TR>
-                <TD><A href="updates.jsp">Update History</A></TD>
-            </TR>
-            <TR>
-                <TD><A href="dbStats.jsp">Statistics</A></TD>
-            </TR>
-            <TR>
-                <TD><A href="dbStats.jsp">Downloads</A></TD>
-            </TR>
-            <TR>
-                <TD><A href="http://www.compbio.dundee.ac.uk">The Barton Group</A></TD>
-            </TR>
-        </TABLE>
-    </div>
+        <nav class="navbar navbar-expand-md navbar-light bg-light pips-navbar">
+            <div class="container">
+                <div class="navbar-brand pips-brand">
+                    <a class="pips-brand-link" href="https://www.compbio.dundee.ac.uk" title="Barton Group">
+                        <img src="images/BG00.svg" alt="Barton Group" class="pips-brand-logo pips-brand-logo-bg">
+                    </a>
+                    <a class="pips-brand-link pips-brand-link-uod" href="https://www.dundee.ac.uk" title="University of Dundee">
+                        <img src="images/uod-logo-blue.png" alt="University of Dundee" class="pips-brand-logo pips-brand-logo-uod">
+                    </a>
+                </div>
+                <ul class="navbar-nav pips-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="index.jsp">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.jsp">Advanced Search</a></li>
+                    <li class="nav-item"><a class="nav-link" href="HelpDoc.jsp">Help</a></li>
+                    <li class="nav-item"><a class="nav-link" href="updates.jsp">Update History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dbStats.jsp">Downloads</a></li>
+                </ul>
+            </div>
+        </nav>
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+            integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+            crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx"
+            crossorigin="anonymous"></script>
+        <script defer src="legacy-bootstrap-bridge.js"></script>

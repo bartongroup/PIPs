@@ -1194,86 +1194,86 @@
          *  Display all the evidence along with the calculated LR values
          *  
          */
-        out.println("<A href=html_form_action.jsp?&Interactions=Prot&Prot="+prot_ID+"&LR=" + Double.parseDouble(usrLR)/400 + "&Modules_check="+modules+" title=\"Back to Protein Details\"><<< Back to "+p1_Name+"</A><br>");
+        out.println("<a href=html_form_action.jsp?&Interactions=Prot&Prot="+prot_ID+"&LR=" + Double.parseDouble(usrLR)/400 + "&Modules_check="+modules+" title=\"Back to Protein Details\"><<< Back to "+p1_Name+"</a><br>");
         
-        out.println("<H2>Evidence of Interaction Between " + p1_Name + " and " + p2_Name + "</H2>");
-        out.println("<P>The interaction score between " + p1_Name + " and " + p2_Name + " is " + totalLR + ".</P>");
-        out.println("<P>This page provides the details about the evidence that was used to calculate the " +
-                "interaction Score between the two proteins</P>");
-        out.println("<P>The Scores that are listed with each module are based on the interaction score " +
+        out.println("<h2>Evidence of Interaction Between " + p1_Name + " and " + p2_Name + "</h2>");
+        out.println("<p>The interaction score between " + p1_Name + " and " + p2_Name + " is " + totalLR + ".</p>");
+        out.println("<p>This page provides the details about the evidence that was used to calculate the " +
+                "interaction Score between the two proteins</p>");
+        out.println("<p>The Scores that are listed with each module are based on the interaction score " +
                 "where that module provides the only source of evidence.   The final Score is the integration of all " +
-                "the sources of evidence.</P>");
-        out.println("<TABLE border=1>");
-        out.println("<TR>" +
-                        "<TH>Feature</TH>" + 
-                        "<TH>Evidence</TH>" + 
-                        "<TH>Score (<A HREF=\"help-score.jsp\" TITLE=\"Description of Score.\">?</A>)</TH>" +
-                    "</TR>");
+                "the sources of evidence.</p>");
+        out.println("<table border=1 class=\"table table-sm table-bordered pips-data-table\">");
+        out.println("<tr>" +
+                        "<th>Feature</th>" + 
+                        "<th>Evidence</th>" + 
+                        "<th>Score (<a href=\"help-score.jsp\" TITLE=\"Description of Score.\">?</a>)</th>" +
+                    "</tr>");
 		
-        out.println("<TR>");
-        out.println("<TD BGCOLOR=#EEEEFF><A href=HelpDoc.jsp#e>Gene Expression</A></TD>");
+        out.println("<tr>");
+        out.println("<TD BGCOLOR=#EEEEFF><a href=HelpDoc.jsp#e>Gene Expression</a></td>");
         if (!geLR.equals("N/A")) {
             out.println("<TD BGCOLOR=#EEEEFF><p>Pearson's Correlation between " + p1_Name + " and " + p2_Name + " = " + geCorrel + "</p>");
-            out.println("<p><font size=\"2\">The original expression data was collated from the NCBI GEO database. For further information about this dataset please refer to the <A href=http://www.ncbi.nlm.nih.gov/sites/entrez?db=gds&cmd=search&term=GDS596 title=\"Link to NCBI GEO website\">NCBI GEO dataset GDS596</A>.</font></p></TD>");
-            out.println("<TD BGCOLOR=#EEEEFF>" + geLR + "</TD>");
-            out.println("</TR>");
+            out.println("<p><small class=\"text-muted\">The original expression data was collated from the NCBI GEO database. For further information about this dataset please refer to the <a href=http://www.ncbi.nlm.nih.gov/sites/entrez?db=gds&cmd=search&term=GDS596 title=\"Link to NCBI GEO website\">NCBI GEO dataset GDS596</a>.</small></p></td>");
+            out.println("<TD BGCOLOR=#EEEEFF>" + geLR + "</td>");
+            out.println("</tr>");
         } else {
             out.println("<TD BGCOLOR=#EEEEFF><p>N/A</p>");
-            out.println("</TD>");
-            out.println("<TD BGCOLOR=#EEEEFF>N/A</TD>");
-            out.println("</TR>");
+            out.println("</td>");
+            out.println("<TD BGCOLOR=#EEEEFF>N/A</td>");
+            out.println("</tr>");
         }
         
         //Arraylist of ["p1ID","p1Name","p2Accession","prot1score",
         //              "p2ID","p2Name","p2Accession","prot2score",
         //              "spp"]
-        out.println("<TR>");
-        out.println("<TD><A href=HelpDoc.jsp#e>Orthology</A></TD>");
-        out.println("<TD>");
+        out.println("<tr>");
+        out.println("<td><a href=HelpDoc.jsp#e>Orthology</a></td>");
+        out.println("<td>");
         if (orthProt.size()>0) {
-            out.println("<TABLE border=1>");
-            out.println("<TR>" +
-                    "<TH rowspan=\"2\">Organism</TH>" + 
-                    "<TH colspan=\"2\">" + p1_Name + " Orthologue</TH>" + 
-                    "<TH colspan=\"2\">" + p2_Name + " Orthologue</TH>" +
-                    "<TH rowspan=\"2\">Experiment</TH>" +
-                    "</TR>");
-            out.println("<TR>" +
-                    "<TH>Accession</TH>" + 
-                    "<TH><A href=http://inparanoid.sbc.su.se/cgi-bin/index.cgi title=\"Link to InParanoid\">Inparalog Score</A></TH>" + 
-                    "<TH>Accession</TH>" +
-                    "<TH><A href=http://inparanoid.sbc.su.se/cgi-bin/index.cgi title=\"Link to InParanoid\">Inparalog Score</A></TH>" +
-                    "</TR>");
+            out.println("<table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+            out.println("<tr>" +
+                    "<TH rowspan=\"2\">Organism</th>" + 
+                    "<TH colspan=\"2\">" + p1_Name + " Orthologue</th>" + 
+                    "<TH colspan=\"2\">" + p2_Name + " Orthologue</th>" +
+                    "<TH rowspan=\"2\">Experiment</th>" +
+                    "</tr>");
+            out.println("<tr>" +
+                    "<th>Accession</th>" + 
+                    "<th><a href=http://inparanoid.sbc.su.se/cgi-bin/index.cgi title=\"Link to InParanoid\">Inparalog Score</a></th>" + 
+                    "<th>Accession</th>" +
+                    "<th><a href=http://inparanoid.sbc.su.se/cgi-bin/index.cgi title=\"Link to InParanoid\">Inparalog Score</a></th>" +
+                    "</tr>");
             for (int i=0; i<orthProt.size(); i++) {
                 String[] orthProtPair = (String[])orthProt.get(i);
-                out.println("<TR>");
-                out.println("<TD>" + orthProtPair[8] + "</TD>");
+                out.println("<tr>");
+                out.println("<td>" + orthProtPair[8] + "</td>");
                 if (orthProtPair[8].compareTo("bakers yeast") == 0) {
-                    out.println("<TD><A href=http://db.yeastgenome.org/cgi-bin/locus.pl?locus=" + orthProtPair[2] + " title=\"Link to SGD\">" + orthProtPair[2] + "</A></TD>");
-                    out.println("<TD>" + orthProtPair[3] + "</TD>");
-                    out.println("<TD><A href=http://db.yeastgenome.org/cgi-bin/locus.pl?locus=" + orthProtPair[6] + " title=\"Link to SGD\">" + orthProtPair[6] + "</A></TD>");
-                    out.println("<TD>" + orthProtPair[7] + "</TD>");
+                    out.println("<td><a href=http://db.yeastgenome.org/cgi-bin/locus.pl?locus=" + orthProtPair[2] + " title=\"Link to SGD\">" + orthProtPair[2] + "</a></td>");
+                    out.println("<td>" + orthProtPair[3] + "</td>");
+                    out.println("<td><a href=http://db.yeastgenome.org/cgi-bin/locus.pl?locus=" + orthProtPair[6] + " title=\"Link to SGD\">" + orthProtPair[6] + "</a></td>");
+                    out.println("<td>" + orthProtPair[7] + "</td>");
                 } else if (orthProtPair[8].compareTo("worm") == 0) {
-                    out.println("<TD><A href=http://www.uniprot.org/uniprot/" + orthProtPair[2] + " title=\"Link to UniProt\">" + orthProtPair[2] + "</A></TD>");
-                    out.println("<TD>" + orthProtPair[3] + "</TD>");
-                    out.println("<TD><A href=http://www.uniprot.org/uniprot/" + orthProtPair[6] + " title=\"Link to UniProt\">" + orthProtPair[6] + "</A></TD>");
-                    out.println("<TD>" + orthProtPair[7] + "</TD>");
+                    out.println("<td><a href=http://www.uniprot.org/uniprot/" + orthProtPair[2] + " title=\"Link to UniProt\">" + orthProtPair[2] + "</a></td>");
+                    out.println("<td>" + orthProtPair[3] + "</td>");
+                    out.println("<td><a href=http://www.uniprot.org/uniprot/" + orthProtPair[6] + " title=\"Link to UniProt\">" + orthProtPair[6] + "</a></td>");
+                    out.println("<td>" + orthProtPair[7] + "</td>");
                 } else if (orthProtPair[8].compareTo("fly") == 0) {
-                    out.println("<TD><A href=http://www.uniprot.org/uniprot/" + orthProtPair[2] + " title=\"Link to UniProt\">" + orthProtPair[2] + "</A></TD>");
-                    out.println("<TD>" + orthProtPair[3] + "</TD>");
-                    out.println("<TD><A href=http://www.uniprot.org/uniprot/" + orthProtPair[6] + " title=\"Link to UniProt\">" + orthProtPair[6] + "</A></TD>");
-                    out.println("<TD>" + orthProtPair[7] + "</TD>");
+                    out.println("<td><a href=http://www.uniprot.org/uniprot/" + orthProtPair[2] + " title=\"Link to UniProt\">" + orthProtPair[2] + "</a></td>");
+                    out.println("<td>" + orthProtPair[3] + "</td>");
+                    out.println("<td><a href=http://www.uniprot.org/uniprot/" + orthProtPair[6] + " title=\"Link to UniProt\">" + orthProtPair[6] + "</a></td>");
+                    out.println("<td>" + orthProtPair[7] + "</td>");
                 } else {
-                    out.println("<TD>" + orthProtPair[2] + "</TD>");
-                    out.println("<TD>" + orthProtPair[3] + "</TD>");
-                    out.println("<TD>" + orthProtPair[6] + "</TD>");
-                    out.println("<TD>" + orthProtPair[7] + "</TD>");
+                    out.println("<td>" + orthProtPair[2] + "</td>");
+                    out.println("<td>" + orthProtPair[3] + "</td>");
+                    out.println("<td>" + orthProtPair[6] + "</td>");
+                    out.println("<td>" + orthProtPair[7] + "</td>");
                 }
                 
                 ArrayList expType = (ArrayList)orthEvidence.get(i);
-                out.println("<TD><UL>");
+                out.println("<td><ul>");
                 for (int j=0; j<expType.size(); j++) {
-                    out.println("<LI>" + (String)expType.get(j));
+                    out.println("<li>" + (String)expType.get(j));
                 }
                 
                 ArrayList refList = (ArrayList)orthReference.get(i);
@@ -1282,126 +1282,126 @@
                     for (int j=1; j<refList.size(); j++) {
                         rL = rL + "," + (String)refList.get(j);
                     }
-                    out.println("</UL><P><A HREF=\"http://www.ncbi.nlm.nih.gov/pubmed/" + rL + "\"  title=\"Link to PubMed\">Get References From PubMed</A></P></TD>");
+                    out.println("</ul><p><a href=\"http://www.ncbi.nlm.nih.gov/pubmed/" + rL + "\"  title=\"Link to PubMed\">Get References From PubMed</a></p></td>");
                 } else {
-                    out.println("</UL></TD>");
+                    out.println("</ul></td>");
                 }
-                out.println("</TR>");
+                out.println("</tr>");
             }
-            out.println("</TABLE>");
-            out.println("<P>The Inparalog Score is calculated by InParanoid</P>");
-            out.println("<P>The experiment type Other refers to techniques other " +
+            out.println("</table>");
+            out.println("<p>The Inparalog Score is calculated by InParanoid</p>");
+            out.println("<p>The experiment type Other refers to techniques other " +
                     "than Y2H, MS, Immunoprecipitation, SurfacePlasmonResonance, " +
                     "XrayDiffraction, Xlinking, CompetitionBinding, Immunofluorescence, " +
                     "GelRetardationAssay, AffinityChromatography, InVitroBinding, " +
                     "InVitro, InVivo, FarWestern, pullDown, AffinityCaptureMS, " +
                     "EpistaticMiniArrayProfile, AffinityCaptureWestern, " +
                     "BiochemicalActivity, CoCrystalStructure, FRET, ReconstitutedComplex, " +
-                    "CoLocalization, CoPurification or CoFractionation.</P>");
-            out.println("</TD>");
-            out.println("<TD>" + orthLR + "</TD>");
+                    "CoLocalization, CoPurification or CoFractionation.</p>");
+            out.println("</td>");
+            out.println("<td>" + orthLR + "</td>");
         } else {
         	out.println("N/A");
-                out.println("</TD>");
-                out.println("<TD>N/A</TD>");
+                out.println("</td>");
+                out.println("<td>N/A</td>");
         }
-        out.println("</TR>");
+        out.println("</tr>");
         
         
         //p1Motifs
         //p2Motifs
 	//motifScores
-        out.println("<TR>");
+        out.println("<tr>");
         if (!combLR.equals("N/A")) {
-            out.println("<TD BGCOLOR=#EEEEFF><A href=HelpDoc.jsp#e>Domains</A></TD>");
+            out.println("<TD BGCOLOR=#EEEEFF><a href=HelpDoc.jsp#e>Domains</a></td>");
             out.println("<TD BGCOLOR=#EEEEFF>");
 
             if (motifScores.size()>0) {
                 out.println("Domains present in " + p1_Name + " and " + p2_Name + ":");
-                out.println("<center><TABLE border=1>");
-                out.println("<TR>" +
-                            "<TH>Domains in " + p1_Name + "</TH>" + 
-                            "<TH width=20px></TH>" +
-                            "<TH>Domains in " + p2_Name + "</TH>" +
-                            "</TR><TR>");
-                out.println("<TD>" +
-                        "<TABLE>");
+                out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered pips-data-table\">");
+                out.println("<tr>" +
+                            "<th>Domains in " + p1_Name + "</th>" + 
+                            "<TH width=20px></th>" +
+                            "<th>Domains in " + p2_Name + "</th>" +
+                            "</tr><tr>");
+                out.println("<td>" +
+                        "<table class=\"table table-sm table-bordered pips-data-table\">");
                 ArrayList p1M = new ArrayList();
                 ArrayList p2M = new ArrayList();
                 for (int i=0; i<p1Motifs.size(); i++) {
                     String[] m = (String[])p1Motifs.get(i);
                     p1M.add(m[1]);
-                    out.println("<TR><TD><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + m[1] + "\" title=\"Link to InterPro\">" + m[1] + "</a></TD>");
-                    out.println("<TD>" + m[0] + "</TD></TR>");
+                    out.println("<tr><td><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + m[1] + "\" title=\"Link to InterPro\">" + m[1] + "</a></td>");
+                    out.println("<td>" + m[0] + "</td></tr>");
                 }
-                out.println("</TABLE></TD>");
+                out.println("</table></td>");
 
-                out.println("<TD></TD>");
+                out.println("<td></td>");
 
-                out.println("<TD>" +
-                        "<TABLE>");	
+                out.println("<td>" +
+                        "<table class=\"table table-sm table-bordered pips-data-table\">");	
                 for (int i=0; i<p2Motifs.size(); i++) {
                     String[] m = (String[])p2Motifs.get(i);
                     p2M.add(m[1]);
-                    out.println("<TR><TD><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + m[1] + "\" title=\"Link to InterPro\">" + m[1] + "</a></TD>");
-                    out.println("<TD>" + m[0] + "</TD></TR>");
+                    out.println("<tr><td><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + m[1] + "\" title=\"Link to InterPro\">" + m[1] + "</a></td>");
+                    out.println("<td>" + m[0] + "</td></tr>");
                 }
-                out.println("</TABLE></TD>");
-                out.println("</TR>");
-                out.println("</TABLE></center>");
+                out.println("</table></td>");
+                out.println("</tr>");
+                out.println("</table></div>");
 
                 out.println("<br><p>The Chi square scores for co-occurrence of domains that are present " +
                         "in " + p1_Name + " and " + p2_Name + " are listed below.</p>");
 
-                out.println("<CENTER><TABLE border=1>");
-                out.println("<TR>" +
-                            "<TH colspan=2>Domain 1</TH>" + 
-                            "<TH colspan=2>Domain 2</TH>" +
-                            "<TH>Chi Square</TH>" +
-                            "</TR>");
+                out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+                out.println("<tr>" +
+                            "<TH colspan=2>Domain 1</th>" + 
+                            "<TH colspan=2>Domain 2</th>" +
+                            "<th>Chi Square</th>" +
+                            "</tr>");
                 
                 for (int i=0; i<motifScores.size(); i++) {
                     String[] s = (String[])motifScores.get(i);
                     //out1.println(s[0] + "\t" + s[1] + "\t" + s[2] + "\t" + s[3]);
-                    out.println("<TR>");
+                    out.println("<tr>");
 
                     if (p1M.contains(s[0])==true && p2M.contains(s[0])==true) {
                         if (p1M.contains(s[2])==true && p2M.contains(s[2])==true) {
-                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</TD>");
-                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66FF77>" + s[3] + "</TD>");
+                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</td>");
+                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66FF77>" + s[3] + "</td>");
                         } else if (p1M.contains(s[2])==true) {
-                            out.println("<TD BGCOLOR=#66BBEE><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66BBEE>" + s[3] + "</TD>");
-                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</TD>");
+                            out.println("<TD BGCOLOR=#66BBEE><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66BBEE>" + s[3] + "</td>");
+                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</td>");
                         } else {
-                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</TD>");
-                            out.println("<TD BGCOLOR=#FFFF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#FFFF77>" + s[3] + "</TD>");
+                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</td>");
+                            out.println("<TD BGCOLOR=#FFFF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#FFFF77>" + s[3] + "</td>");
                         }
 
                     } else if (p1M.contains(s[0])==false) {
                         if (p2M.contains(s[2])==true) {
-                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66FF77>" + s[3] + "</TD>");
+                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66FF77>" + s[3] + "</td>");
                         } else {
-                            out.println("<TD BGCOLOR=#66BBEE><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66BBEE>" + s[3] + "</TD>");
+                            out.println("<TD BGCOLOR=#66BBEE><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66BBEE>" + s[3] + "</td>");
                         }
-                        out.println("<TD BGCOLOR=#FFFF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></TD>");
-                        out.println("<TD BGCOLOR=#FFFF77>" + s[1] + "</TD>");
+                        out.println("<TD BGCOLOR=#FFFF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></td>");
+                        out.println("<TD BGCOLOR=#FFFF77>" + s[1] + "</td>");
                     } else {
-                        out.println("<TD BGCOLOR=#66BBEE><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></TD>");
-                        out.println("<TD BGCOLOR=#66BBEE>" + s[1] + "</TD>");
+                        out.println("<TD BGCOLOR=#66BBEE><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[0] + "\" title=\"Link to InterPro\">" + s[0] + "</a></td>");
+                        out.println("<TD BGCOLOR=#66BBEE>" + s[1] + "</td>");
                         if (p1M.contains(s[2])==true) {
-                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#66FF77>" + s[3] + "</TD>");
+                            out.println("<TD BGCOLOR=#66FF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#66FF77>" + s[3] + "</td>");
                         } else {
-                            out.println("<TD BGCOLOR=#FFFF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></TD>");
-                            out.println("<TD BGCOLOR=#FFFF77>" + s[3] + "</TD>");
+                            out.println("<TD BGCOLOR=#FFFF77><a href=\"http://www.ebi.ac.uk/interpro/ISearch?query=" + s[2] + "\" title=\"Link to InterPro\">" + s[2] + "</a></td>");
+                            out.println("<TD BGCOLOR=#FFFF77>" + s[3] + "</td>");
                         }
                     }
 
@@ -1409,231 +1409,230 @@
 
 
                     /*if (p1M.contains(s[0])==true && p2M.contains(s[0])==true) {
-                        out.println("<TD BGCOLOR=#66FF77>" + s[0] + "</TD>");
+                        out.println("<TD BGCOLOR=#66FF77>" + s[0] + "</td>");
                     } else if (p1M.contains(s[0])==true && p2M.contains(s[0])==false) {
-                        out.println("<TD BGCOLOR=#66BBEE>" + s[0] + "</TD>");
+                        out.println("<TD BGCOLOR=#66BBEE>" + s[0] + "</td>");
                     } else {
-                        out.println("<TD BGCOLOR=#FFFF77>" + s[0] + "</TD>");
+                        out.println("<TD BGCOLOR=#FFFF77>" + s[0] + "</td>");
                     }
                     if (p1M.contains(s[1])==true && p2M.contains(s[1])==true) {
-                        out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</TD>");
+                        out.println("<TD BGCOLOR=#66FF77>" + s[1] + "</td>");
                     } else if (p1M.contains(s[1])==true && p2M.contains(s[1])==false) {
-                        out.println("<TD BGCOLOR=#66BBEE>" + s[1] + "</TD>");
+                        out.println("<TD BGCOLOR=#66BBEE>" + s[1] + "</td>");
                     } else {
-                        out.println("<TD BGCOLOR=#FFFF77>" + s[1] + "</TD>");
+                        out.println("<TD BGCOLOR=#FFFF77>" + s[1] + "</td>");
                     }*/
-                    out.println("<TD>" + s[4] + "</TD>");
-                    out.println("</TR>");
+                    out.println("<td>" + s[4] + "</td>");
+                    out.println("</tr>");
                 }
-                out.println("</TABLE></CENTER>");
+                out.println("</table></div>");
 
-                out.print("<P>The background colour of the table refers to:<UL>" +
-                        "<font color=#66BBEE><LI> <B>Blue</B></FONT> Domain is only present in " + p1_Name + "" +
-                        "<font color=#FFFF00><LI> <B>Yellow</B></FONT> Domain is only present in " + p2_Name + "" +
-                        "<font color=#33BB00><LI> <B>Green</B></FONT> Domain is present in both " + p1_Name + " and " + p2_Name +
-                        "</UL></P>");
+                out.print("<p>The background colour of the table refers to:</p><ul>" +
+                        "<li><span style=\"color:#66BBEE;\"><strong>Blue</strong></span> Domain is only present in " + p1_Name + "</li>" +
+                        "<li><span style=\"color:#FFFF00;\"><strong>Yellow</strong></span> Domain is only present in " + p2_Name + "</li>" +
+                        "<li><span style=\"color:#33BB00;\"><strong>Green</strong></span> Domain is present in both " + p1_Name + " and " + p2_Name + "</li>" +
+                        "</ul>");
 
             } else {
                     out.println("No domains were used in calculating likelihood of interaction");
             }
-            out.println("</TD>");
-            out.println("<TD rowspan=\"3\" BGCOLOR=#EEEEFF>" + combLR + "</TD>");
-            out.println("</TR>");
+            out.println("</td>");
+            out.println("<TD rowspan=\"3\" BGCOLOR=#EEEEFF>" + combLR + "</td>");
+            out.println("</tr>");
 
 
             // p1_PTM
             // p2_PTM
-            out.println("<TR>");
-            out.println("<TD BGCOLOR=#EEEEFF><A href=HelpDoc.jsp#e>Post-translational Modifications</A></TD>");
+            out.println("<tr>");
+            out.println("<TD BGCOLOR=#EEEEFF><a href=HelpDoc.jsp#e>Post-translational Modifications</a></td>");
             out.println("<TD BGCOLOR=#EEEEFF>");
             if (p1_PTM.size()>0 || p2_PTM.size()>0) {
-                out.println("<P>Protein: " + p1_Name + "</P>");
-                out.println("<CENTER><TABLE border=1>");
-                out.println("<TR>" +
-                            "<TH>PTM</TH>" + 
-                            "<TH>Residue</TH>" +
-                            "<TH>Reference</TH>" +
-                            "</TR>");
+                out.println("<p>Protein: " + p1_Name + "</p>");
+                out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+                out.println("<tr>" +
+                            "<th>PTM</th>" + 
+                            "<th>Residue</th>" +
+                            "<th>Reference</th>" +
+                            "</tr>");
                 for (int i=0; i<p1_PTM.size(); i++) {
                     String[] ptm = (String[])p1_PTM.get(i);
-                    out.println("<TR>");
-                    out.println("<TD>" + ptm[0] + "</TD>");
-                    out.println("<TD>" + ptm[1] + "</TD>");
+                    out.println("<tr>");
+                    out.println("<td>" + ptm[0] + "</td>");
+                    out.println("<td>" + ptm[1] + "</td>");
                     if (ptm[2].compareTo("NULL") == 0) {
-                        out.println("<TD><A href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     } else {
-                        out.println("<TD><A HREF=\"http://www.ncbi.nlm.nih.gov/pubmed/" + ptm[2] + "\"  title=\"Link to PubMed\">PubMed</A>, <A href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=\"http://www.ncbi.nlm.nih.gov/pubmed/" + ptm[2] + "\"  title=\"Link to PubMed\">PubMed</a>, <a href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     }
-                    out.println("</TR>");
+                    out.println("</tr>");
                 }
-                out.println("</TABLE></CENTER>");
+                out.println("</table></div>");
 
-                out.println("<HR>");
+                out.println("<hr>");
 
-                out.println("<P>Protein: " + p2_Name + "</P>");	
-                out.println("<CENTER><TABLE border=1>");
-                out.println("<TR>" +
-                            "<TH>PTM</TH>" + 
-                            "<TH>Residue</TH>" +
-                            "<TH>Reference</TH>" +
-                            "</TR>");
+                out.println("<p>Protein: " + p2_Name + "</p>");	
+                out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+                out.println("<tr>" +
+                            "<th>PTM</th>" + 
+                            "<th>Residue</th>" +
+                            "<th>Reference</th>" +
+                            "</tr>");
                 for (int i=0; i<p2_PTM.size(); i++) {
                     String[] ptm = (String[])p2_PTM.get(i);
-                    out.println("<TR>");
-                    out.println("<TD>" + ptm[0] + "</TD>");
-                    out.println("<TD>" + ptm[1] + "</TD>");
+                    out.println("<tr>");
+                    out.println("<td>" + ptm[0] + "</td>");
+                    out.println("<td>" + ptm[1] + "</td>");
                     if (ptm[2].compareTo("NULL") == 0) {
-                        out.println("<TD><A href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     } else {
-                        out.println("<TD><A HREF=\"http://www.ncbi.nlm.nih.gov/pubmed/" + ptm[2] + "\"  title=\"Link to PubMed\">PubMed</A>, <A href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=\"http://www.ncbi.nlm.nih.gov/pubmed/" + ptm[2] + "\"  title=\"Link to PubMed\">PubMed</a>, <a href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     }
-                    out.println("</TR>");
+                    out.println("</tr>");
                 }
-                out.println("</TABLE></CENTER>");
+                out.println("</table></div>");
 
             } else {
                 out.println("No PTMs were used in calculating likelihood of interaction");
             }
-            out.println("</TD>");
-            out.println("</TR>");
+            out.println("</td>");
+            out.println("</tr>");
 
-            out.println("<TR>");
-            out.println("<TD BGCOLOR=#EEEEFF><A href=HelpDoc.jsp#e>Localisation</A></TD>");
+            out.println("<tr>");
+            out.println("<TD BGCOLOR=#EEEEFF><a href=HelpDoc.jsp#e>Localisation</a></td>");
             out.println("<TD BGCOLOR=#EEEEFF>");
             if (p1_Local.size()>0) {
-                out.println("<P>Protein: " + p1_Name + "</P>");	
-                out.println("<CENTER><TABLE border=1>");
-                out.println("<TR>" +
-                            "<TH>Localisation</TH>" + 
-                            "<TH>Reference</TH>" +
-                            "</TR>");
+                out.println("<p>Protein: " + p1_Name + "</p>");	
+                out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+                out.println("<tr>" +
+                            "<th>Localisation</th>" + 
+                            "<th>Reference</th>" +
+                            "</tr>");
                 //out.println()
                 for (int i=0; i<p1_Local.size(); i++) {
                     String[] loc = (String[])p1_Local.get(i);
-                    out.println("<TR>");
-                    out.println("<TD>" + loc[0] + "</TD>");
+                    out.println("<tr>");
+                    out.println("<td>" + loc[0] + "</td>");
                     if (loc[1] != null && loc[1].compareTo("NULL") == 0) {
-                        out.println("<TD><A href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     } else if (loc[1]==null) {
-                        out.println("<TD><A href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     } else {
-                        out.println("<TD><A HREF=\"http://www.ncbi.nlm.nih.gov/pubmed/" + loc[1] + "\"  title=\"Link to PubMed\">PubMed</A>, <A href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=\"http://www.ncbi.nlm.nih.gov/pubmed/" + loc[1] + "\"  title=\"Link to PubMed\">PubMed</a>, <a href=http://www.hprd.org/protein/" + p1_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     }
-                    out.println("</TR>");
+                    out.println("</tr>");
                 }
-                out.println("</TABLE></CENTER>");
+                out.println("</table></div>");
             } else {
                 out.println("No localisation data was used in calculating likelihood of interaction");
             }
             
             out.println("<hr>");
             
-            out.println("<P>Protein: " + p2_Name + "</P>");	
+            out.println("<p>Protein: " + p2_Name + "</p>");	
             if (p2_Local.size()>0) {
-                out.println("<CENTER><TABLE border=1>");
-                out.println("<TR>" +
-                            "<TH>Localisation</TH>" + 
-                            "<TH>Reference</TH>" +
-                            "</TR>");
+                out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+                out.println("<tr>" +
+                            "<th>Localisation</th>" + 
+                            "<th>Reference</th>" +
+                            "</tr>");
                 for (int i=0; i<p2_Local.size(); i++) {
                     String[] loc = (String[])p2_Local.get(i);
-                    out.println("<TR>");
-                    out.println("<TD>" + loc[0] + "</TD>");
+                    out.println("<tr>");
+                    out.println("<td>" + loc[0] + "</td>");
                     if (loc[1] != null && loc[1].compareTo("NULL")==0) {
-                        out.println("<TD><A href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     } else if (loc[1]==null) {
-                        out.println("<TD><A href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     } else {
-                        out.println("Error 2");
-                        out.println("<TD><A HREF=\"http://www.ncbi.nlm.nih.gov/pubmed/" + loc[1] + "\"  title=\"Link to PubMed\">PubMed</A>, <A href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</A></TD>");
+                        out.println("<td><a href=\"http://www.ncbi.nlm.nih.gov/pubmed/" + loc[1] + "\"  title=\"Link to PubMed\">PubMed</a>, <a href=http://www.hprd.org/protein/" + p2_HPRD + " title=\"Link to HPRD\">HPRD</a></td>");
                     }
-                    out.println("</TR>");
+                    out.println("</tr>");
                 }
-                out.println("</TABLE></CENTER>");
+                out.println("</table></div>");
             } else {
                 out.println("No localisation data was used in calculating likelihood of interaction");
             }
-            out.println("</TD>");
+            out.println("</td>");
         } else {
-            out.println("<TD BGCOLOR=#EEEEFF>Domains</TD>");
-            out.println("<TD BGCOLOR=#EEEEFF>No domains were used in calculating likelihood of interaction</TD>");
-            out.println("<TD rowspan=\"3\" BGCOLOR=#EEEEFF>N/A</TD>");
-            out.println("</TR><TR><TD BGCOLOR=#EEEEFF>Post-translational Modifications</TD>");
-            out.println("<TD BGCOLOR=#EEEEFF>No PTMs were used in calculating likelihood of interaction</TD>");
-            out.println("</TR><TR><TD BGCOLOR=#EEEEFF>Localisation</TD>");
-            out.println("<TD BGCOLOR=#EEEEFF>No localisation data was used in calculating likelihood of interaction</TD>");
+            out.println("<TD BGCOLOR=#EEEEFF>Domains</td>");
+            out.println("<TD BGCOLOR=#EEEEFF>No domains were used in calculating likelihood of interaction</td>");
+            out.println("<TD rowspan=\"3\" BGCOLOR=#EEEEFF>N/A</td>");
+            out.println("</tr><tr><TD BGCOLOR=#EEEEFF>Post-translational Modifications</td>");
+            out.println("<TD BGCOLOR=#EEEEFF>No PTMs were used in calculating likelihood of interaction</td>");
+            out.println("</tr><tr><TD BGCOLOR=#EEEEFF>Localisation</td>");
+            out.println("<TD BGCOLOR=#EEEEFF>No localisation data was used in calculating likelihood of interaction</td>");
         }
         
-        out.println("</TR>");
+        out.println("</tr>");
         
         
-        out.println("<TR>");
-        out.println("<TD><A href=HelpDoc.jsp#e>Transitive Score</A></TD>");
-        out.println("<TD>");
+        out.println("<tr>");
+        out.println("<td><a href=HelpDoc.jsp#e>Transitive Score</a></td>");
+        out.println("<td>");
         if (!common_Int.isEmpty() && common_Int.size()>0 && !transLR.equals("N/A")) {
-            out.print("<P>");
+            out.print("<p>");
             out.print("The common interactors between " + p1_Name + " and " + p2_Name + " that are considered ");
             out.print("by the Transitive module are listed below.");
-            out.print("</P><P>");
+            out.print("</p><p>");
             out.print("The Scores listed are the values used by the transitive ");
             out.print("module to calculate the final interaction Score between " + p1_Name + " and");
             out.print(p2_Name + ".   The values listed are therefore not the final Score ");
             out.print("value for the listed interactions.");
-            out.print("</P>");
+            out.print("</p>");
             
-            out.println("<P>With a Score value &ge;0.025 , " + p1_Name + " has " + p1_Bridge.size() + " " +
+            out.println("<p>With a Score value &ge;0.025 , " + p1_Name + " has " + p1_Bridge.size() + " " +
                     "interactors and " + p2_Name + " has " + p2_Bridge.size() + " interactors " +
-                    "of which there are " + common_Int.size() + " common interactors.</P>");
+                    "of which there are " + common_Int.size() + " common interactors.</p>");
             
-            out.println("<CENTER><TABLE border=1>");
-            out.println("<TR>" +
-                        "<TH>Common Interactor</TH>" +
-                        "<TH>Name of Common Interactor</TH>" +
-                        "<TH>Score for " + p1_Name + "-Interactor (<A HREF=\"help-score.jsp\" TITLE=\"Description of likelihood Score.\">?</A>)</TH>" + 
-                        "<TH>Score for " + p2_Name + "-Interactor (<A HREF=\"help-score.jsp\" TITLE=\"Description of likelihood Score.\">?</A>)</TH>" + 
-                        "</TR>");
+            out.println("<div class=\"text-center\"><table border=1 class=\"table table-sm table-bordered table-striped pips-data-table\">");
+            out.println("<tr>" +
+                        "<th>Common Interactor</th>" +
+                        "<th>Name of Common Interactor</th>" +
+                        "<th>Score for " + p1_Name + "-Interactor (<a href=\"help-score.jsp\" TITLE=\"Description of likelihood Score.\">?</a>)</th>" + 
+                        "<th>Score for " + p2_Name + "-Interactor (<a href=\"help-score.jsp\" TITLE=\"Description of likelihood Score.\">?</a>)</th>" + 
+                        "</tr>");
             for (int i=0; i<common_Int.size(); i++) {
                 String interactor = (String)common_Int.get(i);
                 //out.println(commonHash.size());
                 String[] c = (String[])commonHash.get(interactor);
                 String concatInt = "";
                 
-                out.println("<TR>");
-                out.println("<TD><A href=Identifier.jsp?ID="+interactor+"&Interactions="+Interactions+"&LR="+usrLR+"&modules="+modules+" title=\"View Protein Details\">" + c[0] + "</A></TD>");
-                out.println("<TD>" + c[4] + "</TD>");
+                out.println("<tr>");
+                out.println("<td><a href=Identifier.jsp?ID="+interactor+"&Interactions="+Interactions+"&LR="+usrLR+"&modules="+modules+" title=\"View Protein Details\">" + c[0] + "</a></td>");
+                out.println("<td>" + c[4] + "</td>");
                 for (int j=0; j<c[1].length(); j++) {
                     if (c[1].charAt(j)!=',') {
                         concatInt = concatInt + c[1].charAt(j);
                     }
                 }
-                out.println("<TD align=right>" + concatInt + "</TD>");
+                out.println("<TD align=right>" + concatInt + "</td>");
                 concatInt = "";
                 for (int j=0; j<c[2].length(); j++) {
                     if (c[2].charAt(j)!=',') {
                         concatInt = concatInt + c[2].charAt(j);
                     }
                 }
-                out.println("<TD align=right>" + concatInt + "</TD>");
-                out.println("</TR>");
+                out.println("<TD align=right>" + concatInt + "</td>");
+                out.println("</tr>");
             }
-            out.println("</TABLE></CENTER>");
-            out.println("</TD>");
-            out.println("<TD>" + transLR + "</TD>");
-            out.println("</TR>");
+            out.println("</table></div>");
+            out.println("</td>");
+            out.println("<td>" + transLR + "</td>");
+            out.println("</tr>");
         } else {
-            out.println("No Transitive data was used in the prediction of this interaction.</TD>");
-            out.println("<TD>N/A</TD>");
-            out.println("</TR>");
+            out.println("No Transitive data was used in the prediction of this interaction.</td>");
+            out.println("<td>N/A</td>");
+            out.println("</tr>");
         }
         
         
-        out.println("<TR>");
-        out.println("<TD BGCOLOR=#EEEEFF><B>Total Score</B></TD>");
-        out.println("<TD BGCOLOR=#EEEEFF></TD>");
-        out.println("<TD BGCOLOR=#EEEEFF><B>" + totalLR + "</B></TD>");
-        out.println("</TR>");
+        out.println("<tr>");
+        out.println("<TD BGCOLOR=#EEEEFF><strong>Total Score</strong></td>");
+        out.println("<TD BGCOLOR=#EEEEFF></td>");
+        out.println("<TD BGCOLOR=#EEEEFF><strong>" + totalLR + "</strong></td>");
+        out.println("</tr>");
         
-        out.println("</TABLE>");
+        out.println("</table>");
         //out1.close();
         statement.close();
         connection.close();

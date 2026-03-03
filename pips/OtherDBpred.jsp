@@ -96,7 +96,7 @@
                 
                 dbLinks = statement.executeQuery(sqlSearch);
                 
-                out.println("<br><TABLE border=\"1\" id=\"sortable_table\">");
+                out.println("<br><div class=\"table-responsive\"><TABLE border=\"1\" id=\"sortable_table\" class=\"table table-sm table-bordered table-striped pips-data-table\">");
                 out.println("<thead><TR><TH mochi:format=\"str\">Protein 1</TH><TH mochi:format=\"str\">Protein 2</TH>");
                 out.println("<TH mochi:format=\"numeric\">PIPs Score</TH>");
                 out.println("<TH mochi:format=\"istr\">Database</TH></TR></thead><tbody>");
@@ -373,7 +373,7 @@
                     
                 dbLinks.close();
                 
-                out.println("</tbody></TABLE><BR>");
+                out.println("</tbody></TABLE></div><BR>");
                 out.println("<h4>Key to Databases</h4>");
                 out.println("<OL>");
                 out.println("<li><img src=\"images/bind_logo.png\" border=\"0\"> - <a href=http://www.bind.ca/ title=\"Link to BIND\">BIND</a>");

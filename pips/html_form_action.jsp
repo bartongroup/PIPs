@@ -412,7 +412,7 @@
                 out.println("<P>Click on the Evidence link to view a breakdown of the information " +
                         "about the predicted interaction.</P>");
                 
-                out.println("<TABLE border=\"1\">");
+                out.println("<TABLE border=\"1\" class=\"table table-sm table-bordered pips-data-table\">");
                 out.println("<TR><TH colspan=\"2\"><b>Key</b></TH></TR>");
                 out.println("<TR><TH><b>Module Score</b></TH><TH><b>Databases</b></TH></TR>");
                 out.println("<TR>\n" +
@@ -429,7 +429,7 @@
                         "</TR>");
                 out.println("</TABLE>");
                 
-                out.println("<br><TABLE border=\"1\">");
+                out.println("<div class=\"table-responsive\"><TABLE border=\"1\" class=\"table table-sm table-bordered table-striped pips-data-table\">");
 
                 //Table layout
                 if (modules == true) {
@@ -784,7 +784,7 @@
                     }
                     out.println("</TD>");
                 }
-                out.println("</TABLE><BR>");
+                out.println("</TABLE></div><BR>");
                 //rs.close();
                 out.println("</DIV>");
             } else {
@@ -1021,7 +1021,7 @@
             
             out.println("<div class=\"interactions\">");
             out.println("<p>Several proteins have been found that match your query. UniProt identifiers are shown where available. To view information about the protein click on the Protein Name, or to view the interactions at the various minimum cut off points click on the value.</p>");
-            out.println("<TABLE border=\"1\" width=\"650\">");
+            out.println("<TABLE border=\"1\" width=\"650\" class=\"table table-sm table-bordered table-striped pips-data-table\">");
             out.println("<TR>" +
                         "<TD rowspan=2>Preferred ID (UniProt)</TD>" +
                         "<TD rowspan=2>Name</TD>" +
