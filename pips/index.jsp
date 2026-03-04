@@ -58,76 +58,69 @@
         <div class="cta-panel-wrapper">
             <ul class="nav nav-pills cta-nav" role="tablist" aria-label="PIPs panel navigation">
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link active" href="#cta-lookup" data-toggle-tab="cta-lookup" role="tab" aria-controls="cta-lookup" aria-selected="true">Protein Lookup</a>
+                    <a class="nav-link active" href="#cta-lookup" data-toggle="pill" role="tab" aria-controls="cta-lookup" aria-selected="true">Protein Lookup</a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link" href="#cta-text" data-toggle-tab="cta-text" role="tab" aria-controls="cta-text" aria-selected="false">Text Query</a>
+                    <a class="nav-link" href="#cta-text" data-toggle="pill" role="tab" aria-controls="cta-text" aria-selected="false">Text Query</a>
                 </li>
             </ul>
 
-            <div class="tab-content" id="cta-tabContent">
-                <div class="tab-pane fade show active" id="cta-lookup" role="tabpanel">
-                    <div class="row">
-                        <div class="col-lg-10 mx-auto">
-                            <div class="card shadow-sm h-100">
-                                <div class="card-header bg-white">
-                                    <h2 class="h4 mb-0">Find Interactions by Protein</h2>
-                                </div>
-                                <div class="card-body">
-                                    <form name="tagInput" action="html_form_action.jsp" method="get">
-                                        <div class="form-group">
-                                            <label for="Prot">Protein identifier</label>
-                                            <input id="Prot" class="form-control" type="text" name="Prot" maxlength="20" placeholder="eg P35249">
-                                            <small class="form-text text-muted">
-                                                Supported:
-                                                <a href="help-uniprot.jsp" title="P35249">UniProt</a> (default),
-                                                <a href="help-refseq.jsp" title="NP_002907">RefSeq</a>,
-                                                legacy <a href="help-ipi.jsp" title="IPI00018731">IPI</a>.
-                                            </small>
-                                        </div>
-                                        <div class="form-group form-check">
-                                            <input id="modules" class="form-check-input" type="checkbox" name="Modules_check" checked>
-                                            <label class="form-check-label" for="modules">Display module breakdown</label>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="LR">Minimum score <a href="help-score.jsp" title="Description of Score.">?</a></label>
-                                            <input id="LR" class="form-control" type="text" name="LR" value="1.0">
-                                        </div>
-                                        <button class="btn btn-primary mr-2" type="submit">Run Lookup</button>
-                                        <button class="btn btn-outline-secondary" type="reset">Reset</button>
-                                    </form>
+            <div class="border rounded bg-white shadow-sm p-4 mx-auto" style="max-width: 760px;">
+                <div class="tab-content" id="cta-tabContent">
+                    <div class="tab-pane fade show active" id="cta-lookup" role="tabpanel">
+                        <p class="text-muted mb-4">Look up predicted interaction partners for a protein identifier.</p>
+                        <form name="tagInput" action="html_form_action.jsp" method="get">
+                            <div class="form-group">
+                                <label for="Prot">Protein identifier</label>
+                                <input id="Prot" class="form-control" type="text" name="Prot" maxlength="20" placeholder="eg P35249">
+                                <small class="form-text text-muted">
+                                    Supported:
+                                    <a href="help-uniprot.jsp" title="P35249">UniProt</a> (default),
+                                    <a href="help-refseq.jsp" title="NP_002907">RefSeq</a>,
+                                    legacy <a href="help-ipi.jsp" title="IPI00018731">IPI</a>.
+                                </small>
+                            </div>
+
+                            <p class="mb-2">
+                                <a class="small" data-toggle="collapse" href="#lookup-advanced-options" role="button" aria-expanded="false" aria-controls="lookup-advanced-options">Advanced options</a>
+                            </p>
+                            <div class="collapse" id="lookup-advanced-options">
+                                <div class="border rounded bg-light p-3 mb-3">
+                                    <div class="form-group form-check mb-3">
+                                        <input id="modules" class="form-check-input" type="checkbox" name="Modules_check" checked>
+                                        <label class="form-check-label" for="modules">Display module breakdown</label>
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label for="LR">Minimum score <a href="help-score.jsp" title="Description of Score.">?</a></label>
+                                        <input id="LR" class="form-control" type="text" name="LR" value="1.0">
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="tab-pane fade" id="cta-text" role="tabpanel">
-                    <div class="row">
-                        <div class="col-lg-10 mx-auto">
-                            <div class="card shadow-sm h-100">
-                                <div class="card-header bg-white">
-                                    <h2 class="h4 mb-0">Query by Text</h2>
-                                </div>
-                                <div class="card-body">
-                                    <p class="text-muted">Search proteins by annotation terms, including exclusion queries using NOT.</p>
-                                    <form name="textInput" action="textSearch.jsp" method="get">
-                                        <input type="hidden" name="page" value="1">
-                                        <input type="hidden" name="division" value="25">
-                                        <div class="form-group">
-                                            <label for="searchTerm">Search term</label>
-                                            <input id="searchTerm" class="form-control" type="text" name="searchTerm" maxlength="100" placeholder="eg replication factor NOT licensing">
-                                            <small class="form-text text-muted">Separate terms with spaces and use NOT to exclude terms.</small>
-                                        </div>
-                                        <button class="btn btn-primary mr-2" type="submit">Run Text Query</button>
-                                        <button class="btn btn-outline-secondary" type="reset">Reset</button>
-                                    </form>
-                                </div>
+                            <div class="mt-4">
+                                <button class="btn btn-primary mr-2" type="submit">Run Lookup</button>
+                                <button class="btn btn-outline-secondary" type="reset">Reset</button>
                             </div>
-                        </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="cta-text" role="tabpanel">
+                        <p class="text-muted mb-4">Search proteins by annotation terms, including exclusion queries using NOT.</p>
+                        <form name="textInput" action="textSearch.jsp" method="get">
+                            <input type="hidden" name="page" value="1">
+                            <input type="hidden" name="division" value="25">
+                            <div class="form-group">
+                                <label for="searchTerm">Search term</label>
+                                <input id="searchTerm" class="form-control" type="text" name="searchTerm" maxlength="100" placeholder="eg replication factor NOT licensing">
+                                <small class="form-text text-muted">Separate terms with spaces and use NOT to exclude terms.</small>
+                            </div>
+                            <div class="mt-4">
+                                <button class="btn btn-primary mr-2" type="submit">Run Text Query</button>
+                                <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -254,81 +247,26 @@
 
 <script type="text/javascript">
     $(function () {
-        var $panes = $("#cta-tabContent .tab-pane");
-        var $pills = $(".cta-nav [data-toggle-tab]");
-        var hasInitialized = false;
+        var $panel = $("#cta-panel");
+        var $pills = $(".cta-nav [data-toggle='pill']");
 
         function scrollToPanel() {
-            var $panel = $("#cta-panel");
             if (!$panel.length) return;
             var targetTop = Math.max(0, $panel.offset().top - 8);
             $("html, body").stop(true).animate({ scrollTop: targetTop }, 300);
         }
 
-        function updatePills(activeTarget) {
-            $pills.removeClass("active").attr("aria-selected", "false");
-            $pills.filter("[data-toggle-tab='" + activeTarget + "']").addClass("active").attr("aria-selected", "true");
-        }
-
-        function setActive(target) {
-            var $targetPane = $("#" + target);
-            if (!$targetPane.length) {
-                target = "cta-lookup";
-                $targetPane = $("#cta-lookup");
+        $pills.on("shown.bs.tab", function (event) {
+            var target = $(event.target).attr("href");
+            if (target && history && history.replaceState) {
+                history.replaceState(null, "", target);
             }
-
-            var $current = $panes.filter(".show.active");
-            if (!hasInitialized) {
-                $panes.removeClass("show active").css("opacity", "");
-                $targetPane.addClass("show active");
-                hasInitialized = true;
-                updatePills(target);
-                return;
-            }
-
-            if ($current.is($targetPane)) {
-                updatePills(target);
-                return;
-            }
-
-            var activateTarget = function () {
-                $targetPane.stop(true, true).addClass("show active").css("opacity", 0).animate({ opacity: 1 }, 320, function () {
-                    $targetPane.css("opacity", "");
-                });
-            };
-
-            if ($current.length) {
-                $current.stop(true, true).animate({ opacity: 0 }, 140, function () {
-                    $current.removeClass("show active").css("opacity", "");
-                    activateTarget();
-                });
-            } else {
-                activateTarget();
-            }
-
-            updatePills(target);
-        }
-
-        $pills.on("click", function (event) {
-            var target = $(this).data("toggleTab");
-            if (target) {
-                event.preventDefault();
-                setActive(target);
-                if (history && history.replaceState) {
-                    history.replaceState(null, "", "#" + target);
-                }
-                scrollToPanel();
-            }
+            scrollToPanel();
         });
 
-        var initialTarget = window.location.hash ? window.location.hash.substring(1) : "";
-        if (initialTarget === "cta-text") {
-            setActive(initialTarget);
-        } else {
-            setActive("cta-lookup");
-        }
-
-        if (initialTarget === "cta-lookup" || initialTarget === "cta-text") {
+        var initialTarget = window.location.hash;
+        if (initialTarget === "#cta-lookup" || initialTarget === "#cta-text") {
+            $pills.filter("[href='" + initialTarget + "']").tab("show");
             setTimeout(scrollToPanel, 0);
         }
     })();
