@@ -247,27 +247,18 @@
 
 <script type="text/javascript">
     $(function () {
-        var $panel = $("#cta-panel");
         var $pills = $(".cta-nav [data-toggle='pill']");
-
-        function scrollToPanel() {
-            if (!$panel.length) return;
-            var targetTop = Math.max(0, $panel.offset().top - 8);
-            $("html, body").stop(true).animate({ scrollTop: targetTop }, 300);
-        }
 
         $pills.on("shown.bs.tab", function (event) {
             var target = $(event.target).attr("href");
             if (target && history && history.replaceState) {
                 history.replaceState(null, "", target);
             }
-            scrollToPanel();
         });
 
         var initialTarget = window.location.hash;
         if (initialTarget === "#cta-lookup" || initialTarget === "#cta-text") {
             $pills.filter("[href='" + initialTarget + "']").tab("show");
-            setTimeout(scrollToPanel, 0);
         }
     })();
 </script>
