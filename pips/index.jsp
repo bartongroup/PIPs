@@ -45,7 +45,7 @@
         <div class="col-12">
             <div class="card border-0 bg-light shadow-sm">
                 <div class="card-body py-5 text-center text-md-left">
-                    <h1 class="h2 font-weight-bold mb-3">PIPs: Predicted Human Protein-Protein Interactions With Explainable Evidence</h1>
+                    <h1 class="h2 font-weight-bold mb-3">PIPs: Predicted Human Protein-Protein Interactions</h1>
                     <p class="lead">
                         PIPs is a web server of predicted protein-protein interactions in human, generated from a naive Bayesian model integrating multiple evidence types.
                     </p>
@@ -55,8 +55,8 @@
                             <p class="mb-0">Explore scored interaction predictions for human proteins with direct links to summaries, interaction tables, and evidence pages.</p>
                         </div>
                         <div>
-                            <p class="text-uppercase text-muted font-weight-bold mb-1 small">Unique Strength</p>
-                            <p class="mb-0">The evidence presentation explains each model prediction with module-level support across expression, orthology, domains, PTM, localisation, and transitive network features.</p>
+                            <p class="text-uppercase text-muted font-weight-bold mb-1 small">Evidence Presentation</p>
+                            <p class="mb-0">The evidence presentation explains each model prediction with module-level detail across expression, orthology, domains, PTM, localisation, and transitive network features.</p>
                         </div>
                     </div>
                     <div class="d-flex flex-column flex-md-row align-items-center mt-4" id="hero-cta-buttons">
@@ -128,7 +128,6 @@
                                         <li>Predicted interaction partners at configurable score thresholds</li>
                                         <li>Module-level evidence breakdown per interaction pair</li>
                                         <li>Links to protein summary pages and external resources</li>
-                                        <li>Direct navigation to evidence pages explaining model support</li>
                                     </ul>
                                 </div>
                             </div>
@@ -189,7 +188,7 @@
                                     <p>
                                         PIPs is a database of predicted human protein-protein interactions. The predictions have been made
                                         using a naive Bayesian classifier to calculate a <a href="help-score.jsp" title="Description of Score.">score</a>
-                                        of interaction. There are 37606 interactions with a score &ge; 1 indicating that the interaction is
+                                        of interaction. There are 37,606 interactions with a score &ge; 1 indicating that the interaction is
                                         more likely to occur than not to occur.
                                     </p>
                                     <p class="mb-3">The probability of interaction between two proteins is calculated by combining different features including:</p>
