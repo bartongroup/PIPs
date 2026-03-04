@@ -68,11 +68,10 @@
             <div class="rounded bg-white p-4 mx-auto" style="max-width: 760px;">
                 <div class="tab-content" id="cta-tabContent">
                     <div class="tab-pane fade show active" id="cta-lookup" role="tabpanel">
-                        <p class="text-muted mb-4">Look up predicted interaction partners for a protein identifier.</p>
+                        <p class="text-muted mb-4">Look up predicted interaction partners for a protein.</p>
                         <form name="tagInput" action="html_form_action.jsp" method="get">
                             <div class="form-group">
-                                <label for="Prot">Protein identifier</label>
-                                <input id="Prot" class="form-control" type="text" name="Prot" maxlength="20" placeholder="eg P35249">
+                                <input id="Prot" class="form-control" type="text" name="Prot" maxlength="20" placeholder="Enter UniProt ID (e.g. P35249)" aria-label="Protein identifier">
                                 <small class="form-text text-muted">
                                     Supported:
                                     <a href="help-uniprot.jsp" title="P35249">UniProt</a> (default),
@@ -98,7 +97,7 @@
                             </div>
 
                             <div class="mt-4">
-                                <button class="btn btn-primary mr-2" type="submit">Run Lookup</button>
+                                <button class="btn btn-primary mr-2" type="submit">Search</button>
                                 <button class="btn btn-outline-secondary" type="reset">Reset</button>
                             </div>
                         </form>
@@ -110,12 +109,11 @@
                             <input type="hidden" name="page" value="1">
                             <input type="hidden" name="division" value="25">
                             <div class="form-group">
-                                <label for="searchTerm">Search term</label>
-                                <input id="searchTerm" class="form-control" type="text" name="searchTerm" maxlength="100" placeholder="eg replication factor NOT licensing">
+                                <input id="searchTerm" class="form-control" type="text" name="searchTerm" maxlength="100" placeholder="Enter annotation terms (e.g. replication factor NOT licensing)" aria-label="Search term">
                                 <small class="form-text text-muted">Separate terms with spaces and use NOT to exclude terms.</small>
                             </div>
                             <div class="mt-4">
-                                <button class="btn btn-primary mr-2" type="submit">Run Text Query</button>
+                                <button class="btn btn-primary mr-2" type="submit">Search</button>
                                 <button class="btn btn-outline-secondary" type="reset">Reset</button>
                             </div>
                         </form>
