@@ -80,11 +80,16 @@
                                 </small>
                             </div>
 
-                            <p class="mb-2">
+                            <div class="mt-4">
+                                <button class="btn btn-primary mr-2" type="submit">Search</button>
+                                <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                            </div>
+
+                            <p class="mt-3 mb-2">
                                 <a class="small" data-toggle="collapse" href="#lookup-advanced-options" role="button" aria-expanded="false" aria-controls="lookup-advanced-options">Advanced options</a>
                             </p>
                             <div class="collapse" id="lookup-advanced-options">
-                                <div class="border rounded bg-light p-3 mb-3">
+                                <div class="border rounded bg-light p-3 mb-0">
                                     <div class="form-group form-check mb-3">
                                         <input id="modules" class="form-check-input" type="checkbox" name="Modules_check" checked>
                                         <label class="form-check-label" for="modules">Display module breakdown</label>
@@ -94,11 +99,6 @@
                                         <input id="LR" class="form-control" type="text" name="LR" value="1.0">
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="mt-4">
-                                <button class="btn btn-primary mr-2" type="submit">Search</button>
-                                <button class="btn btn-outline-secondary" type="reset">Reset</button>
                             </div>
                         </form>
                     </div>
