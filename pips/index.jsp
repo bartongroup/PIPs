@@ -49,22 +49,11 @@
                     <p class="lead">
                         PIPs is a web server of predicted protein-protein interactions in human, generated from a naive Bayesian model integrating multiple evidence types.
                     </p>
-                    <div class="d-md-flex align-items-start mt-3">
-                        <div class="mr-md-4 mb-3 mb-md-0">
-                            <p class="text-uppercase text-muted font-weight-bold mb-1 small">Prediction Resource</p>
-                            <p class="mb-0">Explore scored interaction predictions for human proteins with direct links to summaries, interaction tables, and evidence pages.</p>
-                        </div>
-                        <div>
-                            <p class="text-uppercase text-muted font-weight-bold mb-1 small">Evidence Presentation</p>
-                            <p class="mb-0">The evidence presentation explains each model prediction with module-level detail across expression, orthology, domains, PTM, localisation, and transitive network features.</p>
-                        </div>
-                    </div>
                     <div class="d-flex flex-column flex-md-row align-items-center mt-4" id="hero-cta-buttons">
                         <a class="btn btn-primary btn-lg mb-3 mb-md-0 mr-md-3" id="hero-lookup-button" href="#cta-panel" data-toggle-tab="cta-lookup" aria-pressed="true">Protein Lookup</a>
                         <a class="btn btn-outline-primary btn-lg mb-3 mb-md-0 mr-md-3" id="hero-text-button" href="#cta-panel" data-toggle-tab="cta-text" aria-pressed="false">Text Query</a>
                         <a class="btn btn-outline-primary btn-lg" id="hero-learn-button" href="#cta-panel" data-toggle-tab="cta-learn" aria-pressed="false">Learn More</a>
                     </div>
-                    <p class="text-muted small mt-3 mb-0">PIPs @ University of Dundee | Released 2007 | Barton Group | Part of DRSASP</p>
                 </div>
             </div>
         </div>
