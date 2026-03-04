@@ -50,9 +50,8 @@
                         PIPs is a web server of predicted protein-protein interactions in human, generated from a naive Bayesian model integrating multiple evidence types.
                     </p>
                     <div class="d-flex flex-column flex-md-row align-items-center mt-4" id="hero-cta-buttons">
-                        <a class="btn btn-primary btn-lg mb-3 mb-md-0 mr-md-3" id="hero-lookup-button" href="#cta-panel" data-toggle-tab="cta-lookup" aria-pressed="true">Protein Lookup</a>
-                        <a class="btn btn-outline-primary btn-lg mb-3 mb-md-0 mr-md-3" id="hero-text-button" href="#cta-panel" data-toggle-tab="cta-text" aria-pressed="false">Text Query</a>
-                        <a class="btn btn-outline-primary btn-lg" id="hero-learn-button" href="#cta-panel" data-toggle-tab="cta-learn" aria-pressed="false">Learn More</a>
+                        <a class="btn btn-primary btn-lg mb-3 mb-md-0 mr-md-3" id="hero-search-button" href="#cta-panel" data-toggle-tab="cta-lookup" aria-pressed="true">Search PIPs</a>
+                        <a class="btn btn-outline-primary btn-lg mb-3 mb-md-0" id="hero-learn-button" href="#cta-learn" aria-pressed="false">Learn more</a>
                     </div>
                 </div>
             </div>
@@ -67,9 +66,6 @@
                 </li>
                 <li class="nav-item" role="presentation">
                     <a class="nav-link" href="#cta-text" data-toggle-tab="cta-text" role="tab" aria-controls="cta-text" aria-selected="false">Text Query</a>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link" href="#cta-learn" data-toggle-tab="cta-learn" role="tab" aria-controls="cta-learn" aria-selected="false">Learn More</a>
                 </li>
             </ul>
 
@@ -165,60 +161,61 @@
                     </div>
                 </div>
 
-                <div class="tab-pane fade" id="cta-learn" role="tabpanel">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card shadow-sm">
-                                <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                                    <h2 class="h4 mb-0">What Does PIPs Do?</h2>
-                                    <a class="small" href="HelpDoc.jsp" title="Link to Help Documentation">Help Document</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-4" id="cta-learn">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h2 class="h4 mb-0">What Does PIPs Do?</h2>
+                        <a class="small" href="HelpDoc.jsp" title="Link to Help Documentation">Help Document</a>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            PIPs is a database of predicted human protein-protein interactions. The predictions have been made
+                            using a naive Bayesian classifier to calculate a <a href="help-score.jsp" title="Description of Score.">score</a>
+                            of interaction. There are 37,606 interactions with a score &ge; 1 indicating that the interaction is
+                            more likely to occur than not to occur.
+                        </p>
+                        <p class="mb-3">The probability of interaction between two proteins is calculated by combining different features including:</p>
+                        <div class="row text-center pips-home-modules">
+                            <div class="col-md-4 mb-3">
+                                <a href="help-expression.jsp" title="Description of gene co-expression data.">Gene Co-expression</a>
+                                <div class="mt-2">
+                                    <a href="help-expression.jsp"><img src="images/expression-diagram.png" alt="Gene Co-expression" class="img-fluid"></a>
                                 </div>
-                                <div class="card-body">
-                                    <p>
-                                        PIPs is a database of predicted human protein-protein interactions. The predictions have been made
-                                        using a naive Bayesian classifier to calculate a <a href="help-score.jsp" title="Description of Score.">score</a>
-                                        of interaction. There are 37,606 interactions with a score &ge; 1 indicating that the interaction is
-                                        more likely to occur than not to occur.
-                                    </p>
-                                    <p class="mb-3">The probability of interaction between two proteins is calculated by combining different features including:</p>
-                                    <div class="row text-center pips-home-modules">
-                                        <div class="col-md-4 mb-3">
-                                            <a href="help-expression.jsp" title="Description of gene co-expression data.">Gene Co-expression</a>
-                                            <div class="mt-2">
-                                                <a href="help-expression.jsp"><img src="images/expression-diagram.png" alt="Gene Co-expression" class="img-fluid"></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <a href="help-orthology.jsp" title="Description of orthology data.">Orthology</a>
-                                            <div class="mt-2">
-                                                <a href="help-orthology.jsp"><img src="images/orthology-diagram.png" alt="Orthology" class="img-fluid"></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <a href="help-domain.jsp" title="Description of domain co-occurrence data.">Domain Co-occurrence</a>
-                                            <div class="mt-2">
-                                                <a href="help-domain.jsp"><img src="images/domain-diagram.png" alt="Domain Co-occurrence" class="img-fluid"></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <a href="help-localisation.jsp" title="Description of co-localisation data.">Co-localisation</a>
-                                            <div class="mt-2">
-                                                <a href="help-localisation.jsp"><img src="images/localisation-diagram.png" alt="Co-localisation" class="img-fluid"></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <a href="help-ptm.jsp" title="Description of post-translational data.">Post Translational Modification</a>
-                                            <div class="mt-2">
-                                                <a href="help-ptm.jsp"><img src="images/ptm-diagram.png" alt="Post Translational Modification" class="img-fluid"></a>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <a href="help-transitive.jsp" title="Description of transitive network data.">Network Analysis (Transitive)</a>
-                                            <div class="mt-2">
-                                                <a href="help-transitive.jsp"><img src="images/transitive-diagram.png" alt="Network Analysis" class="img-fluid"></a>
-                                            </div>
-                                        </div>
-                                    </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="help-orthology.jsp" title="Description of orthology data.">Orthology</a>
+                                <div class="mt-2">
+                                    <a href="help-orthology.jsp"><img src="images/orthology-diagram.png" alt="Orthology" class="img-fluid"></a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="help-domain.jsp" title="Description of domain co-occurrence data.">Domain Co-occurrence</a>
+                                <div class="mt-2">
+                                    <a href="help-domain.jsp"><img src="images/domain-diagram.png" alt="Domain Co-occurrence" class="img-fluid"></a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="help-localisation.jsp" title="Description of co-localisation data.">Co-localisation</a>
+                                <div class="mt-2">
+                                    <a href="help-localisation.jsp"><img src="images/localisation-diagram.png" alt="Co-localisation" class="img-fluid"></a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="help-ptm.jsp" title="Description of post-translational data.">Post Translational Modification</a>
+                                <div class="mt-2">
+                                    <a href="help-ptm.jsp"><img src="images/ptm-diagram.png" alt="Post Translational Modification" class="img-fluid"></a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="help-transitive.jsp" title="Description of transitive network data.">Network Analysis (Transitive)</a>
+                                <div class="mt-2">
+                                    <a href="help-transitive.jsp"><img src="images/transitive-diagram.png" alt="Network Analysis" class="img-fluid"></a>
                                 </div>
                             </div>
                         </div>
@@ -291,8 +288,7 @@
 <script type="text/javascript">
     $(function () {
         var $panes = $("#cta-tabContent .tab-pane");
-        var $lookupButton = $("#hero-lookup-button");
-        var $textButton = $("#hero-text-button");
+        var $searchButton = $("#hero-search-button");
         var $learnButton = $("#hero-learn-button");
         var $pills = $(".cta-nav [data-toggle-tab]");
         var hasInitialized = false;
@@ -304,17 +300,21 @@
             $("html, body").stop(true).animate({ scrollTop: targetTop }, 300);
         }
 
+        function scrollToLearn() {
+            var $section = $("#cta-learn");
+            if (!$section.length) return;
+            var targetTop = Math.max(0, $section.offset().top - 8);
+            $("html, body").stop(true).animate({ scrollTop: targetTop }, 300);
+        }
+
         function updateButtons(activeTarget) {
-            $lookupButton.removeClass("btn-primary").addClass("btn-outline-primary").attr("aria-pressed", "false");
-            $textButton.removeClass("btn-primary").addClass("btn-outline-primary").attr("aria-pressed", "false");
+            $searchButton.removeClass("btn-primary").addClass("btn-outline-primary").attr("aria-pressed", "false");
             $learnButton.removeClass("btn-primary").addClass("btn-outline-primary").attr("aria-pressed", "false");
 
-            if (activeTarget === "cta-text") {
-                $textButton.removeClass("btn-outline-primary").addClass("btn-primary").attr("aria-pressed", "true");
-            } else if (activeTarget === "cta-learn") {
+            if (activeTarget === "cta-learn") {
                 $learnButton.removeClass("btn-outline-primary").addClass("btn-primary").attr("aria-pressed", "true");
             } else {
-                $lookupButton.removeClass("btn-outline-primary").addClass("btn-primary").attr("aria-pressed", "true");
+                $searchButton.removeClass("btn-outline-primary").addClass("btn-primary").attr("aria-pressed", "true");
             }
         }
 
@@ -377,14 +377,26 @@
             }
         });
 
+        $learnButton.on("click", function (event) {
+            event.preventDefault();
+            updateButtons("cta-learn");
+            if (history && history.replaceState) {
+                history.replaceState(null, "", "#cta-learn");
+            }
+            scrollToLearn();
+        });
+
         var initialTarget = window.location.hash ? window.location.hash.substring(1) : "";
-        if (initialTarget === "cta-text" || initialTarget === "cta-learn") {
+        if (initialTarget === "cta-text") {
             setActive(initialTarget);
         } else {
             setActive("cta-lookup");
         }
 
-        if (initialTarget === "cta-lookup" || initialTarget === "cta-text" || initialTarget === "cta-learn") {
+        if (initialTarget === "cta-learn") {
+            updateButtons("cta-learn");
+            setTimeout(scrollToLearn, 0);
+        } else if (initialTarget === "cta-lookup" || initialTarget === "cta-text") {
             setTimeout(scrollToPanel, 0);
         }
     })();
