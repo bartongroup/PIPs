@@ -47,12 +47,8 @@
                 <div class="card-body py-5 text-center text-md-left">
                     <h1 class="h2 font-weight-bold mb-3">PIPs: Predicted Human Protein-Protein Interactions</h1>
                     <p class="lead">
-                        PIPs is a web server of predicted protein-protein interactions in human, generated from a naive Bayesian model integrating multiple evidence types.
+                        Predicted human protein interactions from a Bayesian model integrating expression, orthology, domains, localisation, PTMs and network topology.
                     </p>
-                    <div class="d-flex flex-column flex-md-row align-items-center mt-4" id="hero-cta-buttons">
-                        <a class="btn btn-primary btn-lg mb-3 mb-md-0 mr-md-3" id="hero-search-button" href="#cta-panel" data-toggle-tab="cta-lookup" aria-pressed="true">Search PIPs</a>
-                        <a class="btn btn-outline-primary btn-lg mb-3 mb-md-0" id="hero-learn-button" href="#cta-learn" aria-pressed="false">Learn more</a>
-                    </div>
                 </div>
             </div>
         </div>
@@ -72,7 +68,7 @@
             <div class="tab-content" id="cta-tabContent">
                 <div class="tab-pane fade show active" id="cta-lookup" role="tabpanel">
                     <div class="row">
-                        <div class="col-lg-6 mb-4">
+                        <div class="col-lg-10 mx-auto">
                             <div class="card shadow-sm h-100">
                                 <div class="card-header bg-white">
                                     <h2 class="h4 mb-0">Find Interactions by Protein</h2>
@@ -103,26 +99,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card shadow-sm h-100">
-                                <div class="card-header bg-white">
-                                    <h3 class="h5 mb-0">What You Get</h3>
-                                </div>
-                                <div class="card-body">
-                                    <ul class="mb-0">
-                                        <li>Predicted interaction partners at configurable score thresholds</li>
-                                        <li>Module-level evidence breakdown per interaction pair</li>
-                                        <li>Links to protein summary pages and external resources</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
                 <div class="tab-pane fade" id="cta-text" role="tabpanel">
                     <div class="row">
-                        <div class="col-lg-6 mb-4">
+                        <div class="col-lg-10 mx-auto">
                             <div class="card shadow-sm h-100">
                                 <div class="card-header bg-white">
                                     <h2 class="h4 mb-0">Query by Text</h2>
@@ -140,21 +122,6 @@
                                         <button class="btn btn-primary mr-2" type="submit">Run Text Query</button>
                                         <button class="btn btn-outline-secondary" type="reset">Reset</button>
                                     </form>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 mb-4">
-                            <div class="card shadow-sm h-100">
-                                <div class="card-header bg-white">
-                                    <h3 class="h5 mb-0">Tips</h3>
-                                </div>
-                                <div class="card-body">
-                                    <ul class="mb-0">
-                                        <li>Use terms with length of at least 3 characters</li>
-                                        <li>Match annotation phrases using minimal root words</li>
-                                        <li>Combine terms to narrow results, then add NOT exclusions</li>
-                                        <li>Open the Protein Summary page for interaction drill-down</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -288,8 +255,6 @@
 <script type="text/javascript">
     $(function () {
         var $panes = $("#cta-tabContent .tab-pane");
-        var $searchButton = $("#hero-search-button");
-        var $learnButton = $("#hero-learn-button");
         var $pills = $(".cta-nav [data-toggle-tab]");
         var hasInitialized = false;
 
@@ -298,24 +263,6 @@
             if (!$panel.length) return;
             var targetTop = Math.max(0, $panel.offset().top - 8);
             $("html, body").stop(true).animate({ scrollTop: targetTop }, 300);
-        }
-
-        function scrollToLearn() {
-            var $section = $("#cta-learn");
-            if (!$section.length) return;
-            var targetTop = Math.max(0, $section.offset().top - 8);
-            $("html, body").stop(true).animate({ scrollTop: targetTop }, 300);
-        }
-
-        function updateButtons(activeTarget) {
-            $searchButton.removeClass("btn-primary").addClass("btn-outline-primary").attr("aria-pressed", "false");
-            $learnButton.removeClass("btn-primary").addClass("btn-outline-primary").attr("aria-pressed", "false");
-
-            if (activeTarget === "cta-learn") {
-                $learnButton.removeClass("btn-outline-primary").addClass("btn-primary").attr("aria-pressed", "true");
-            } else {
-                $searchButton.removeClass("btn-outline-primary").addClass("btn-primary").attr("aria-pressed", "true");
-            }
         }
 
         function updatePills(activeTarget) {
@@ -335,13 +282,11 @@
                 $panes.removeClass("show active").css("opacity", "");
                 $targetPane.addClass("show active");
                 hasInitialized = true;
-                updateButtons(target);
                 updatePills(target);
                 return;
             }
 
             if ($current.is($targetPane)) {
-                updateButtons(target);
                 updatePills(target);
                 return;
             }
@@ -361,11 +306,10 @@
                 activateTarget();
             }
 
-            updateButtons(target);
             updatePills(target);
         }
 
-        $("[data-toggle-tab]").on("click", function (event) {
+        $pills.on("click", function (event) {
             var target = $(this).data("toggleTab");
             if (target) {
                 event.preventDefault();
@@ -377,15 +321,6 @@
             }
         });
 
-        $learnButton.on("click", function (event) {
-            event.preventDefault();
-            updateButtons("cta-learn");
-            if (history && history.replaceState) {
-                history.replaceState(null, "", "#cta-learn");
-            }
-            scrollToLearn();
-        });
-
         var initialTarget = window.location.hash ? window.location.hash.substring(1) : "";
         if (initialTarget === "cta-text") {
             setActive(initialTarget);
@@ -393,10 +328,7 @@
             setActive("cta-lookup");
         }
 
-        if (initialTarget === "cta-learn") {
-            updateButtons("cta-learn");
-            setTimeout(scrollToLearn, 0);
-        } else if (initialTarget === "cta-lookup" || initialTarget === "cta-text") {
+        if (initialTarget === "cta-lookup" || initialTarget === "cta-text") {
             setTimeout(scrollToPanel, 0);
         }
     })();
