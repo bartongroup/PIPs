@@ -65,7 +65,7 @@
                 </li>
             </ul>
 
-            <div class="border rounded bg-white shadow-sm p-4 mx-auto" style="max-width: 760px;">
+            <div class="rounded bg-white p-4 mx-auto" style="max-width: 760px;">
                 <div class="tab-content" id="cta-tabContent">
                     <div class="tab-pane fade show active" id="cta-lookup" role="tabpanel">
                         <p class="text-muted mb-4">Look up predicted interaction partners for a protein identifier.</p>
