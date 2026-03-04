@@ -68,7 +68,7 @@
             <div class="rounded bg-white p-4 mx-auto" style="max-width: 760px;">
                 <div class="tab-content" id="cta-tabContent">
                     <div class="tab-pane fade show active" id="cta-lookup" role="tabpanel">
-                        <p class="text-muted mb-4">Look up predicted interaction partners for a protein.</p>
+                        <p class="text-muted mb-4">Find predicted interaction partners for a protein</p>
                         <form name="tagInput" action="html_form_action.jsp" method="get">
                             <div class="form-group">
                                 <input id="Prot" class="form-control" type="text" name="Prot" maxlength="20" placeholder="Enter UniProt ID (e.g. P35249)" aria-label="Protein identifier">
@@ -104,7 +104,7 @@
                     </div>
 
                     <div class="tab-pane fade" id="cta-text" role="tabpanel">
-                        <p class="text-muted mb-4">Search proteins by annotation terms, including exclusion queries using NOT.</p>
+                        <p class="text-muted mb-4">Search proteins by annotation terms</p>
                         <form name="textInput" action="textSearch.jsp" method="get">
                             <input type="hidden" name="page" value="1">
                             <input type="hidden" name="division" value="25">
@@ -128,7 +128,7 @@
             <div class="col-12">
                 <div class="card shadow-sm">
                     <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                        <h2 class="h4 mb-0">What Does PIPs Do?</h2>
+                        <h2 class="h4 mb-0">How does PIPs work?</h2>
                         <a class="small" href="HelpDoc.jsp" title="Link to Help Documentation">Help Document</a>
                     </div>
                     <div class="card-body">
