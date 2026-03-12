@@ -5,3 +5,8 @@
 # Database dumps
 *.sql.gz
 pips-mariadb-data.tar.gz
+
+# Unlinked bulk downloads from the legacy app. Keep the directory note tracked,
+# but exclude the payload from git and routine deployments.
+/pips/downloads/full/*
+!/pips/downloads/full/README.md

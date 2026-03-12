@@ -32,6 +32,21 @@ Access at: http://localhost:8080/pips/
 - **RHEL9/Podman**: See [DEPLOY-RHEL9.md](DEPLOY-RHEL9.md)
 - **Volume Export**: Use `./export-db-volume.sh` to create portable database backup
 
+## Untracked Bulk Downloads
+
+The legacy application had two large files under `pips/downloads/full/` that were
+served only by direct URL and are not linked from the UI or documented in the
+webapp:
+
+- `AllPredScores.7z` (~541 MiB)
+- `AllInteractionPredictionAboveLR1_AllModules.txt.gz` (~106 MiB)
+
+These files are intentionally excluded from git history and ignored in the working
+tree to keep the repository pushable and to avoid inflating deployment artifacts.
+If you need to preserve or publish them, treat them as external release assets or
+object storage content rather than shipping them inside the application repo or
+container image. See `pips/downloads/full/README.md` for the directory-local note.
+
 ## Path Fixes Applied
 
 Fixed hardcoded paths in JSPs to use container-appropriate locations:
@@ -53,12 +68,15 @@ These features will not work without mounting additional volumes or refactoring.
 
 **CRITICAL**: PIPs requires a MySQL database to function. 18 JSP files contain hardcoded database connections.
 
-### Connection Details (Hardcoded in JSPs)
+### Connection Details
+
+The application now expects database settings from environment variables. Public
+documentation intentionally omits any production endpoint or credentials.
 
 ```java
-jdbc:mysql://mysql-ro.compbio.dundee.ac.uk:3306/nucleolar
-Username: mmcdowall
-Password: abc123
+jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?allowPublicKeyRetrieval=true&useSSL=false
+Username: ${DB_USER}
+Password: ${DB_PASSWORD}
 ```
 
 ### JSPs with Database Access
@@ -91,7 +109,8 @@ Key tables referenced:
 ### Current State
 
 - Container runs but **core functionality is broken** without database access
-- Read-only MySQL access to remote server: `mysql-ro.compbio.dundee.ac.uk:3306`
+- A working database endpoint must be supplied via environment variables or
+  container configuration
 - Static pages (help docs, downloads) work without database
 - All interactive queries fail without DB connection
 
